@@ -1,0 +1,22 @@
+# ADR-002 baseline experiment on the TX multi-plant data. Do not edit after the run without a new ADR.
+campaigns:
+  "2022-23": {min_train: 16}
+  "2024": {min_train: 10}
+min_weeks: 15
+min_prevalence: 0.5
+n_fm_genera: 500
+horizons: [1, 2, 4]
+per_plant_models: [persistence, train_mean, rolling_mean_4, rolling_mean_8, ewma,
+                   mean_revert_taxon, ridge_ar1, ridge_ar2]
+panel_models: [shrunk_ewma, pooled_ar2_genus, pooled_ar2_global, cross_ar1]
+fm_models: [chronos_bolt, chronos2_cov]
+shuffle_models: [shrunk_ewma, pooled_ar2_genus, pooled_ar2_global, cross_ar1, chronos_bolt, chronos2_cov]
+seed: 0
+decision:
+  horizon: 1
+  reference: ewma
+  min_skill: 0.05
+  min_win_rate: 0.70
+  shuffle_tolerance: 0.05
+  cross_min_gain: 0.03
+  bootstrap: 2000
