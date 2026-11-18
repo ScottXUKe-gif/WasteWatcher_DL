@@ -27,3 +27,18 @@ def test_weekly_and_chronological(ds):
 def test_counts_nonnegative_and_shape(ds):
     assert ds.counts.shape == (42, 20054)
     assert (ds.counts >= 0).all()
+
+
+TX = Path(__file__).resolve().parents[1] / "data/raw/tx_bracken_genus_data.csv"
+
+
+@pytest.mark.skipif(not TX.exists(), reason="TX data not present")
+def test_tx_cache_matches_source():
+    from wwdl.tx_data import CITY_LONLAT, load_tx
+
+    samples, counts, taxonomy = load_tx(TX.parents[2])
+    assert counts.shape == (826, 4448) and len(taxonomy) == 4448
+    assert np.allclose(counts.sum(1), samples.SampleSums.to_numpy(), rtol=1e-6)
+    assert set(samples.city) <= set(CITY_LONLAT)
+    fr = samples.filter(like="frac_").sum(1)
+    assert np.allclose(fr, 1.0)

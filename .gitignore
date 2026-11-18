@@ -7,3 +7,7 @@ data/raw/*.h5ad
 # predictions stay on gibbs but are too large for git
 experiments/*/predictions/*.npz
 experiments/*/run_*.log
+# large external data (tx_bracken from Drive, owner kate.bowie)
+data/raw/tx_bracken_genus_data.csv
+data/processed/
+reports/
