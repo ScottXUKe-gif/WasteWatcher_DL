@@ -16,6 +16,7 @@ data, and if so where?** No deep model is built until that question has a quanti
 | Experiment | ADR | State |
 |---|---|---|
 | `baseline_v1` | 001 | done — no signal beyond smoothing the recent level (`experiments/baseline_v1/decision_readout.md`) |
+| `baseline_v2` | 002 | done — TX multi-plant: no pooled / cross-plant / zero-shot foundation model beats EWMA (`experiments/baseline_v2/decision_readout.md`) |
 
 ## Layout
 

@@ -29,7 +29,8 @@ def sse_tables(d):
     for s in SUBSETS:
         g = np.ones(err.shape[-1], bool) if s == "all" else d["fm_genera"]
         e = np.where(d["mask"][None, ..., None], err[..., g], 0.0)
-        out[s] = (np.nansum(e, axis=-1), d["mask"] * g.sum())
+        sse = e.sum(axis=-1)  # NaN if a model did not predict every genus of the subset
+        out[s] = (sse, d["mask"] * g.sum())
     return out
 
 
