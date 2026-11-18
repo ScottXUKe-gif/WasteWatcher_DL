@@ -78,7 +78,7 @@ def main(config_path: str) -> None:
     for h in cfg["horizons"]:
         res = run_horizon(ds, counts, cfg, h, rng)
         res["taxon_ids"] = ds.taxon_ids[keep]
-        res["dates"] = ds.dates.strftime("%Y-%m-%d").to_numpy()
+        res["dates"] = ds.dates.strftime("%Y-%m-%d").to_numpy().astype("U10")
         np.savez_compressed(out_dir / f"{cfg['taxon_set']}_h{h}.npz", **res)
         print(f"saved h={h}", flush=True)
 

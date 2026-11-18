@@ -19,7 +19,7 @@ from wwdl.metrics import fold_metrics, per_taxon_r2, skill, win_rate
 
 
 def load(exp_dir: Path, taxon_set: str, h: int) -> dict:
-    return dict(np.load(exp_dir / "predictions" / f"{taxon_set}_h{h}.npz", allow_pickle=False))
+    return dict(np.load(exp_dir / "predictions" / f"{taxon_set}_h{h}.npz", allow_pickle=True))
 
 
 def fold_table(d: dict, h: int) -> pd.DataFrame:

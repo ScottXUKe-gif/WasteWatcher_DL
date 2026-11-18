@@ -40,7 +40,9 @@ def load_nhv(path: str | Path) -> Dataset:
     order = np.argsort(dates.values, kind="stable")
     if not np.all(order == np.arange(len(order))):
         raise ValueError("timepoints are not in chronological order")
-    env = a.var[ENV_COLUMNS].to_numpy(dtype=float)
+    # Temperature_min is missing at week 34; carry the last observed value forward
+    # (uses only the past, so no leakage).
+    env = a.var[ENV_COLUMNS].astype(float).ffill().to_numpy()
     return Dataset(
         counts=counts,
         dates=pd.DatetimeIndex(dates),
