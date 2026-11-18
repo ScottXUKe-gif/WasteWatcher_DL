@@ -1,0 +1,17 @@
+               model     skill  win_rate  shuffle_skill shuffle_ok  passes_a_b
+         persistence -0.376355  0.090909            NaN       None       False
+          train_mean -0.108381  0.090909            NaN       None       False
+      rolling_mean_4  0.000000  0.000000            NaN       None       False
+      rolling_mean_8  0.056579  0.727273            NaN       None        True
+                ewma  0.068185  0.818182            NaN       None        True
+  mean_revert_shared  0.007417  0.545455            NaN       None       False
+   mean_revert_taxon  0.063670  0.727273      -0.132751      False        True
+           ridge_ar1  0.034880  0.545455      -0.111903      False       False
+           ridge_ar2  0.047603  0.590909            NaN       None       False
+           ridge_ar3  0.019178  0.500000            NaN       None       False
+            pca_var2  0.006232  0.590909            NaN       None       False
+            pca_var4  0.026027  0.590909      -0.232029      False       False
+            pca_var8 -0.274198  0.272727            NaN       None       False
+             pls_var  0.001515  0.454545      -0.204975      False       False
+   ridge_ar1_env_lag  0.000111  0.409091            NaN       None       False
+ridge_ar1_env_oracle -0.016486  0.409091            NaN       None       False

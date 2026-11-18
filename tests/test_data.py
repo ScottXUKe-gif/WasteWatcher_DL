@@ -1,0 +1,29 @@
+"""Sanity checks on the real data file; skipped if it is not present."""
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from wwdl.data import load_nhv
+
+PATH = Path(__file__).resolve().parents[1] / "data/raw/nhv_filtered.h5ad"
+pytestmark = pytest.mark.skipif(not PATH.exists(), reason="real data not present")
+
+
+@pytest.fixture(scope="module")
+def ds():
+    return load_nhv(PATH)
+
+
+def test_covariates_have_no_missing_values(ds):
+    assert not np.isnan(ds.env).any()
+
+
+def test_weekly_and_chronological(ds):
+    gaps = np.diff(ds.dates.values).astype("timedelta64[D]").astype(int)
+    assert (gaps > 0).all() and (gaps <= 14).all()
+
+
+def test_counts_nonnegative_and_shape(ds):
+    assert ds.counts.shape == (42, 20054)
+    assert (ds.counts >= 0).all()
