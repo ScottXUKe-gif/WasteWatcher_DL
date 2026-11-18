@@ -66,6 +66,21 @@ def build_cache(root: Path) -> None:
                         taxonomy=taxa.to_numpy().astype("U64"), ranks=np.array(RANKS))
 
 
+def attach_plants(samples: pd.DataFrame, root: str | Path) -> pd.DataFrame:
+    """Add plant ID (ENA sample_title, e.g. 'HOU R5') and campaign to the sample table.
+
+    Requires data/raw/sra_metadata/ena_runs.tsv from scripts/fetch_sra_metadata.py.
+    """
+    meta = pd.read_csv(Path(root) / "data/raw/sra_metadata/ena_runs.tsv", sep="\t", dtype=str)
+    title = meta.set_index("run_accession").sample_title
+    out = samples.copy()
+    out["plant"] = out.Sample.map(title)
+    if out.plant.isna().any():
+        raise ValueError(f"{out.plant.isna().sum()} samples have no plant ID")
+    out["campaign"] = np.where(out.date < "2024-01-01", "2022-23", "2024")
+    return out
+
+
 def load_tx(root: str | Path, rebuild: bool = False):
     """Return (samples DataFrame, counts (S, G), taxonomy DataFrame indexed by genus taxID)."""
     root = Path(root)

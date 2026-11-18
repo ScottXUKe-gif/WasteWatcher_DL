@@ -42,3 +42,17 @@ def test_tx_cache_matches_source():
     assert set(samples.city) <= set(CITY_LONLAT)
     fr = samples.filter(like="frac_").sum(1)
     assert np.allclose(fr, 1.0)
+
+
+META = Path(__file__).resolve().parents[1] / "data/raw/sra_metadata/ena_runs.tsv"
+
+
+@pytest.mark.skipif(not (TX.exists() and META.exists()), reason="TX metadata not present")
+def test_every_sample_has_a_plant_inside_its_city():
+    from wwdl.tx_data import attach_plants, load_tx
+
+    samples, _, _ = load_tx(TX.parents[2])
+    s = attach_plants(samples, TX.parents[2])
+    assert s.plant.notna().all()
+    assert (s.groupby("plant").city.nunique() == 1).all()  # a plant never spans two cities
+    assert s.plant.nunique() == 25
