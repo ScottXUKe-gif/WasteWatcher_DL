@@ -1,7 +1,6 @@
 # ADR-002: Baseline experiment `baseline_v2` on the Texas multi-plant data — preregistration
 
-Status: **DRAFT**, not yet approved. Pending the literature review and review by the project lead.
-It becomes binding once committed with status "accepted"; no result exists yet.
+Status: **accepted** 2026-11-18 by the project lead, before any result exists.
 
 ## Question
 
@@ -89,6 +88,22 @@ would be one global model over all plant × genus series predicting the residual
 (DLinear / N-HiTS-style), not a Transformer, graph or VAE. If only (F) shows signal, the next ADR
 studies why (e.g. which genera, which horizons) before any training. With no signal at all, the next
 step is the NHV + TX predictability write-up.
+
+## Implementation notes (fixed before any result)
+
+1. Everything per plant is computed on the per-(plant, genus) z-scores of the training window, so plant
+   offsets and scales are removed before pooling.
+2. `shrunk_ewma` = w · EWMA(plant) + (1 − w) · mean of EWMA over all included plants of the same city
+   (statewide mean for one-plant cities), in z units. w ∈ {0, 0.25, 0.5, 0.75, 1} is chosen by inner
+   rolling validation inside the training window, pooled over plants (instead of a closed-form
+   empirical-Bayes weight).
+3. `chronos2_cov` gives Chronos-2 all included plants of the campaign for one genus as one multivariate input (one variate per plant), so every plant's forecast
+   can use the other plants' histories in context.
+4. Foundation models receive the forward-filled CLR history from the plant's first observed week to the
+   origin and return the median as the point forecast. Model revisions: chronos-bolt-small
+   `772f3d25d38aec6d914c8949dab4462e2d46f5d8`, chronos-2 `29ec3766d36d6f73f0696f85560a422f50e8498c`
+   (chronos-forecasting 2.2.2).
+5. The (F) decision is evaluated on the 500 genera it was run on, against `ewma` on the same 500 genera.
 
 ## Known caveat
 
