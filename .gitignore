@@ -13,3 +13,4 @@ data/processed/
 reports/
 .hf_cache/
 experiments/*/slurm-*.out
+data/external/ena_survey/*.tsv

@@ -1,0 +1,994 @@
+study,runs,samples,sites,dates,first,last,max_dates_per_site,sites_ge20,sites_ge50,random,reads_M,country,title
+PRJNA839090,22969,22022,52,438,2022-02-27,2023-09-18,330,49,46,0.0,6.9,USA,Wastewater monitoring for SARS-CoV-2 across the United States (CDC/NWS
+PRJNA1271417,4221,4221,31,167,2021-11-15,2023-03-09,154,31,31,0.0,0.1,United Kingdom,"SARS-CoV-2 wastewater surveillance in Northern Ireland, 2021-2023"
+PRJNA801677,4190,4178,46,286,2021-10-17,2022-10-05,267,36,14,0.0,6.9,USA,Biobot Analytics Wastewater Monitoring
+PRJNA842493,3668,3668,1,124,2022-08-01,2025-03-05,124,1,1,0.0,0.2,USA,Wastewater sequencing using metagenomics and epicPCR
+PRJNA889839,3277,3277,1,826,2022-01-10,2026-02-25,826,1,1,0.0,0.6,USA,Wisconsin wastewater project: Wisconsin State Laboratory of Hygiene
+PRJNA746354,3188,2566,53,63,2021-06-05,2021-08-19,49,29,0,0.0,1.5,USA,Wastewater monitoring for SARS-CoV-2 across the United States (HHS Pro
+PRJNA1088471,1409,1409,4,529,2018-01-03,2023-09-24,372,4,4,0.0,0.3,Canada,Sars-CoV-2 WGS Sequencing from Wastewater samples from Toronto Pearson
+PRJNA862960,1168,1160,1,261,2022-06-27,2023-10-31,261,1,1,0.0,6.5,USA,Pennsylvania Wastewater Surveillance System (PaWSS) SARS-CoV-2 Monitor
+PRJEB102331,1146,1146,1,67,2023-09-04,2024-09-24,67,1,1,0.0,14.8,India,Towards a Comprehensive Wastewater Virome Atlas for Pathogen Monitorin
+PRJNA1027858,869,855,17,284,2021-10-01,2022-09-18,183,12,1,0.0,0.2,Canada,Targeted Amplicon and Metagenomic Sequencing from Ontario Wastewater
+PRJNA946141,821,821,1,49,2021-06-29,2022-04-06,49,1,0,0.0,32.3,USA,South Florida - Rapid Acceleration of Diagnostics: Development and Pro
+PRJNA966185,826,808,26,156,2022-05-04,2025-01-07,43,17,0,1.0,15.2,USA,Comprehensive Wastewater Sequencing Reveals Community and Variant Dyna
+PRJNA1259946,630,630,55,62,2022-12-06,2023-12-31,50,3,1,1.0,71.4,United Kingdom,Welsh National Wastewater Monitoring Programme
+PRJNA1070654,576,576,1,52,2022-01-08,2022-12-31,52,1,1,0.0,5.3,USA,"Seasonality of Respiratory, Enteric and Urinary Viruses in Wastewater"
+PRJEB80377,792,575,1,108,2023-03-30,2024-12-06,108,1,1,0.0,9.1,USA;USA,CDC wastewater pathogen spike-in
+PRJEB84064,502,502,292,215,2018-11-25,2021-12-29,9,0,0,1.0,81.9,Italy,Global surveillance of antimicrobial resistance 2018-2021
+PRJNA1295920,469,469,1,204,2023-11-27,2025-12-05,204,1,1,1.0,0.0,USA,US National Wastewater Surveillance System (NWSS) wastewater project: 
+PRJNA1438722,459,459,16,91,2025-07-28,2026-03-26,33,14,0,0.0,4.7,USA,Hybrid-capture metagenomic sequencing of wastewater from the Wastewate
+PRJNA765612,433,433,1,300,2021-09-14,2022-07-16,300,1,1,0.0,1.0,USA,GenomeTrakr wastewater project: Nevada State Public Health Laboratory
+PRJNA1090844,420,420,6,59,2023-11-29,2026-04-01,38,2,0,0.0,0.5,USA,US National Wastewater Surveillance System (NWSS) wastewater project: 
+PRJNA1207805,406,406,95,38,2021-05-01,2022-12-30,4,0,0,1.0,4.1,Hong Kong,Community sewage sample
+PRJNA1199543,355,355,1,163,2023-02-28,2026-09-06,163,1,1,0.0,4.2,USA,US National Wastewater Surveillance System (NWSS) wastewater project: 
+PRJEB87273,596,293,95,162,2017-01-12,2019-02-08,22,1,0,1.0,0.3,Canada,Global urban virome
+PRJNA1190863,293,293,1,0,,,0,0,0,1.0,15.8,United Kingdom,SinkBug metagenomes
+PRJNA300541,570,285,2,48,2012-01-15,2014-01-17,39,1,0,1.0,1.9,El Salvador,Antibiotic resistance exchange between microbiota in resource-poor set
+PRJEB31650,280,280,1,2,2016-08-15,2016-10-03,2,0,0,1.0,5.8,Denmark,Metagenomic assessment of the effect of sample processing on different
+PRJEB34633,277,277,3,152,2015-11-20,2018-11-27,122,3,2,1.0,15.5,Denmark,Long-term temporal stability of the resistome in sewage from Copenhage
+PRJNA729801,268,268,8,190,2020-07-20,2021-08-03,89,3,2,0.0,2.6,USA,Metatranscriptomic sequencing of Southern California wastewater
+PRJEB68319,278,238,7,147,2019-01-30,2021-11-03,41,7,0,1.0,93.0,Denmark,An extensive metagenomic dataset of sewage samples across five Europea
+PRJEB27054,235,235,78,26,2016-01-02,2016-12-01,2,0,0,1.0,16.8,USA,Global surveillance of antimicrobial resistance
+PRJNA1083020,231,231,3,119,2019-02-04,2022-04-15,103,3,2,0.0,100.1,USA,CIWARS - Wastewater Based Surveillance of AMR in Two VA Communities
+PRJEB80330,227,227,2,32,2023-06-15,2023-09-13,27,2,0,0.0,64.6,Saudi Arabia,Establishing a national defense strategy through epidemiology wastewat
+PRJNA509305,226,226,125,57,2014-06-27,2015-07-03,7,0,0,1.0,37.1,USA,Global activated sludge microbiome by GWMC
+PRJNA1156230,217,217,1,74,2022-03-16,2023-08-08,74,1,1,0.0,0.0,USA,RBD amplicon sequencing data of SARS-CoV-2 in wastewater
+PRJEB69284,192,192,1,89,2020-01-09,2022-08-28,89,1,1,0.0,62.1,Saudi Arabia,Utilizing the COVID-19 pandemic to examine mass gatherings in the emer
+PRJNA867408,189,189,1,106,2022-01-10,2023-03-09,106,1,1,0.0,0.7,USA,Wisconsin wastewater lineage
+PRJNA875025,188,188,2,12,2020-09-01,2020-09-20,12,0,0,1.0,5.4,USA,A metagenomic investigation of spatial and temporal changes in sewage 
+PRJNA796340,180,180,1,5,2021-03-15,2021-04-12,5,0,0,0.0,0.4,USA,Monitoring SARS-CoV-2 in Houston wastewater
+PRJEB27621,169,169,168,37,2007-06-15,2017-12-14,2,0,0,1.0,43.6,Nigeria,Global surveillance of antimicrobial resistance - Batch June 2017
+PRJEB85938,162,162,1,0,,,0,0,0,0.52,12.6,Denmark,Dynamics of Antimicrobial Resistance in the Urban Water Cycle in Europ
+PRJEB41153,160,160,1,2,2019-09-26,2019-10-03,2,0,0,1.0,12.8,Denmark,Metagenomic Analysis of Sewage for Surveillance of Bacterial Pathogens
+PRJDB6962,154,154,9,31,2017-07-10,2022-03-22,26,1,0,1.0,3.6,Japan,Metagenomic survey and whole genome sequencing of antimicrobial resist
+PRJEB40798,150,150,76,67,2017-06-15,2019-05-14,10,0,0,1.0,82.3,Denmark,Global surveillance of antimicrobial resistance - batch November 2018
+PRJNA1071982,149,149,81,32,2019-09-16,2020-11-01,1,0,0,0.0,14.3,Denmark,MicroFlora Danica
+PRJEB40815,148,148,87,43,2017-11-02,2018-10-01,9,0,0,1.0,83.2,Denmark,Global surveillance of antimicrobial resistance - batch November 2017
+PRJEB66906,142,142,1,49,2019-09-23,2020-12-16,49,1,0,1.0,94.9,USA,"Anthropological, socioeconomic, and health factors contribute to antim"
+PRJEB40816,142,142,76,48,2017-11-22,2018-11-21,11,0,0,1.0,86.8,Denmark,Global surveillance of antimicrobial resistance - batch June 2018
+PRJNA1302164,138,138,1,30,2021-02-03,2021-04-03,30,1,0,1.0,17.7,?,Untreated Wastewater as a Reservoir of Priority Pathogens and Antimicr
+PRJNA1149857,134,134,2,0,,,0,0,0,1.0,33.2,China,Activated sludge metagenomic
+PRJEB123261,132,132,9,104,2020-03-12,2022-02-10,27,4,0,1.0,0.9,Italy,capture-based sequencing of longitudinally collected urban sewage samp
+PRJNA524094,130,130,16,31,2016-11-28,2018-08-29,8,0,0,1.0,20.2,Germany,ANTIRES - Distribution pathways of antibiotic resistances in municipal
+PRJNA1047618,128,128,22,31,2022-09-28,2023-03-21,12,0,0,0.0,0.0,USA,Sequencing of respiratory virome from wastewater of various counties r
+PRJNA1126268,128,128,1,86,2021-04-14,2022-12-19,86,1,1,0.0,0.6,USA,WISER Wastewater Samples
+PRJNA1391037,124,124,1,124,2022-04-25,2024-12-12,124,1,1,1.0,5.3,Belgium,Probe-capture powered longitudinal metagenomics strengthens strain-res
+PRJNA527877,123,123,16,13,2016-03-10,2017-07-03,2,0,0,0.24,0.6,Switzerland,PIRE- Halting Environmental Antimicrobial Resistance Dissemination (HE
+PRJNA1421147,120,120,5,26,2020-04-19,2025-03-16,24,5,0,1.0,14.1,Finland,MiWaGen: Twist-enriched Wastewater Virome from Finland 2020-21 and 202
+PRJNA721748,117,117,1,13,2018-01-05,2019-01-07,13,0,0,1.0,40.0,Hong Kong,Microbial communities in six wastewater treatment plants in Hong Kong
+PRJNA432264,114,114,2,111,2007-06-02,2018-03-05,111,1,1,1.0,19.1,China,activated sludge metagenome Raw sequence reads
+PRJNA1090773,109,109,1,23,2023-07-10,2023-09-28,23,1,0,1.0,0.1,United Kingdom,Metagenomic nanopore sequencing of hospital sink wastewater
+PRJEB70907,108,108,6,0,,,0,0,0,1.0,78.9,South Africa,Metagenomics analysis of sewage for surveillance of antimicrobial resi
+PRJNA673783,104,104,4,0,,,0,0,0,0.0,6.8,Spain,Wastewater metagenome Raw sequence reads
+PRJNA1299117,103,103,1,1,2024-04-10,2024-04-10,1,0,0,1.0,75.1,China,The Inactivating Antibiotic Resistance Genes Regulate Antimicrobial Re
+PRJEB13831,250,97,83,27,2016-01-12,2016-08-02,2,0,0,1.0,18.0,USA,Global surveillance of infectious diseases and antimicrobial resistanc
+PRJEB51229,93,93,10,79,2017-01-12,2019-05-22,13,0,0,1.0,77.6,China,"Global sewage metagenomics provides unparalleled insight into spatial,"
+PRJNA1328447,92,92,1,15,2021-08-11,2021-09-28,15,0,0,1.0,44.7,Zimbabwe,Bacterial populations in Zimbabwe wastewater 2021
+PRJNA415974,92,92,16,11,2016-02-23,2016-07-28,7,0,0,0.0,22.2,USA,Urban Enviromental Genomics Project
+PRJDB9036,90,90,1,19,2018-05-08,2022-12-23,19,0,0,1.0,0.7,Japan,Metagenomic survey and whole genome sequencing of antimicrobial resist
+PRJNA1494921,87,87,1,0,,,0,0,0,1.0,15.7,?,Metagenome analysis of loop-designed bioreactors samples
+PRJNA1245320,86,86,1,11,2022-02-15,2022-10-28,11,0,0,0.0,0.2,USA,Systematic evaluation of tangential-flow ultrafiltration and Nanotrap 
+PRJEB110622,84,84,1,22,2024-01-29,2024-08-19,22,1,0,1.0,173.9,Germany,NRW wastewater metagenomes Jan-August-2024
+PRJEB83983,191,83,27,54,2018-01-10,2023-10-17,13,0,0,1.0,0.0,USA,Recovery of massive HQ MAGs from global wastewater treatment plants
+PRJNA1301889,81,81,19,37,2024-09-12,2025-10-16,8,0,0,0.0,0.0,Ukraine,UPHC Pathogen Biosurveillance Program
+PRJEB23496,95,81,75,24,2016-01-12,2016-03-28,2,0,0,1.0,5.1,USA,COMPARE global sewage snapshot virome sequencing part
+PRJEB114145,81,81,2,30,2024-04-04,2025-11-25,30,2,0,1.0,109.7,France,Municipal wastewater treatment plants (WWTPs) for surveying microbial 
+PRJNA774511,72,72,1,1,2020-05-01,2020-05-01,1,0,0,0.0,23.9,China,Pig farm wastewater Metagenome
+PRJEB49260,72,72,1,57,2020-04-12,2020-07-09,57,1,1,0.0,208.8,Saudi Arabia,Antibiotic resistance investigation in wastewater of COVID-19 specialt
+PRJNA629478,92,69,23,23,2016-08-20,2018-09-07,3,0,0,1.0,16.9,Denmark,Activated sludge metagenome Genome sequencing and assembly
+PRJEB80533,67,67,1,0,,,0,0,0,1.0,18.3,Italy,Impact of Diverse Farming Conditions and Nutritional Interventions on 
+PRJNA1268157,67,67,2,5,2021-01-01,2021-09-02,4,0,0,0.0,0.9,Belgium,SARS-CoV-2 in in vitro and wastewater samples - Comparison variant tra
+PRJNA1377673,64,64,1,19,2018-09-03,2018-11-04,19,0,0,1.0,5.0,Canada,Metagenomes from oil sands tailing ponds
+PRJEB13832,64,64,3,32,2016-02-12,2016-06-27,27,2,0,1.0,2.0,Denmark,Local surveillance of infectious diseases and antimicrobial resistance
+PRJDB38115,61,61,1,33,2024-09-13,2024-12-27,33,1,0,0.0,15.1,missing,Environmental Genome of municipal sewage in Shanghai (PRJCA012341)
+PRJNA1004046,61,61,1,15,2022-01-24,2022-08-14,15,0,0,0.0,7.7,Hong Kong,Wastewater genomic sequencing for SARS-CoV-2 variants surveillance in 
+PRJNA886745,60,60,1,34,2022-01-17,2022-07-18,34,1,0,0.0,1.7,USA,Severe acute respiratory syndrome coronavirus 2 Genome sequencing
+PRJNA484416,60,60,1,60,2012-11-28,2015-09-24,60,1,1,1.0,5.4,Argentina,Time series genome centric analysis in activated sludge microbial comm
+PRJEB45516,60,60,1,0,,,0,0,0,1.0,26.3,Saudi Arabia,Metagenomic investigation of antibiotic resistance genes and virulence
+PRJNA1332254,116,58,1,21,2024-01-02,2025-05-14,21,1,0,0.0,0.9,South Korea,SARS-CoV-2 wastewater sequencing data
+PRJNA1169384,57,57,57,19,2023-02-22,2023-03-24,1,0,0,0.0,46.2,China,Metagenomic sequencing all microorganisms in waste water of hospital
+PRJNA556302,57,57,11,30,2014-01-01,2017-07-08,24,2,0,1.0,43.0,China,Activated sludge metagenomes
+PRJNA757447,64,57,3,16,2022-02-03,2022-08-16,11,0,0,1.0,1.5,USA,"GenomeTrakr wastewater project: US FDA, Center for Food Safety and App"
+PRJNA980445,57,57,9,30,2021-01-18,2022-05-10,11,0,0,0.0,12.1,South Africa,Wastewater-based surveillance and molecular epidemiology of SARS-CoV-2
+PRJNA1156938,71,56,1,2,2022-08-08,2022-08-09,2,0,0,0.0,1.7,Germany,Active sludge microcosms with and without BrdU addition
+PRJEB111150,56,56,1,0,,,0,0,0,1.0,40.3,Brazil,Resistome from metagenomes
+PRJNA1281354,54,54,1,3,2016-04-12,2016-07-12,3,0,0,1.0,14.5,Portugal,Tertiary wastewater metagenome and transcriptome
+PRJEB111923,54,54,1,0,,,0,0,0,1.0,80.2,Denmark,Running title: Plasmid-Dependent Phages in Wastewater Microbiome
+PRJNA230567,101,53,3,51,2010-10-04,2012-05-03,49,1,0,1.0,30.5,Luxembourg,Systems Biology of Lipid Accumulating Organisms
+PRJEB129113,52,52,6,11,2006-01-10,2018-07-16,5,0,0,0.0,8.8,France;KERRAN,Metagenomic sequencing of human wastewater samples for viral diversity
+PRJDB20715,52,52,1,50,2019-12-23,2025-02-25,50,1,1,1.0,1.0,Japan,Comparative evaluation of antibiotic resistome in hospital wastewater 
+PRJEB87631,51,51,6,0,,,0,0,0,0.0,179.8,New Zealand,Innovative wastewater treatment intensification for stringent nitrogen
+PRJNA788639,51,51,2,5,2021-04-14,2021-06-23,5,0,0,1.0,10.0,Australia,Metagenomic sequencing of migrating chemotactic bands from a mixed mic
+PRJNA1280118,49,49,1,7,2023-10-17,2023-11-09,7,0,0,1.0,7.8,USA,CDC Healthcare Wastewater Metagenomics
+PRJNA1135695,48,48,1,0,,,0,0,0,1.0,9.2,India,Genomic Surveillance for SARS-COV2 in India: Indian SARS-COV2 Genomics
+PRJNA767624,48,48,1,36,2022-04-04,2023-06-05,36,1,0,0.0,0.2,USA,GenomeTrakr Wastewater Project: Thakur Molecular Epidemiology Laborato
+PRJNA1399533,45,45,6,0,,,0,0,0,1.0,25.4,China,"Genomes of nine wastewater treatment plants in Jiangsu Province, China"
+PRJEB79273,45,45,15,19,2020-01-01,2020-11-26,3,0,0,0.0,46.5,Latvia,Urban sewage metagenomic analysis of Latvian Cities
+PRJEB82498,45,45,1,5,2021-02-23,2023-08-02,5,0,0,0.0,19.9,France,"Viral target enrichement, Comparison capture kits Library were prepare"
+PRJNA1065278,44,44,1,0,,,0,0,0,0.0,76.1,China,Virome in WWTPs in Guangdong Province
+PRJNA769455,43,43,1,14,2023-02-14,2023-03-28,14,0,0,0.0,1.5,USA,GenomeTrakr wastewater project: SC DHEC PHL
+PRJNA909358,42,42,42,5,2021-06-03,2022-02-15,1,0,0,1.0,20.2,China,metagenomics of hospital sewage
+PRJNA1093140,40,40,2,2,2022-11-12,2023-03-20,2,0,0,1.0,1.6,Canada,Enriched metagenome sequencing for CARPDM probe set validation
+PRJEB107319,40,40,1,28,2020-07-07,2024-08-09,28,1,0,1.0,81.1,Netherlands,Calibrating for absolute microbiome abundances without spike-ins
+PRJNA1232257,40,40,1,1,2024-07-30,2024-07-30,1,0,0,1.0,0.1,China,food watse
+PRJNA904380,39,39,1,6,2019-11-19,2019-12-12,6,0,0,1.0,36.0,New Zealand,Wastewater Metagenomics and Isolate Sequencing
+PRJNA1186996,39,39,1,2,2024-09-15,2024-09-18,2,0,0,0.0,0.0,?,sewage metagenome Raw sequence reads
+PRJNA1258700,39,39,1,0,,,0,0,0,0.0,48.4,Hong Kong,Waste activated sludge treatment with electrochemical pretreatment and
+PRJNA331231,38,38,1,17,2014-09-20,2015-07-23,17,0,0,0.0,0.1,China,wastewater metagenome Raw sequence reads
+PRJNA1118449,38,38,1,0,,,0,0,0,0.0,36.8,China,metagenomics sequencing of swine wastewater
+PRJNA562789,38,38,1,27,2016-07-07,2019-08-26,27,1,0,0.0,22.3,China,Metagenomes from activated sludge
+PRJNA1336410,37,37,1,1,2021-12-06,2021-12-06,1,0,0,1.0,0.6,USA,Hybrid Assembly
+PRJNA438174,36,36,36,6,2016-10-05,2017-08-02,1,0,0,1.0,44.5,Singapore,Antimicrobial resistance of wastewater samples
+PRJEB81546,36,36,2,0,,,0,0,0,0.0,0.0,Norway,Microbial ecology in long-term up-flow anaerobic reactor operation tre
+PRJNA1047067,36,36,1,3,2023-03-01,2023-04-26,3,0,0,0.0,14.1,USA,Targeted sequencing using probe-capture enrichment of the wastewater v
+PRJNA896246,36,36,36,12,2020-01-15,2020-12-15,1,0,0,1.0,39.4,China,active sludge from WWTP Raw sequence reads
+PRJEB120882,35,35,6,3,2024-07-25,2024-08-07,3,0,0,0.0,0.0,Nigeria,WASTEWATER GENOMIC SURVEILLANCE OF VIRAL PATHOGENS IN SELECTED LAGOS C
+PRJNA438281,34,34,34,6,2016-06-07,2017-08-02,1,0,0,0.0,16.9,Singapore,Virome communities in a full-scale wastewater reclamation plant
+PRJNA1494369,34,34,7,3,2022-05-10,2022-10-04,1,0,0,1.0,0.0,Switzerland,Periphyton metagenomes from wastewater-effluent receiving streams in S
+PRJNA1273702,34,34,23,0,,,0,0,0,0.0,28.9,South Africa,Extracellular DNA from South African aquatic systems
+PRJNA1041048,33,33,1,1,2022-01-05,2022-01-05,1,0,0,1.0,40.7,China,Active ARB in a WWTP
+PRJNA1151034,32,32,2,4,2021-03-04,2021-10-25,2,0,0,0.0,29.2,Canada,"Microbiome analysis of wastewater treatment plants in Winnipeg, Canada"
+PRJNA1354877,32,32,16,2,2024-01-01,2024-05-01,2,0,0,1.0,100.7,Sweden,Waste water Raw sequence reads
+PRJNA484080,31,31,4,8,2011-07-22,2013-11-06,6,0,0,1.0,25.6,Hong Kong,ARGs-OSP: Online searching platform for antibiotic resistance genes in
+PRJNA1197482,31,31,4,18,2021-09-27,2022-08-08,8,0,0,1.0,21.2,Mexico,Distribution patterns of antimicrobial resistance and virulence genes 
+PRJNA608637,31,31,1,24,2018-01-04,2018-08-21,24,1,0,0.26,0.4,China,activated sludge metagenome Raw sequence reads
+PRJNA608098,31,31,1,25,2018-03-26,2018-12-18,25,1,0,0.19,0.2,China,activated sludge metagenome
+PRJNA656110,30,30,1,0,,,0,0,0,1.0,27.2,China,Swine Feedlot Wastewater metagenome (bacterial and phages)
+PRJNA759260,30,30,8,14,2020-12-27,2021-01-19,6,0,0,0.0,2.7,USA,Pilot sequencing study for wastewater monitoring for SARS-CoV-2 (Biobo
+PRJNA1020665,30,30,30,5,2021-12-22,2021-12-30,1,0,0,0.0,0.0,China,16S rRNA of multiple antibiotic resistant bacteria
+PRJEB73590,30,30,4,24,2019-12-04,2022-11-18,9,0,0,0.0,113.1,Ethiopia,"WGS and Metagenomic samples from Ethiopia, Tanzania, Mozambique and Ni"
+PRJNA1061305,29,29,1,8,2022-01-24,2022-02-17,8,0,0,0.0,29.0,USA,Sewer metagenomes
+PRJNA768945,29,29,1,4,2019-10-22,2020-02-06,4,0,0,1.0,5.3,Canada,Metagenomic sequencing of a cold climate wastewater treatment plant
+PRJNA1008123,28,28,1,16,2019-06-24,2020-03-08,16,0,0,1.0,70.6,Switzerland,Effects of treated wastewater on stream periphyton
+PRJEB62830,28,28,2,27,2021-10-02,2022-03-29,27,1,0,0.0,212.9,United Kingdom,Viral wastewater epidemiology by targeted and untargeted genomic seque
+PRJNA326034,28,28,1,1,2015-10-26,2015-10-26,1,0,0,0.0,0.1,China,activated sludge metagenome Metagenome
+PRJNA553181,28,28,1,28,2016-02-26,2017-03-09,28,1,0,0.0,0.1,China,wastewater microbiome
+PRJNA832246,28,28,7,0,,,0,0,0,1.0,0.0,Brazil,Resistome study from pig slurry samples
+PRJNA544873,28,28,1,28,2016-02-26,2017-03-09,28,1,0,0.0,0.1,China,Activated sludge microbiome
+PRJNA1091578,27,27,1,1,2023-08-15,2023-08-15,1,0,0,0.0,0.1,China,Pre-filled density gradient centrifugation of HPB sludge
+PRJNA591725,27,27,1,0,,,0,0,0,1.0,49.2,China,Wastewater treatment and land application of swine wastewater Raw sequ
+PRJNA1295499,27,27,3,3,2024-04-30,2024-05-21,3,0,0,1.0,62.3,USA,Uncovering plasmid and host dynamics across wastewater treatment via H
+PRJNA1329243,27,27,3,3,2024-02-01,2024-02-15,3,0,0,1.0,33.0,Spain,Metagenomic assessment of full-scale wastewater treatment plants ident
+PRJNA858821,27,27,1,0,,,0,0,0,1.0,81.3,USA,"Wastewater Metagenomics: Wyoming Public Health Laboratory, Wyoming, US"
+PRJNA1528857,27,27,1,1,2023-03-01,2023-03-01,1,0,0,1.0,41.0,China,"Metagenomic profiling of nitrogen, phosphorus, and carbon cycling gene"
+PRJNA1133228,27,27,3,11,2022-01-08,2022-03-08,9,0,0,0.0,32.2,Spain,Building wastewater metagenome
+PRJNA389377,26,26,1,2,2014-07-28,2014-09-01,2,0,0,0.0,6.1,Singapore,Activated Sludge Metagenome
+PRJNA1169940,25,25,1,0,,,0,0,0,0.0,37.1,China,The presence of Ni and Cu ions promote the spread of ARGs and MRGs in 
+PRJNA1077107,25,25,16,0,,,0,0,0,1.0,67.2,China,Unveiling China's Antibiotic Resistance Threat: Urban Sewage Metagenom
+PRJNA1128036,25,25,1,0,,,0,0,0,1.0,35.7,China,Metagenome sequencing of 25 wastewater and sludge samples (collected i
+PRJDB37170,25,25,1,3,2023-09-17,2023-09-29,3,0,0,1.0,79.9,missing,Metagenomic sequencing of livestock farm wastewater samples from Chong
+PRJNA1481110,25,25,3,2,2024-09-17,2024-10-12,2,0,0,0.0,1.0,Norway,Bacterial communities and antimicrobial resistance genes in urban wast
+PRJNA977885,24,24,1,0,,,0,0,0,0.0,0.1,missing,microbial communities in fixed-bed baffled bioreactors
+PRJNA907486,24,24,3,8,2022-08-05,2022-09-23,8,0,0,0.0,0.1,China,Dalian sewage
+PRJNA1403741,24,24,24,1,2024-06-01,2024-06-01,1,0,0,1.0,39.9,China,Wastewater metagenome
+PRJNA1003242,24,24,1,4,2021-02-17,2021-03-10,4,0,0,0.0,20.1,?,Metagenomic Exploration of Antibiotic Resistance in UAE Wastewater Sam
+PRJEB113830,24,24,1,6,2023-03-07,2023-08-19,6,0,0,1.0,55.1,United Kingdom,Metagenomic investigation of side-stream PN/A disturbance in a full-sc
+PRJNA833727,24,24,1,0,,,0,0,0,1.0,48.3,China,Metagenomic and metatranscriptomic sequencing of consortium CL
+PRJNA675192,24,24,1,0,,,0,0,0,1.0,20.7,China,metagenomics data in hospital wastewater treatment systems
+PRJNA731554,24,24,1,24,2014-07-09,2015-05-06,24,1,0,1.0,30.6,Singapore,Time-series metagenome survey of activated sludge in a full-scale wast
+PRJNA1456104,24,24,2,2,2024-12-02,2024-12-09,1,0,0,1.0,60.1,Ireland,Shotgun metagenomics of four Irish Integrated Constructed Wetlands rev
+PRJNA1088268,24,24,1,0,,,0,0,0,0.0,37.1,Hong Kong,Viruses in activated sludge
+PRJNA1177841,24,24,3,10,2023-01-23,2023-05-08,6,0,0,1.0,17.3,USA,EPA One Health Surface Water Study Metagenomes
+PRJEB93958,24,24,2,13,2024-08-21,2025-01-01,12,0,0,0.5,33.4,Saudi Arabia,Metagenomics data investigating the impact of stagnation on the qualit
+PRJEB44548,23,23,1,22,2020-05-10,2021-06-28,22,1,0,0.0,1.8,Greece,"SARS-CoV-2 sequencing data, generated at INAB-CERTH, and retrieved fro"
+PRJEB114146,22,22,4,8,2023-09-28,2023-12-11,2,0,0,1.0,85.3,France,Shotgun metagenomic analysis of antibiotic resistance and virulence ge
+PRJNA1055431,22,22,1,13,2023-12-31,2024-02-20,13,0,0,1.0,0.7,USA,US National Wastewater Surveillance System (NWSS) wastewater project: 
+PRJNA423296,22,22,22,1,2013-10-17,2013-10-17,1,0,0,1.0,24.4,Uganda,wastewater metagenome Metagenome
+PRJNA385831,21,21,2,2,2015-07-14,2015-07-15,1,0,0,1.0,15.3,USA,"Wastewater, sludge and lake sediment metagenomes Raw sequence reads"
+PRJNA1393910,21,21,21,1,2024-06-30,2024-06-30,1,0,0,1.0,23.0,China,Effects of phenol on anammox sludge
+PRJNA413894,21,21,7,0,,,0,0,0,1.0,10.1,Italy,Resistome of effluents of wastewater treatment plants
+PRJNA1365088,21,21,1,3,2023-02-19,2023-02-21,3,0,0,1.0,4.4,Qatar,SARS-CoV-2 Raw sequence reads
+PRJNA1021368,21,21,21,5,2021-04-09,2021-12-30,1,0,0,1.0,22.8,China,multiple antibiotic resistant bacteria and phage consortia
+PRJNA866331,20,20,1,1,2022-05-01,2022-05-01,1,0,0,1.0,44.4,China,Diversity of hospital wastewater in Hangzhou
+PRJNA846349,20,20,3,0,,,0,0,0,1.0,49.3,USA,Diversity of comammox bacteria in wastewater.
+PRJNA1129848,20,20,1,13,2022-12-05,2023-01-27,13,0,0,0.0,0.3,USA,"""Nanopore-based Long-read Metagenomic Analysis of Antimicrobial Resist"
+PRJNA1441618,20,20,2,10,2020-10-09,2021-05-07,10,0,0,1.0,0.7,USA,Nanopore sequencing from a long-term study of Blacksburg and Christian
+PRJNA1463769,20,20,1,3,2025-04-15,2025-06-15,3,0,0,0.0,10.2,?,Metagenomic insights into human wastewater virosphere and the viabilit
+PRJNA320780,20,20,1,10,2015-05-29,2015-08-14,10,0,0,1.0,30.5,Singapore,Integrative community analysis of tropical climate EBPR
+PRJNA1501690,20,20,1,4,2024-02-07,2024-08-31,4,0,0,0.0,12.0,China,A hybridization capture-based workflow for enhanced viral sequencing f
+PRJEB60913,20,20,16,5,2020-03-17,2020-12-08,2,0,0,0.0,105.3,United Kingdom,Distinctive hospital and community resistomes in Scottish urban wastew
+PRJNA1011033,19,19,2,19,2019-02-15,2019-08-09,18,0,0,1.0,37.8,China,anammox under nitrite stress Raw sequence reads
+PRJNA1439425,19,19,1,0,,,0,0,0,1.0,54.5,USA,Metagenomic characterization of wastewater-derived microalgal consorti
+PRJNA1205923,18,18,2,0,,,0,0,0,1.0,39.2,China,Wastewater and sludge samples from an antibiotic production wastewater
+PRJNA925704,18,18,10,0,,,0,0,0,1.0,42.9,China,water metagenome
+PRJNA552823,18,18,5,0,,,0,0,0,1.0,39.7,USA,activated sludge metagenome Genome sequencing and assembly
+PRJEB63576,18,18,1,1,2019-12-03,2019-12-03,1,0,0,1.0,44.4,Denmark,Repeated sequencing of a single sample of sewage
+PRJNA1256667,18,18,1,1,2025-02-20,2025-02-20,1,0,0,0.0,23.4,China,anammox bacteria in EMBR Metagenome
+PRJDB44004,18,18,1,1,2024-06-01,2024-06-01,1,0,0,1.0,25.4,missing,Environment Drives the Succession and Transmission of the Antibiotic R
+PRJNA634981,18,18,1,1,2016-06-06,2016-06-06,1,0,0,1.0,45.3,China,Commercial livestock manure composting and full-scale anaerobic digest
+PRJNA1037709,18,18,18,0,,,0,0,0,0.0,24.1,China,Metagenome analysis of the thiocyanate-degrading microflora during SCN
+PRJNA1464165,18,18,1,1,2025-06-23,2025-06-23,1,0,0,1.0,46.7,China,Activated sludge metagenome Raw sequence reads
+PRJDB37674,18,18,2,0,,,0,0,0,0.0,60.6,Philippines,"Investigating the resistome, bacterial composition, and mobilome in ho"
+PRJNA358310,18,18,2,0,,,0,0,0,0.0,44.2,Cameroon,wastewater metagenome Raw sequence reads
+PRJNA939914,18,18,1,9,2021-10-23,2022-07-11,9,0,0,1.0,18.0,USA,Study of microbiome in a lab-scale methanogenic bioreactor
+PRJDB9351,18,18,1,2,2019-01-18,2019-02-04,2,0,0,1.0,18.9,Japan,Metagenome for antibiotic resistome in WWTP E in winter
+PRJNA658184,18,18,13,0,,,0,0,0,1.0,57.6,Korea,Korean Freshwater Metagenome
+PRJNA801794,18,18,6,15,2012-08-09,2013-05-16,3,0,0,0.0,28.6,USA,Sewer metagenomes
+PRJNA611787,18,18,1,2,2015-11-11,2016-01-07,2,0,0,1.0,44.2,Sweden,Disturbance-based management of ecosystem services and disservices in 
+PRJNA1545239,18,18,7,1,2026-08-11,2026-08-11,1,0,0,1.0,41.7,China,Metagenomic data of microalgal-bacterial granular sludge exposed to en
+PRJEB34690,18,18,1,1,2018-06-05,2018-06-05,1,0,0,1.0,30.7,South Africa,Resistome risks of wastewaters and aquatic environments deciphered by 
+PRJNA1134722,18,18,1,18,2023-09-06,2024-01-25,18,0,0,1.0,14.3,Canada,SENTINEL: Stopping enteric ilnesses early with continuous wasterwater 
+PRJNA970094,18,18,1,18,2022-05-25,2022-06-11,18,0,0,0.0,0.0,China,Study on temporal and spatial succession and driving factors of bacter
+PRJNA299449,17,17,2,2,2013-08-18,2013-11-16,1,0,0,0.0,0.4,China,Activated sludge Metagenome
+PRJEB42019,40,17,2,0,,,0,0,0,0.0,3.1,USA,Earth Microbiome Project Multi-omics (EMP500)
+PRJNA649747,17,17,7,6,2020-05-01,2020-05-29,3,0,0,0.0,2.7,USA,Shotgun metagenomic sequencing of wastewater
+PRJNA833122,17,17,1,13,2020-11-02,2021-01-25,13,0,0,0.0,3.2,USA,Wastewater Surveillance
+PRJNA745491,16,16,3,0,,,0,0,0,1.0,3.0,USA,The Occurrence and Diversity of Antibiotic Resistance and Virulence Fa
+PRJDB11261,16,16,5,4,2018-06-06,2019-06-13,1,0,0,1.0,20.1,Japan,Metagenome for Antibiotic resistome in 5 WWTPs in Summer
+PRJEB79367,16,16,4,14,2019-12-10,2022-06-29,6,0,0,0.0,85.6,Nigeria,Unmatched data waiting for more details
+PRJNA527865,16,16,1,0,,,0,0,0,1.0,30.8,Chile,activated sludge metagenome from Chilean kraft pulp-mill effluents wit
+PRJEB85528,16,16,1,0,,,0,0,0,1.0,0.1,?,Application of antibiotics for the selective isolation of previously u
+PRJNA377913,16,16,8,0,,,0,0,0,1.0,4.9,USA,Global BNR systems raw sequence reads
+PRJNA876047,16,16,1,4,2020-11-20,2021-06-21,4,0,0,1.0,30.3,China,Hospital wastewater metagenomic sequencing
+PRJDB9350,16,16,5,5,2018-12-04,2019-01-23,1,0,0,1.0,22.0,Japan,Metagenome for Antibiotic resistome in 5 WWTPs in Winter
+PRJNA1113795,16,16,1,8,2023-01-18,2023-02-15,8,0,0,0.0,27.1,USA,Nanotrap Microbiome A Particles and Direct Extractions for Wastewater
+PRJNA1112452,16,16,1,6,2023-04-03,2023-12-06,6,0,0,0.0,14.8,USA,Microbes in BES antibiotics degradation
+PRJDB37169,15,15,1,3,2023-07-08,2023-07-14,3,0,0,1.0,72.7,missing,Metagenomic sequencing of wastewater treatment plant samples from Chon
+PRJNA1295694,15,15,1,4,2021-12-04,2024-05-21,4,0,0,1.0,38.9,China,ARGs in a small coastal watershed
+PRJNA1298225,15,15,1,2,2024-08-20,2024-12-05,2,0,0,1.0,104.9,China,Activated sludge sequencing data related to different virus extraction
+PRJNA862690,15,15,1,0,,,0,0,0,0.0,25.4,China,hospital wastewater samples Metagenome
+PRJNA1195544,15,15,1,1,2024-09-15,2024-09-15,1,0,0,1.0,52.0,China,Activated sludge metagenome raw sequence reads
+PRJNA1544828,15,15,2,5,2023-08-22,2023-11-29,4,0,0,1.0,40.1,Brazil,Antimicrobial resistance risk in aquatic metagenomes from Rio de Janei
+PRJNA1471480,15,15,1,1,2025-08-26,2025-08-26,1,0,0,1.0,21.0,China,Metagenomic analysis of anammox sludge
+PRJNA1194769,15,15,1,15,2014-01-01,2014-01-15,15,0,0,1.0,39.0,China,Fatty acids promote the evolution of antibiotic resistance in wastewat
+PRJEB59119,30,15,1,0,,,0,0,0,1.0,10.6,Portugal,Quantitative PCR versus metagenomics
+PRJNA600216,14,14,4,5,2018-07-04,2018-08-16,2,0,0,1.0,6.8,Canada,Microbial Communities of Arctic Wastewater and Freshwater
+PRJEB8087,21,14,4,10,2010-05-06,2012-12-12,8,0,0,1.0,64.9,Denmark,Metagenomes of Danish EBPR WWTPs
+PRJEB30654,14,14,1,4,2010-02-09,2016-10-17,4,0,0,1.0,19.5,Canada,Metagenomic sequencing of Rotating Biological Contactor biofilm sample
+PRJNA860773,14,14,2,9,2021-05-05,2021-09-05,9,0,0,0.0,38.2,China,Wastewater surveillance of pathogens 2021
+PRJNA718101,14,14,1,2,2020-01-10,2020-07-23,2,0,0,1.0,21.1,China,Functional microorganisms in sewage treatment process
+PRJNA1224513,14,14,9,2,2017-04-23,2017-05-26,1,0,0,0.0,36.6,South Korea,Korean Wastewater Treatment Plants Virome Data
+PRJNA942078,14,14,1,12,2016-11-29,2018-01-04,12,0,0,1.0,46.8,Germany,Shotgun metagenomic sequencing of raw sewage from Germany
+PRJNA534413,13,13,2,6,2016-09-28,2017-08-15,6,0,0,1.0,24.3,China,Microbial community and metagenome in a full-scale landfill leachate t
+PRJNA1050638,13,13,1,13,2021-10-02,2021-11-21,13,0,0,1.0,61.0,China,Activated sludge acclimation-Meta
+PRJNA529711,13,13,1,9,2014-04-28,2014-09-15,9,0,0,1.0,54.6,Canada,Bovine feedlot catch-basin metagenome Metagenome
+PRJNA1441335,13,13,1,0,,,0,0,0,1.0,88.4,Philippines,Metro Manila aquatic environment shotgun metagenomes 2024-2025
+PRJNA1426365,13,13,1,9,2024-03-29,2024-10-16,9,0,0,1.0,21.4,China,"Sulfammox reactor sludge and biofilm metagenomes, metatranscriptomes, "
+PRJNA1120823,12,12,4,1,2021-06-26,2021-06-26,1,0,0,0.0,9.2,Brazil,"METAGENOMICS AND RESISTOME OF THE SEWAGE IN THE CITY OF BELEM, PARA, B"
+PRJNA870978,12,12,1,12,2019-10-18,2019-12-04,12,0,0,1.0,44.5,China,metagenome-assembled genome Raw sequence reads
+PRJEB50804,12,12,1,4,2020-09-28,2021-02-16,4,0,0,1.0,23.6,Sweden,Parallel aerobic granular sludge and activated sludge reactors treatin
+PRJNA288131,24,12,6,10,2008-09-05,2013-08-21,2,0,0,0.0,14.1,Argentina,Shotgun sequencing on multiple activated sludge samples
+PRJNA1061070,12,12,1,1,2023-07-31,2023-07-31,1,0,0,1.0,0.1,Norway,The impact of microplastics on wastewater-originated bacteria
+PRJNA1134389,12,12,1,8,2023-04-25,2024-01-05,8,0,0,0.0,39.4,China,Metagenomic sequencing for the environment sample
+PRJEB57387,12,12,1,12,2021-04-20,2021-10-31,12,0,0,0.0,47.2,Saudi Arabia,Effect of decreasing hydraulic retention time of anaerobic membrane bi
+PRJNA894981,24,12,1,1,2021-03-20,2021-03-20,1,0,0,1.0,0.8,Germany,Microbial community structure of Geobacter spp. dominated biofilm anod
+PRJNA870701,12,12,1,12,2019-10-18,2019-12-04,12,0,0,1.0,44.6,China,metagenomes Raw sequence reads
+PRJNA807832,12,12,1,6,2017-11-11,2018-08-23,6,0,0,1.0,34.2,Singapore,EBPR community at 30 and 35 Degree
+PRJEB106782,12,12,1,1,2019-03-18,2019-03-18,1,0,0,1.0,68.3,Finland,Antibiotic resistance gene carriers revealed by a methylation-based ap
+PRJNA233578,12,12,1,0,,,0,0,0,0.92,13.9,China,Illumina shotgun sequencing reads from four municipal sewage wastewate
+PRJNA770854,12,12,12,1,2021-04-30,2021-04-30,1,0,0,0.0,40.6,China,metagenome-mxl
+PRJNA785287,12,12,1,1,2019-10-23,2019-10-23,1,0,0,1.0,21.9,China,Microbial community from Acid Mine Drainage passive treatment
+PRJNA1505527,12,12,1,2,2026-01-16,2026-01-18,2,0,0,1.0,38.6,China,Directed nutrition enhances quinoline transformation in bioelectrochem
+PRJNA1481875,12,12,1,3,2021-05-03,2022-01-09,3,0,0,0.0,85.0,Finland,Activated sludge microbial community dynamics and their links to nitro
+PRJNA1292405,12,12,1,0,,,0,0,0,1.0,84.7,Germany,Metagenomic profiling of raw wastewater: tool box for microbial evolut
+PRJNA655385,12,12,1,0,,,0,0,0,0.83,18.0,Australia,Metagenome of wastewater-derived enrichment cultures with different cu
+PRJNA824545,12,12,1,2,2020-12-07,2021-06-22,2,0,0,1.0,23.7,China,"Metagenomic data of influent, biological tank effluent and effluent fr"
+PRJNA649309,12,12,4,0,,,0,0,0,1.0,38.8,China,Phages associated with dominant functional bacteria in activated sludg
+PRJEB86516,36,12,1,2,2023-11-13,2024-05-05,2,0,0,0.0,26.1,Austria,Comparative wastewater virome analysis with different enrichment metho
+PRJNA1080688,12,12,1,1,2022-04-30,2022-04-30,1,0,0,1.0,27.0,China,PN and anammox activated sludge sample
+PRJNA1503463,12,12,1,12,2026-07-10,2026-07-21,12,0,0,0.0,0.0,China,Shotgun metagenomic sequencing of biofilm and suspended sludge from in
+PRJNA977080,12,12,1,12,2015-07-30,2021-03-16,12,0,0,1.0,2.3,USA,FastQ sequences of wastewater influent samples from pre-pandemic and p
+PRJNA1455368,12,12,1,12,2021-03-23,2023-11-30,12,0,0,1.0,39.4,USA,Longitudinal wastewater metagenome raw sequence reads from North Carol
+PRJNA1179682,12,12,1,0,,,0,0,0,0.0,1.0,Australia,Metagenomic sequencing of piggery wastewater
+PRJNA707111,11,11,1,11,2017-11-17,2021-06-05,11,0,0,1.0,41.3,China,nitrifying sludge from MBBR reactor Metagenome
+PRJNA1088855,11,11,1,6,2022-10-01,2023-09-27,6,0,0,0.0,12.6,USA,Microbes in BES selenate/selenite reduction reactors
+PRJNA438386,11,11,11,2,2016-10-05,2017-01-18,1,0,0,0.0,26.4,Singapore,Metagenomics analysis of virome in a wastewater reclamation plant by f
+PRJNA563508,11,11,1,0,,,0,0,0,1.0,58.5,China,metagenome sequencing Raw sequence reads
+PRJNA1021786,11,11,1,1,2023-01-01,2023-01-01,1,0,0,1.0,36.9,China,waste activated sludge metagenome
+PRJNA479723,11,11,1,1,2018-01-01,2018-01-01,1,0,0,0.0,0.6,Hong Kong,Nanopore metagenomics
+PRJNA521112,11,11,1,1,2015-07-07,2015-07-07,1,0,0,1.0,0.2,Romania,The role of complex algal-bacterial consortia in combined resource rec
+PRJNA1202891,11,11,4,1,2024-04-01,2024-04-01,1,0,0,1.0,34.4,Sri Lanka,Illumina metagenomic sequencing of Sri Lanka hospital and municipal wa
+PRJNA1336326,34,11,1,1,2024-10-08,2024-10-08,1,0,0,0.03,5.0,USA,Developing and Benchmarking One Health Genomic Surveillance Tools for 
+PRJNA833943,11,11,7,0,,,0,0,0,1.0,71.0,India,Waste water sample of Najafgarh Drain
+PRJEB76456,11,11,1,6,2022-11-09,2024-01-04,6,0,0,1.0,17.9,Denmark,Discovery of V. cholerae in Copenhagen sewage
+PRJEB30587,11,11,1,0,,,0,0,0,1.0,1.7,?,Revitilising_Informal_Settlements_and_their_Environments__RISE_
+PRJEB67571,12,11,1,11,2020-09-16,2022-09-02,11,0,0,1.0,135.4,Denmark,"Aalborg West wastewater treatment plant metagenome sequencing, assembl"
+PRJNA1132546,11,11,1,0,,,0,0,0,0.36,49.9,China,Consortium LIN treating antibiotic production wastewater from activate
+PRJNA655520,11,11,6,3,2018-01-29,2018-01-31,1,0,0,1.0,20.6,USA,Dissimilatory Phosphite Oxidation (DPO) metagenomes
+PRJNA718910,11,11,1,0,,,0,0,0,1.0,57.2,China,Metagenomic sequencing of wastewater treatment plants
+PRJNA1012837,10,10,1,1,2021-06-29,2021-06-29,1,0,0,1.0,55.7,China,STL activated sludge and biofilm microbiomes
+PRJNA1242202,10,10,1,1,2023-12-01,2023-12-01,1,0,0,0.0,0.6,Italy,Pivotal role of lactate-to-ethanol ratio in medium-chain fatty acids p
+PRJNA853368,16,10,1,6,2020-12-19,2020-12-24,6,0,0,1.0,69.4,USA,Wastewater Influent and Secondary Effluent Viral Metagenomes
+PRJNA1010860,10,10,2,5,2020-02-10,2020-03-09,3,0,0,0.0,1.2,Mexico,Hospital wastewater treatment plant Metagenome
+PRJNA1294767,10,10,10,0,,,0,0,0,1.0,0.2,China,Metagenome or environmental Raw sequence reads
+PRJNA1212861,10,10,1,5,2023-10-22,2023-10-30,5,0,0,1.0,22.4,China,swine wastewater Genome sequencing and assembly
+PRJNA937258,10,10,5,1,2020-10-19,2020-10-19,1,0,0,1.0,35.7,Israel,Greywater metagenomic sequencing
+PRJEB80084,10,10,1,10,2016-11-16,2018-11-20,10,0,0,1.0,55.9,Sweden,Hospital sewage resistome
+PRJNA505617,12,10,1,0,,,0,0,0,0.08,45.1,Hong Kong,wastewater metagenome Genome sequencing
+PRJNA1257089,10,10,1,10,2024-10-10,2024-12-22,10,0,0,0.0,0.0,China,Genome of microalgae bacteria granules
+PRJNA881607,10,10,1,10,2010-02-08,2013-04-05,10,0,0,1.0,82.3,USA,R1 EBPR Enrichment Bioreactor Microbial Community
+PRJNA743186,10,10,1,1,2019-08-05,2019-08-05,1,0,0,0.0,0.6,Denmark,On-site microbial community profiling at water resource recovery facil
+PRJNA323812,10,10,5,1,2015-10-25,2015-10-25,1,0,0,0.0,0.1,China,wastewater metagenome Genome sequencing
+PRJNA1000295,10,10,1,0,,,0,0,0,0.0,4.1,Italy,Microbial communities structural differences between a conventional ac
+PRJNA996968,10,10,3,7,2019-02-20,2019-11-19,4,0,0,0.0,0.0,USA,Seasonal variations in mcr gene diversity in bioaerosols generated dur
+PRJNA450306,10,10,1,1,2012-12-25,2012-12-25,1,0,0,0.0,22.8,China,BPA degrading microbial community Raw sequence reads
+PRJNA1182933,10,10,1,1,2021-11-16,2021-11-16,1,0,0,0.0,17.8,South Africa,WHOLE GENOME SEQUENCING UNRAVELS ANTIBIOTIC RESISTANCE PROFILES AND MU
+PRJNA1160010,9,9,1,0,,,0,0,0,1.0,43.0,China,Metagenomes of relcaimed water
+PRJNA1268756,9,9,1,1,2024-02-15,2024-02-15,1,0,0,0.0,0.0,Norway,MysteryMaster_a new demultiplexer for long read sequencing technology
+PRJNA901366,9,9,1,3,2021-11-01,2022-10-01,3,0,0,1.0,38.2,China,bioreactor sludge in trace fluoroquinolones Raw sequence reads
+PRJDB9353,9,9,1,1,2019-08-09,2019-08-09,1,0,0,1.0,20.3,Japan,Metagenome for antibiotic resistome in WWTP E in summer
+PRJNA974210,9,9,1,1,2020-03-19,2020-03-19,1,0,0,1.0,35.7,China,Exhaustive understanding of RBC microbiomes
+PRJEB82992,9,9,1,6,2023-03-15,2024-03-01,6,0,0,1.0,49.9,Switzerland,NYMPHE D2.2 - Database of metagenomic data and metadata for all microb
+PRJNA477990,9,9,9,0,,,0,0,0,1.0,0.1,China,Microbial diveristy in Lasha WWTPs
+PRJNA1237992,9,9,1,9,2023-03-14,2023-09-16,9,0,0,0.0,36.4,China,Performance and community analysis of a novel pilot-scale airlift inne
+PRJNA689626,9,9,1,2,2020-09-07,2020-09-19,2,0,0,0.0,35.8,China,active sludge metagenome
+PRJNA1444478,9,9,1,1,2024-11-26,2024-11-26,1,0,0,1.0,4.6,China,Wastewater microbiome
+PRJNA1372628,9,9,1,1,2025-10-17,2025-10-17,1,0,0,0.0,33.4,China,2025 PHB-denitrification-FBBR
+PRJDB35963,9,9,1,9,2024-01-08,2025-02-13,9,0,0,0.0,1.4,Japan,Quantification of Cefotaxime-Resistant Escherichia coli and Class 1 In
+PRJNA1029248,20,9,5,8,2018-04-28,2021-10-15,4,0,0,1.0,38.4,China,Sequencing-guided re-estimation and promotion of cultivability for env
+PRJNA824328,9,9,1,1,2020-10-16,2020-10-16,1,0,0,1.0,0.0,China,"16S rRNA gene sequencing data of influent, activated sludge, and efflu"
+PRJNA824635,9,9,1,1,2020-10-16,2020-10-16,1,0,0,1.0,25.5,China,"Metagenomic data of influent, activated sludge and effluent from XH wa"
+PRJNA1252287,9,9,1,0,,,0,0,0,1.0,33.3,China,Macrogenomes of SAs bioremediation microecosystems SA
+PRJNA1127020,9,9,1,3,2023-06-01,2023-10-04,3,0,0,1.0,21.9,China,Activated sludge metagenomic sequencing
+PRJNA655112,9,9,1,1,2018-07-06,2018-07-06,1,0,0,0.0,3.7,India,"Textile industry wastewater effluent dominated by Shewanellaceae, Bact"
+PRJNA769117,9,9,1,9,2022-05-12,2023-04-26,9,0,0,1.0,0.1,USA,GenomeTrakr wastewater project: ADRDL South Dakota
+PRJNA1510345,9,9,1,9,2026-02-17,2026-04-19,9,0,0,1.0,22.6,China,Metagenomic sequencing of IFAS reactor under quorum-sensing signal mol
+PRJNA1516207,9,9,1,5,2026-01-02,2026-01-29,5,0,0,1.0,35.9,China,activated sludge metagenome Raw sequence reads
+PRJNA1133033,9,9,1,3,2015-03-17,2015-04-28,3,0,0,1.0,1.1,USA,DNA virus dynamics and diversity across different stages of wastewater
+PRJNA792038,9,9,1,9,2021-04-10,2021-09-08,9,0,0,1.0,24.0,China,microbial communities in an anaerobic-anoxic-aerobic bioreactor
+PRJNA892917,9,9,1,8,2016-10-25,2017-04-09,8,0,0,1.0,35.2,Germany,Metagenomic inventory of the Lockwitzbach River microbiome and resisto
+PRJNA817211,9,9,3,0,,,0,0,0,1.0,29.6,USA,Wastewater metagenome and assembly
+PRJNA838500,9,9,1,2,2020-06-08,2021-01-23,2,0,0,0.0,0.4,China,Sludge samples from ABRs
+PRJNA1338120,27,9,1,1,2025-09-04,2025-09-04,1,0,0,1.0,0.1,China,Carbon to nitrogen ratio of microbial community for carbon supplementa
+PRJNA1252383,9,9,1,0,,,0,0,0,1.0,40.3,China,Macrogenomes of SAs bioremediation microecosystems SA-HA
+PRJNA869027,9,9,1,0,,,0,0,0,1.0,22.7,China,Metagenomics of the oral medical sewage
+PRJNA1202705,9,9,1,5,2024-01-08,2024-01-12,5,0,0,0.0,0.1,China,Response of denitrifying microbes to antibiotics and carbon source
+PRJEB83306,18,9,1,3,2019-03-18,2019-03-26,3,0,0,0.0,25.6,Finland,Sulfonamide resistance gene sul4 is hosted by common wastewater sludge
+PRJNA1223689,8,8,2,6,2023-10-24,2024-03-08,4,0,0,1.0,4.5,Belgium,Wastewater analyses for animal virus surveillance: A pilot study in ur
+PRJEB68161,8,8,1,0,,,0,0,0,1.0,16.2,Italy,Dispersion of antimicrobial resistant bacteria in pig farms and in the
+PRJEB10139,13,8,2,3,2014-08-01,2015-01-21,2,0,0,1.0,8.9,Denmark,Retrieval of Commamox genomes using metagenomics
+PRJNA941081,8,8,1,4,2020-09-14,2020-09-18,4,0,0,0.0,36.0,South Korea,Microbial and Viral communities in wastewater treatment plants
+PRJNA860353,8,8,8,0,,,0,0,0,1.0,30.7,China,The dairy environmental samples
+PRJEB34410,8,8,1,0,,,0,0,0,0.0,37.6,United Kingdom,Secrets of the hospital underbelly: abundance of antimicrobial resista
+PRJNA1313604,8,8,1,1,2023-11-23,2023-11-23,1,0,0,1.0,55.2,China,Functional gene annotation and degradation characteristics of plastic-
+PRJNA264280,8,8,1,5,2012-06-14,2013-04-03,5,0,0,0.0,10.0,Germany,Abundance of antibiotic resistance genes and structure of the microbia
+PRJNA1531472,8,8,1,0,,,0,0,0,1.0,22.3,China,Electrically enhanced bio-nest for low C/N ratio piggery wastewater tr
+PRJNA616359,8,8,1,7,2001-02-23,2006-11-06,7,0,0,0.0,16.0,USA,Viral metagenomics of wastewater
+PRJNA779449,8,8,1,4,2019-06-06,2019-09-28,4,0,0,1.0,34.1,Canada,Activated sludge for partial nitritation Metagenomic assembly
+PRJNA1113848,8,8,1,8,2021-03-29,2021-09-16,8,0,0,1.0,49.7,Poland,Low temperature effects on bacterial community dynamics and process ef
+PRJNA1516879,8,8,1,0,,,0,0,0,1.0,35.6,China,Efficient carbon source recovery by US/Sponge iron/PDS system: implica
+PRJNA639674,8,8,8,0,,,0,0,0,1.0,43.7,China,activated sludge metagenome Raw sequence reads
+PRJNA649407,8,8,1,1,2018-10-31,2018-10-31,1,0,0,0.0,2.7,India,Microbial genes involved in the aromatic compound degradation decipher
+PRJNA234348,8,8,1,2,2011-10-03,2011-10-11,2,0,0,0.0,0.0,China,Batch experiment sludge Metagenome
+PRJNA1020651,8,8,1,2,2017-10-26,2019-04-12,2,0,0,0.0,43.1,Poland,Microbial consortium from extremely effective sugar factory wastewater
+PRJNA1023964,8,8,3,3,2021-08-02,2021-08-25,1,0,0,1.0,19.8,USA,Wastewater and river metagenomes
+PRJNA1223851,8,8,1,0,,,0,0,0,1.0,25.3,Spain,Characterization of the wastewater resistome and mobilome at community
+PRJNA1232215,16,8,1,4,2023-11-20,2024-02-23,4,0,0,1.0,18.7,USA,Full-Scale EBPR DNA and RNA Sequencing
+PRJNA728386,10,8,3,3,2019-10-19,2020-11-09,3,0,0,1.0,6.3,China,Rapid Absolute Quantification of Pathogen and ARG by Nanopore Sequenci
+PRJNA376229,8,8,1,0,,,0,0,0,1.0,16.7,China,Ecological wastewater treatment
+PRJNA1166946,8,8,1,1,2021-09-21,2021-09-21,1,0,0,1.0,79.9,China,High-throughput sequencing data to disclose the bidirectional virus-ba
+PRJNA526679,8,8,1,4,2018-12-05,2018-12-13,4,0,0,1.0,17.4,Israel,Israel Pilot-Scale Hospital Wastewater Treatment System Raw sequence r
+PRJNA391484,8,8,2,0,,,0,0,0,0.0,2.4,USA,Lab-scale mainstream and sidestream anammox MBBR raw sequence reads
+PRJNA734822,8,8,1,0,,,0,0,0,1.0,42.6,China,Wastwater Metagenome
+PRJNA574406,7,7,1,0,,,0,0,0,1.0,10.0,India,Shotgun metagenomics of the microbial communities from a refinery wast
+PRJNA897867,7,7,1,4,2021-08-16,2021-11-15,4,0,0,1.0,13.3,USA,Calumet S2EBPR demonstration
+PRJNA646165,7,7,3,0,,,0,0,0,1.0,1.0,USA,Engineered Biological Nitrogen Removal Processes Metagenome and Metatr
+PRJNA672704,14,7,2,0,,,0,0,0,1.0,10.6,USA,Surveillance of ARGs in Environmental Waters
+PRJNA226634,17,7,1,4,2010-10-07,2011-02-25,4,0,0,1.0,1.4,Singapore,UluPandan WasteWater Sludge Metagenome
+PRJNA1475534,7,7,1,4,2025-01-14,2025-02-05,4,0,0,0.0,20.8,USA,Developing and Benchmarking One Health Genomic Surveillance Tools for 
+PRJEB129081,7,7,2,0,,,0,0,0,0.0,26.6,Germany,Viral metagenomes and 16S/18S rRNA gene amplicons of wastewater and re
+PRJNA226633,8,7,1,4,2010-10-07,2011-02-25,4,0,0,1.0,543.0,Singapore,UluPandan WasteWater Sludge Metatranscriptome
+PRJEB79274,7,7,1,7,2023-03-07,2024-02-21,7,0,0,1.0,340.0,Latvia,Hospital metagenome sewage study
+PRJNA874490,7,7,1,5,2021-08-12,2021-12-08,5,0,0,1.0,47.1,USA,Reference-independent conversion between metagenomic relative abundanc
+PRJNA428383,7,7,1,0,,,0,0,0,1.0,29.0,USA,Metagenomic Sequencing of a Groundwater Replenishment System in Orange
+PRJNA815463,7,7,1,0,,,0,0,0,1.0,246.9,China,Activated sludge and Biofilm Raw sequence reads
+PRJNA661613,7,7,1,2,2020-06-30,2020-07-01,2,0,0,1.0,41.2,USA,California sewage metatranscriptomes enriched for respiratory viruses
+PRJNA767697,7,7,1,0,,,0,0,0,0.0,0.4,Argentina,"Structure and dynamics of a newly isolated microbial consortium, effic"
+PRJNA807537,7,7,1,1,2021-05-24,2021-05-24,1,0,0,1.0,53.8,Canada,shotgun sequencing for UASB reactor operated under different temperatu
+PRJNA1290212,6,6,1,1,2024-10-10,2024-10-10,1,0,0,1.0,44.6,China,Metagenomic sequencing
+PRJNA1163518,6,6,1,3,2022-07-17,2022-08-28,3,0,0,1.0,37.0,China,Denitrifying anaerobic methane oxidation enriched culture metagenome
+PRJNA1243729,6,6,1,6,2023-11-17,2024-04-15,6,0,0,1.0,52.5,China,In-situ formation of continuous-flow aerobic granular sludge enhanced 
+PRJDB36905,6,6,1,2,2024-05-22,2024-05-23,2,0,0,0.0,36.0,missing,"Metagenomic sequencing of humans, pigs, and environment along the pork"
+PRJNA892655,6,6,1,4,2021-11-18,2022-01-18,4,0,0,1.0,86.0,China,activated sludge microbial community metagenomic sequencing
+PRJDB17225,6,6,1,0,,,0,0,0,0.0,0.1,Japan,Different light wavelengths effect on AD
+PRJDB41755,6,6,1,2,2023-09-20,2023-11-05,2,0,0,0.0,75.8,missing,Metagenome for river around the hospital (PRJCA051371)
+PRJNA669352,6,6,6,1,2018-01-05,2018-01-05,1,0,0,1.0,39.9,Hong Kong,Microbiome assembly for sulfonamide subsistence and the transfer of ge
+PRJNA1293297,6,6,6,0,,,0,0,0,1.0,21.6,China,Metagenomes of microbial consortium from activated sludge enrichments.
+PRJNA1331792,6,6,1,1,2024-09-16,2024-09-16,1,0,0,1.0,27.1,China,Signaling role of phytohormone 6-Benzylaminopurine in augmenting salin
+PRJNA1175604,6,6,2,0,,,0,0,0,1.0,22.1,China,FSA FSB soilA1 soilA2 soilB1 soilB2 SB5E SB5N SB5S SB5W SB20E SB20N SB
+PRJDB19716,6,6,1,1,2022-05-19,2022-05-19,1,0,0,1.0,56.9,Japan,Metagenome Raw sequence reads of intracellular DNA and extracellular D
+PRJEB90074,6,6,1,0,,,0,0,0,1.0,69.4,United Kingdom,River_water_and_wastewater_short_read_metagenomics
+PRJEB74089,6,6,1,0,,,0,0,0,0.0,25.7,New Zealand,Exploiting the ancient microbial response to reactive oxygen species t
+PRJNA755874,6,6,1,1,2019-10-23,2019-10-23,1,0,0,0.0,22.8,China,Microbial community from Acid Mine Drainage passive treatment
+PRJNA451405,12,6,1,2,2013-12-03,2014-01-30,2,0,0,1.0,0.1,USA,Microbial diversity in anaerobic digestion of sludge at different temp
+PRJNA1264682,6,6,1,0,,,0,0,0,1.0,41.5,China,Evolution of Plasmid-Harboring E. coli under Ciprofloxacin Stress
+PRJNA1262910,6,6,2,2,2024-10-17,2024-11-17,1,0,0,1.0,34.5,China,Activated sludge metagenome
+PRJNA1433152,6,6,1,2,2025-03-20,2025-07-17,2,0,0,1.0,24.7,China,activated sludge metagenome Raw sequence reads
+PRJNA532515,6,6,1,0,,,0,0,0,0.0,3.3,Portugal,Urban wastewater treatment plant
+PRJNA1016107,6,6,1,6,2021-05-13,2021-05-18,6,0,0,1.0,35.3,China,"1,4-dioxane degrading consrotium"
+PRJNA706875,6,6,1,6,2019-11-30,2020-08-28,6,0,0,1.0,43.4,China,activated sludge Raw sequence reads
+PRJNA704102,6,6,1,0,,,0,0,0,0.0,22.1,China,activated sludge microbiome
+PRJNA508305,6,6,2,2,2013-04-07,2013-09-05,1,0,0,1.0,32.2,Argentina,Stabilization Pond Raw sequence reads
+PRJNA1171385,6,6,1,0,,,0,0,0,1.0,70.2,China,The metagenomic data raw sequence reads of autotroph-heterotroph anamm
+PRJNA388734,58,6,2,2,2016-03-01,2016-03-17,1,0,0,1.0,18.8,Hong Kong,samples from sewage Raw sequence reads
+PRJNA381906,6,6,2,3,2015-05-15,2015-09-15,3,0,0,0.0,27.5,China,air metagenome Raw sequence reads
+PRJNA391517,6,6,1,0,,,0,0,0,1.0,8.1,USA,Anaerobic Fermentation of Food Waste
+PRJNA1049070,6,6,1,6,2016-05-01,2022-03-03,6,0,0,1.0,27.1,?,Community succession analysis for phenolic pollution treatment
+PRJNA1467414,6,6,1,1,2025-12-22,2025-12-22,1,0,0,1.0,21.8,China,Metagenomic analysis of sludge microbial communities during thiocyanat
+PRJNA612238,6,6,6,6,2018-06-30,2018-11-30,1,0,0,0.0,25.0,China,Metagenomics of the hospital sewage
+PRJNA1020637,12,6,1,0,,,0,0,0,1.0,9.8,France,"Plasmid-enriched metagenomes from a lake, wastewater treatment plant a"
+PRJNA1082082,7,6,1,6,2020-11-12,2022-05-11,6,0,0,1.0,4.9,Netherlands,Activated sludge from a Dutch wastewater treatment plant
+PRJNA1074543,6,6,2,0,,,0,0,0,0.0,30.6,Italy,Metagenomic assembly of enriched microbial consortia from a wastewater
+PRJNA944788,6,6,1,0,,,0,0,0,1.0,47.6,missing,activated sludge Raw sequence reads
+PRJNA1197540,6,6,1,1,2023-10-02,2023-10-02,1,0,0,0.0,0.3,Finland,Dual role of carbon monoxide in medium-chain fatty acids production fr
+PRJNA812772,6,6,1,6,2021-02-11,2021-04-21,6,0,0,0.0,28.9,USA,Microbiome analysis for wastewater surveillance during COVID-19
+PRJNA713321,6,6,1,4,2017-06-28,2018-02-14,4,0,0,0.0,17.7,Italy,Metagenome of Photobioreactors treating municipal wastewater
+PRJEB101125,6,6,1,6,2024-08-20,2024-09-23,6,0,0,1.0,270.7,Germany,Wastewater-based epidemiology for public health– benefits and trade-of
+PRJDB27533,6,6,1,1,2021-11-02,2021-11-02,1,0,0,0.0,0.1,missing,Henan agricultural soil (PRJCA014300)
+PRJNA530189,6,6,1,3,2016-06-22,2016-08-30,3,0,0,1.0,22.9,USA,activated sludge metagenome Raw sequence reads
+PRJNA1202574,6,6,6,0,,,0,0,0,1.0,22.5,China,"HS-AD-1,HS-AD-2,HS-AD-3,HSP-AD-1,HSP-AD-2,HSP-AD-3,RS-AD-1,RS-AD-2,RS-"
+PRJNA1073536,6,6,1,2,2023-02-27,2023-05-08,2,0,0,1.0,109.8,China,Responses to PLA Plastic during Nitrification-Denitrification Processe
+PRJEB81427,6,6,1,0,,,0,0,0,1.0,15.3,Italy,Impact of Nutritional Interventions on Chicken Gut Microbiome
+PRJNA1203075,6,6,3,0,,,0,0,0,1.0,10.8,Sri Lanka,Nonopore squencing of Sri Lanka hospital and minicipal wastewater samp
+PRJNA1219550,6,6,1,0,,,0,0,0,0.0,14.6,India,Multifunctional granules
+PRJNA720805,6,6,1,1,2014-05-17,2014-05-17,1,0,0,1.0,52.3,Singapore,Mesocosm sludge bioreactors under sustained 3-chloroaniline (3-CA) str
+PRJNA1344338,6,6,1,6,2024-07-23,2024-09-25,6,0,0,0.0,3.1,USA,Passive Wastewater Surveillance in a Low-Population Nursing Home
+PRJNA1029899,6,6,2,2,2020-01-28,2020-02-19,2,0,0,0.0,41.7,Spain,input and output water from a WWTP in Alicante: prokaryotic and viral 
+PRJNA908221,6,6,1,0,,,0,0,0,1.0,104.3,USA,Co-occurrence and cooperation between comammox and anammox bacteria in
+PRJNA791385,6,6,2,1,2021-11-30,2021-11-30,1,0,0,0.0,0.1,USA,GenomeTrakr wastewater project: Data of Limited Quality
+PRJNA796130,6,6,2,1,2020-09-29,2020-09-29,1,0,0,1.0,23.9,China,"Metagenomic data of influent, activated sludge and effluent from HX an"
+PRJNA1030159,6,6,1,0,,,0,0,0,0.33,33.7,China,Metagenomic and metatranscriptomic datasets of TAP-degrading consortiu
+PRJNA1473520,6,6,1,3,2025-07-18,2025-11-25,3,0,0,1.0,36.6,China,Trace sodium acetate-mediated energy compensation stabilizes anaerobic
+PRJNA1101684,6,6,1,1,2021-06-22,2021-06-22,1,0,0,0.0,0.2,Russia,Zvenigorod_wastewater Raw sequence reads
+PRJNA1100173,6,6,1,1,2021-09-21,2021-09-21,1,0,0,1.0,109.6,China,The high-throughput sequencing data of coking wastewater OHO biologica
+PRJNA1092354,6,6,1,2,2022-10-31,2024-03-08,2,0,0,1.0,53.5,China,Metagenome of activated sludge Raw sequence reads
+PRJNA1091428,6,6,2,0,,,0,0,0,1.0,14.2,Uganda,Metagenomics insight into the microbial resistome and virulome composi
+PRJNA1505060,6,6,1,0,,,0,0,0,0.83,70.6,China,Mining in situ polyphosphate-accumulating organisms from a wastewater 
+PRJNA1116819,6,6,1,0,,,0,0,0,0.0,39.4,missing,Metagenomic sequencing of anaerobic digestion reactors
+PRJNA323729,6,6,6,2,2014-06-03,2014-07-02,1,0,0,1.0,0.2,South Africa,wastewater metagenome Genome sequencing and assembly
+PRJNA1311758,6,6,1,6,2025-02-21,2025-02-26,6,0,0,1.0,35.9,China,macrogene sequencing MJ20240806015
+PRJNA1148969,6,6,1,6,2022-07-29,2023-05-02,6,0,0,1.0,23.3,USA,CANDO+P omics analysis
+PRJNA1221622,5,5,1,3,2024-04-05,2024-08-14,3,0,0,0.0,38.9,China,Activated sludge high-throughput sequencing and metagenomic sequencing
+PRJEB123146,5,5,1,0,,,0,0,0,1.0,94.6,Germany,Metagenomics of the nitrifying community in a full-scale municipal was
+PRJEB13978,11,5,1,0,,,0,0,0,1.0,4.7,?,“Candidatus Propionivibrio aalborgensis”: a novel glycogen accumulatin
+PRJNA322674,6,5,2,5,2013-03-03,2015-04-08,4,0,0,1.0,9.6,USA,activated sludge metagenome Genome sequencing and assembly
+PRJNA1026751,5,5,2,0,,,0,0,0,1.0,12.1,South Africa,metagenomic characterisation of municipal wastewater treatment plants 
+PRJNA838067,5,5,1,1,2021-04-01,2021-04-01,1,0,0,0.0,30.1,China,Metagenomic sequencing data from LT Sewage Treatment Plant
+PRJEB6461,5,5,1,1,2012-03-01,2012-03-01,1,0,0,1.0,2.5,China,Analysis of metagenome in a full scale tannery wastewater treatment
+PRJNA472060,5,5,1,3,2016-06-21,2016-08-09,3,0,0,1.0,27.5,USA,Reclaimed water Metagenome
+PRJNA352316,20,5,1,5,2015-05-27,2015-09-24,5,0,0,0.0,0.0,China,activated sludge metagenome Raw sequence reads
+PRJDB37165,5,5,1,1,2023-08-02,2023-08-02,1,0,0,1.0,72.7,missing,"Metagenomic sequencing of hospital wastewater samples from Chongqing, "
+PRJDB20415,5,5,1,4,2024-09-07,2024-09-12,4,0,0,1.0,6.9,Japan,Metagenomic survey and whole genome sequencing of antimicrobial resist
+PRJNA1067729,5,5,1,1,2023-11-16,2023-11-16,1,0,0,1.0,3.1,China,Bacteria Raw sequence reads
+PRJNA1445238,5,5,1,1,2021-08-19,2021-08-19,1,0,0,1.0,37.0,Israel,Metagenomic characterization of microbial communities across treatment
+PRJNA579484,5,5,1,0,,,0,0,0,0.0,1.6,Germany,Microbial diversity (16S rRNA gene) at different stages of a wastewate
+PRJNA842158,5,5,1,5,2019-04-30,2019-10-27,5,0,0,1.0,21.3,South Korea,Biofilms grown in nitrous oxide reducing biotrickling filter operated 
+PRJDB20466,5,5,4,4,2021-09-21,2021-11-24,1,0,0,1.0,58.8,Japan,Metabolic potential of Candidatus Saccharimonadia in activated sludge
+PRJNA665486,5,5,1,0,,,0,0,0,1.0,37.5,Portugal,wastewater metagenome Metagenome
+PRJNA792335,5,5,1,5,2020-11-30,2021-02-12,5,0,0,1.0,141.6,China,GAOs model metagenomic sequencing
+PRJNA791704,11,5,1,5,2020-11-30,2021-02-12,5,0,0,1.0,48.0,China,GAOs model metagenomic sequencing
+PRJNA693982,5,5,1,2,2016-10-24,2016-10-27,2,0,0,1.0,34.0,China,Airborne metagenome in Hong Kong
+PRJNA684458,5,5,1,1,2019-12-04,2019-12-04,1,0,0,0.0,39.3,China,active sludge metagenome
+PRJNA691751,5,5,1,0,,,0,0,0,1.0,6.2,Netherlands,Full-scale wastewater treatment plant bioreactor metagenomic sequencin
+PRJNA1086649,5,5,5,1,2021-12-26,2021-12-26,1,0,0,1.0,22.8,China,pig slaughter environment metagenome Raw sequence reads
+PRJNA1077074,5,5,1,3,2022-05-09,2023-01-27,3,0,0,0.0,24.8,China,activesludge Raw sequence reads
+PRJNA1229137,5,5,1,5,2023-05-20,2023-05-24,5,0,0,1.0,37.3,?,Viral metagenome
+PRJNA1262907,5,5,2,2,2024-05-18,2025-03-10,1,0,0,1.0,37.1,China,Activated sludge metagenome
+PRJNA1309100,5,5,3,2,2023-05-22,2023-05-23,1,0,0,0.0,53.4,South Africa,Temporal variations of resistomes in wastewater and river water
+PRJNA1132988,5,5,1,5,2022-03-19,2022-03-23,5,0,0,1.0,38.6,Taiwan,Airborne antibiotic resistance genes in a wastewater treatment plant
+PRJNA1181595,5,5,1,0,,,0,0,0,1.0,36.3,China,DIN induce aerobic granular sludge Raw sequence reads
+PRJNA1302307,5,5,1,0,,,0,0,0,1.0,36.2,China,activated sludge Raw sequence reads
+PRJNA1557784,5,5,1,5,2025-11-03,2026-05-12,5,0,0,1.0,0.0,China,Activated Sludge Sequencing
+PRJNA595483,5,5,2,2,2016-10-17,2016-10-19,1,0,0,1.0,1.3,Czech Republic,Extended-spectrum beta-lactamase-producing Escherichia coli and antibi
+PRJNA1192411,5,5,2,3,2024-08-18,2024-09-19,3,0,0,1.0,50.9,Netherlands,Sampling vicinity of industrial settings for pathogens and GMO identif
+PRJNA1171402,5,5,1,0,,,0,0,0,1.0,34.4,China,The virome data raw sequence reads of autotroph-heterotroph anammox sy
+PRJNA233634,6,5,2,1,2013-02-01,2013-02-01,1,0,0,0.0,0.0,nanjing,activated sludge metagenome
+PRJEB50470,5,5,3,4,2019-11-27,2020-03-03,3,0,0,1.0,36.9,Sweden,Phages in treated wastewater
+PRJNA948647,15,5,1,5,2019-02-26,2019-10-03,5,0,0,1.0,1.4,Switzerland,Raw MiSeq data using three different nucleic acids pre-amplification p
+PRJNA945245,5,5,5,1,2022-09-01,2022-09-01,1,0,0,1.0,168.4,Russia,wastwater and activated sludge from wastewater plants Raw sequence rea
+PRJNA906478,5,5,1,5,2019-12-06,2019-12-10,5,0,0,1.0,51.8,missing,Genome in rural sewage
+PRJNA1260489,5,5,1,5,2023-10-28,2024-01-11,5,0,0,0.0,47.4,China,The study of algal-bacterial symbiosis
+PRJNA1261460,5,5,1,5,2024-03-01,2024-07-28,5,0,0,1.0,34.4,China,Metagenomic sequencing was carried out on the Illumina NovaSeq platfor
+PRJEB91364,5,5,5,0,,,0,0,0,1.0,90.5,China,Metagenomic sequencing of environmental extracellular vesicles from wa
+PRJNA743350,10,5,2,2,2018-02-26,2018-04-19,1,0,0,1.0,6.6,USA,Comparison of one-stage and two-stage Anammox bioreactor microbial com
+PRJNA482680,6,5,2,5,2014-07-21,2014-12-15,3,0,0,1.0,53.7,Canada,Wastewater Metagenome
+PRJNA509633,4,4,1,4,2013-09-19,2015-10-27,4,0,0,1.0,115.4,USA,Activated Sludge Metagenome Raw sequence reads
+PRJNA524249,4,4,1,3,2017-01-11,2017-08-04,3,0,0,1.0,66.3,China,Diverse species of Rhodocyclales Genome sequencing and assembly
+PRJNA743546,4,4,1,4,2017-07-17,2017-07-20,4,0,0,1.0,103.2,USA,Metagenomes and metatranscriptomes from polychlorinated biphenyl (PCB)
+PRJEB38840,12,4,1,4,2015-12-04,2017-10-03,4,0,0,0.67,50.6,Switzerland,Monitoring of the bacterial communities of aerobic granular sludge dur
+PRJNA478263,4,4,1,4,2013-10-08,2013-11-06,4,0,0,1.0,37.2,China,Shatin WWTP AS samples Raw sequence reads
+PRJNA943554,4,4,1,1,2020-12-12,2020-12-12,1,0,0,1.0,25.1,China,Metagenomic sequencing analyses of wastewater
+PRJNA917221,4,4,1,1,2019-10-28,2019-10-28,1,0,0,1.0,50.9,China,activated sludge metagenome Raw sequence reads
+PRJNA1310489,4,4,1,2,2022-11-21,2023-01-09,2,0,0,1.0,24.9,China,Metagenome for the first time landfill leachate treatment with anammox
+PRJNA1464013,4,4,1,0,,,0,0,0,1.0,41.1,China,Microbial sequencing data from the Longnan pilot-scale wastewater trea
+PRJNA1466838,4,4,1,1,2024-01-01,2024-01-01,1,0,0,0.0,34.1,Italy,WGS of the microbial communities extracted from sewage sludge
+PRJNA236430,4,4,1,1,2013-01-07,2013-01-07,1,0,0,1.0,33.1,China,Metagenomic datasets of activated sludge samples
+PRJNA1251831,4,4,1,0,,,0,0,0,1.0,32.2,China,Macrogenomes of SAs bioremediation microecosystems J and HA
+PRJNA1092107,4,4,1,1,2022-06-16,2022-06-16,1,0,0,0.0,31.2,USA,Advancing source tracking: systematic review and source-specific genom
+PRJNA244282,4,4,1,0,,,0,0,0,0.0,4.3,South-West Germany,Abundance of antibiotic resistance genes and structure of the microbia
+PRJNA1542428,4,4,1,1,2026-01-23,2026-01-23,1,0,0,1.0,39.3,China,Shotgun metagenomic sequencing of activated sludge microbiome for micr
+PRJNA1156690,4,4,1,4,2023-07-15,2024-02-02,4,0,0,0.0,1.8,USA,Metagenomes and Metagenome-Assembled Genomes from Microbial Communitie
+PRJNA1288039,4,4,1,1,2024-06-15,2024-06-15,1,0,0,1.0,42.9,China,Metagenomics of wastewater
+PRJNA772783,4,4,1,4,2020-11-20,2021-06-20,4,0,0,0.0,2.3,USA,Sequencing of SARS-CoV-2 in Wastewater-Washoe County
+PRJNA1530425,4,4,1,4,2025-07-07,2025-12-24,4,0,0,1.0,0.0,China,"Performance evaluation, key enzymatic activity, antioxidant response a"
+PRJNA1490090,4,4,1,0,,,0,0,0,1.0,49.2,China,Metagenomics of pilot-scale algal-bacterial photobioreactor for simult
+PRJNA705238,4,4,1,1,2015-09-22,2015-09-22,1,0,0,1.0,10.1,China,Comparative metagenomic analysis of microbial community and biological
+PRJNA767800,4,4,1,2,2021-09-20,2021-10-25,2,0,0,0.0,12.0,?,GenomeTrakr wastewater project: protocol pilot exercise
+PRJNA1089500,4,4,1,0,,,0,0,0,0.0,168.4,Hong Kong,Single-cell sequencing of activated sludge
+PRJNA1356307,4,4,2,1,2025-06-06,2025-06-06,1,0,0,0.0,37.4,China,The encapsulated biofiller-based anaerobic/anoxic/oxic/anoxic (EB-AAOA
+PRJNA1029559,4,4,2,2,2019-03-26,2019-05-14,1,0,0,0.0,5.9,Spain,Metagenomic water samples of Alicante city (Spain)
+PRJNA1037517,4,4,1,0,,,0,0,0,1.0,21.9,Uruguay,Unveiling the hidden diversity and functional role of Chloroflexota in
+PRJNA1154997,4,4,1,4,2023-10-05,2024-01-18,4,0,0,1.0,22.7,China,65f7a5699a0a873b04532e7c--L1EIA3002647--A2.R1.raw.fastq.gz Raw sequenc
+PRJNA1061829,8,4,2,1,2021-06-01,2021-06-01,1,0,0,1.0,3.8,Spain,Shotgun metagenomes from ibuprofen-degrading microbial consortia
+PRJNA1068094,4,4,1,2,2022-10-24,2023-03-06,2,0,0,1.0,9.9,USA,O'Brien S2EBPR pilot
+PRJNA552406,4,4,3,4,2016-09-05,2019-02-27,2,0,0,1.0,25.6,South Korea,Metagenome data of the wastewater taken from activated sludge tank in 
+PRJNA308055,8,4,1,1,2015-03-05,2015-03-05,1,0,0,0.5,5.0,China,bacterial raw sequence reads
+PRJNA395784,4,4,1,4,2014-06-21,2015-08-21,4,0,0,0.0,26.7,Brazil,"An overview of the virome in wastwater in Brasilia, Brazil by High-thr"
+PRJNA397656,4,4,2,4,2014-03-01,2014-10-01,3,0,0,1.0,23.9,China,activated sludge metagenome Raw sequence reads
+PRJNA407411,4,4,1,1,2015-07-22,2015-07-22,1,0,0,1.0,35.8,Germany,Live-Dead discrimination analysis is essential for molecular biology e
+PRJNA383079,4,4,1,1,2016-01-05,2016-01-05,1,0,0,0.0,0.1,China,bioreactor sludge metagenome Raw sequence reads
+PRJNA302571,10,4,2,2,2011-10-30,2011-11-30,1,0,0,0.9,57.8,?,Lignocellulolytic bacteria and archaea from anaerobic digesters Metage
+PRJNA1004976,4,4,1,1,2022-03-15,2022-03-15,1,0,0,0.0,42.6,Brazil,Exploring the swine farm environment
+PRJNA856714,4,4,1,1,2022-04-18,2022-04-18,1,0,0,0.0,2.9,USA,Wastewater Surveillance Raw sequence reads
+PRJEB69678,4,4,1,4,2021-03-02,2021-07-13,4,0,0,1.0,461.1,France,Development of an in vitro biofilm model for the study of the impact o
+PRJNA1236729,4,4,4,1,2022-04-20,2022-04-20,1,0,0,0.0,19.3,India,Metagenomics of cyanide containing wastewater
+PRJNA1259511,4,4,1,4,2023-08-04,2024-04-11,4,0,0,1.0,28.0,Mexico,Contaminated river receiving untreated wastewater Metagenome
+PRJNA1207051,3,3,1,3,2022-10-13,2023-01-19,3,0,0,0.0,31.5,Brazil,Temporal monitoring in swine waste treatment
+PRJEB79372,3,3,1,3,2022-09-12,2023-01-15,3,0,0,1.0,42.7,Denmark,Surveillance of vancomycin resistance in sewage
+PRJNA495008,3,3,1,1,2016-12-05,2016-12-05,1,0,0,0.0,0.1,China,bacterial community of environmental samples from pig farm
+PRJNA946741,3,3,1,0,,,0,0,0,1.0,16.9,South Africa,Metagenomics of FLA gut
+PRJNA589253,3,3,1,0,,,0,0,0,1.0,10.5,Uruguay,Metagenome from a Wastewater Treatment Plant in Uruguay
+PRJNA1020623,3,3,2,1,2021-11-15,2021-11-15,1,0,0,0.0,41.7,Australia,A novel acidophilic nitrite oxidizing bacterium partnered with ammonia
+PRJNA1011808,3,3,1,3,2022-01-20,2022-02-15,3,0,0,1.0,25.2,Japan,LCFA sample Raw sequence reads
+PRJNA849246,3,3,1,3,2019-03-11,2021-04-21,3,0,0,1.0,21.6,Germany,Metagenomes and metatranscriptomes of a nitric oxide-reducing enrichme
+PRJNA573903,3,3,1,1,2018-12-18,2018-12-18,1,0,0,1.0,65.5,China,Metagenomic sequncing of wastewater
+PRJNA273929,27,3,1,1,2013-11-20,2013-11-20,1,0,0,0.0,0.0,China,Waste water and river water samples Metagenome
+PRJNA286671,8,3,1,1,2015-05-19,2015-05-19,1,0,0,0.0,10.5,USA,Ecological reactor Metagenome
+PRJNA1451744,3,3,3,1,2026-01-10,2026-01-10,1,0,0,1.0,28.3,Iraq,Shotgun metagenomic profiling of healthcare wastewater in Al Najaf Pro
+PRJNA1402763,3,3,3,3,2025-08-13,2025-08-21,1,0,0,1.0,21.8,India,Antibiotic resistance surveillance in Indian Rivers and Wastewater Tre
+PRJNA1369123,3,3,1,1,2025-02-10,2025-02-10,1,0,0,0.0,39.0,China,Algal-bacterial granular sludge sample
+PRJNA691978,3,3,1,1,2017-12-01,2017-12-01,1,0,0,1.0,11.3,USA,time-series freshwater dialysis bag mesocosm metagenomes
+PRJNA1079239,3,3,1,2,2023-02-18,2023-03-24,2,0,0,1.0,45.2,China,formate acetate
+PRJNA236782,3,3,3,0,,,0,0,0,1.0,8.6,USA,activated sludge metagenome
+PRJNA704939,3,3,1,3,2015-07-16,2015-08-06,3,0,0,1.0,49.7,USA,Photosynthetic Activated Sludge Bioreactor Metagenome
+PRJNA1249639,3,3,1,1,2024-09-26,2024-09-26,1,0,0,1.0,31.0,China,sewage treatment metagenome
+PRJNA1129558,4,3,1,0,,,0,0,0,1.0,16.3,Germany,Methanogenic limonene-degrading enrichment culture
+PRJNA1122175,3,3,1,0,,,0,0,0,0.0,5.6,USA,SeRBs Native to FGD WW for Enhanced Se Removal
+PRJNA1476060,3,3,1,1,2026-01-23,2026-01-23,1,0,0,1.0,20.8,China,Coupled system metagenomic sequencing
+PRJNA1478099,3,3,1,0,,,0,0,0,0.0,23.7,China,Biofilm sequencing of pilot-scale BES device
+PRJNA1463569,3,3,1,0,,,0,0,0,1.0,33.7,China,Microbial sequencing data from the Lijiao mainstream pilot-scale waste
+PRJNA1464014,3,3,1,0,,,0,0,0,1.0,36.3,China,Metagenomic sequencing of suspended sludge from municipal wastewater t
+PRJNA1306349,3,3,1,0,,,0,0,0,1.0,40.2,?,Metagenomic sequencing of BITE-D-25-06569
+PRJNA1294782,3,3,1,1,2024-09-26,2024-09-26,1,0,0,1.0,34.6,China,anammox metagenome
+PRJNA1176195,3,3,1,0,,,0,0,0,1.0,49.6,China,Microbiome in Oxytetracycline Production Wastewater Treatment
+PRJNA1180912,3,3,1,2,2024-05-15,2024-06-17,2,0,0,1.0,39.3,China,Synthetic 3A5MI-Degrading Microbiome
+PRJNA792132,3,3,3,0,,,0,0,0,1.0,51.8,Netherlands,Deep metaproteomics study on aerobic granular sludge wastewater microb
+PRJNA768953,6,3,2,2,2013-05-20,2019-07-15,2,0,0,0.0,21.8,China,"16S rRNA, ITS rRNA and metagenomic sequencing of activated sludge micr"
+PRJNA1523810,3,3,1,1,2025-08-08,2025-08-08,1,0,0,1.0,20.9,China,Microbial community and metagenomic responses during RM@PANI-enhanced 
+PRJNA1483305,3,3,1,0,,,0,0,0,1.0,28.3,Japan,Algal-bacterial aerobic granular sludge for real municipal wastewater
+PRJNA1502585,3,3,1,0,,,0,0,0,1.0,12.6,Saudi Arabia,Marine anammox bioreactor Genome sequencing and assembly
+PRJNA1163996,3,3,1,1,2022-08-12,2022-08-12,1,0,0,0.0,35.8,China,Manganese DNRA metagenome
+PRJNA1241531,3,3,1,1,2024-12-22,2024-12-22,1,0,0,0.0,49.6,missing,anammox bacteria sequencing
+PRJNA1263004,3,3,1,0,,,0,0,0,0.0,25.8,Colombia,Field-Scale AMD Remediation: Microbial Community Dynamics and Function
+PRJNA668760,3,3,1,3,2015-10-01,2015-10-03,3,0,0,1.0,2.1,USA,Activated Sludge Metagenomes and Metatranscriptomes
+PRJNA649345,4,3,2,2,2018-03-31,2018-04-16,1,0,0,1.0,42.9,China,Metagenomic sequencing of bacterial communities in simulated nutrient-
+PRJNA792630,3,3,1,3,2021-04-11,2021-04-13,3,0,0,1.0,23.9,China,Metagenome of activated sludge from the secondary sedimentation tank o
+PRJNA901239,3,3,3,1,2022-07-18,2022-07-18,1,0,0,1.0,38.7,China,DNA-seq of Activated sludge Metagenome
+PRJNA354608,3,3,1,3,2021-01-26,2022-02-17,3,0,0,0.0,20.1,Uruguay,full scale anaerobic reactor bacterial 16S gene
+PRJNA752974,3,3,1,3,2019-06-25,2019-09-10,3,0,0,1.0,52.1,Norway,Source tracking microbial pollution through metabarcoding - case study
+PRJEB8669,3,3,1,1,2012-10-31,2012-10-31,1,0,0,1.0,1.7,Denmark,MiDAS DNA Extraction metagenomics and metatranscriptomics
+PRJEB87523,3,3,1,1,2022-05-25,2022-05-25,1,0,0,1.0,56.1,Spain,Riverine metagenome raw sequence reads
+PRJDB10427,3,3,1,0,,,0,0,0,1.0,3.4,Viet Nam,Whole genome sequencing of antimicrobial-resistant bacteria isolated f
+PRJNA362697,3,3,1,3,2011-05-01,2012-03-01,3,0,0,1.0,30.8,China,WWTP_virome
+PRJDB13037,6,3,1,2,2019-02-06,2020-04-13,2,0,0,0.0,62.1,Japan,Metabolic potential of superphylum Patescibacteria reconstructed from 
+PRJNA1256105,2,2,2,0,,,0,0,0,1.0,110.2,China,soil and wastewater metagenomic sample Raw sequence reads
+PRJNA626349,2,2,1,1,2019-05-01,2019-05-01,1,0,0,0.0,178.5,China,Pig farm wastewater Raw sequence reads
+PRJNA1028177,2,2,1,1,2023-06-12,2023-06-12,1,0,0,1.0,1.1,Hong Kong,long-read-based taxonomic profiling
+PRJNA1359363,2,2,1,1,2024-10-31,2024-10-31,1,0,0,1.0,34.8,China,Cl-/SO42- Genome sequencing and assembly
+PRJDB11278,2,2,1,2,2019-04-02,2019-09-08,2,0,0,1.0,47.3,Japan,Metagenome for Antibiotic resistome in WWTP E
+PRJNA1169754,2,2,1,1,2022-12-28,2022-12-28,1,0,0,0.0,44.5,India,Microbial Community analysis in the sewage treatment plant and adjacen
+PRJNA506137,2,2,1,1,2016-08-29,2016-08-29,1,0,0,1.0,53.1,South Korea,wastewater Metagenome
+PRJNA287481,2,2,2,0,,,0,0,0,0.0,21.5,China,Microbial diversity in produced waters of shale gas
+PRJNA954020,2,2,1,0,,,0,0,0,1.0,2.0,USA,Sequencing of plasmid-dependent bacteriophages
+PRJNA506462,2,2,1,0,,,0,0,0,1.0,280.2,USA,Wastewater metagenome and mobilome analysis
+PRJNA508469,2,2,1,2,2014-07-28,2014-12-01,2,0,0,1.0,26.0,China,Temporal dynamics of activated sludge microbial communities in a full-
+PRJNA1356346,2,2,1,0,,,0,0,0,1.0,29.4,Spain,Genomes of coliform isolates and metagenomes from fresh produce wash w
+PRJNA542201,2,2,1,1,2018-01-01,2018-01-01,1,0,0,0.0,1.9,China,Micribe mixed Raw sequence reads
+PRJEB108124,2,2,1,1,2025-09-16,2025-09-16,1,0,0,1.0,0.1,Burundi,Metagenomics to aid frontline diagsnotics of GI cases in Burundi
+PRJNA1458214,2,2,1,2,2023-03-02,2023-09-13,2,0,0,1.0,44.4,China,Sludge microbiomes from an A/O PN/A system
+PRJNA768762,2,2,2,2,2019-07-15,2019-12-12,1,0,0,0.0,23.2,China,ITS rRNA and metagenomic sequencing
+PRJNA295114,2,2,2,0,,,0,0,0,0.0,29.1,China,activated sludge Metagenome
+PRJNA789121,2,2,1,2,2020-04-27,2020-10-19,2,0,0,1.0,59.8,South Korea,Identification of N2O reducers with extremely high affinity in activat
+PRJNA956996,2,2,1,0,,,0,0,0,1.0,111.1,China,wastewater metagenome activated sludge metagenome Raw sequence reads
+PRJNA955434,2,2,1,0,,,0,0,0,1.0,1.4,China,wastewater metagemone Raw sequence reads
+PRJNA1122930,2,2,2,1,2019-08-23,2019-08-23,1,0,0,0.0,1.0,Canada,Quantitative DNA Stable Isotope Probing Identifies Carbon Substrate Pr
+PRJNA1125188,2,2,1,2,2023-01-05,2023-07-25,2,0,0,1.0,49.3,China,Communities in domestic sewage
+PRJNA387112,2,2,1,1,2015-04-20,2015-04-20,1,0,0,1.0,35.1,China,activated sludge metagenome Raw sequence reads
+PRJNA602123,2,2,1,1,2011-02-15,2011-02-15,1,0,0,0.0,12.2,China,Metagenomic and metatranscriptomic analysis of microbial community str
+PRJNA1320681,2,2,2,2,2023-07-07,2023-07-12,1,0,0,1.0,3.9,Ecuador,GERA_Environmental_Microbiome Raw sequence reads
+PRJNA1073307,2,2,1,1,2022-12-21,2022-12-21,1,0,0,1.0,147.1,China,The mechanisms of enhanced denitrification process driven by polylacti
+PRJNA1085517,12,2,2,0,,,0,0,0,1.0,35.4,South Korea,Metagenomic and metatranscriptomic sequences of biomass samples from a
+PRJNA1170462,2,2,1,2,2024-06-02,2024-06-16,2,0,0,0.0,43.8,China,Metagenome of BP-3 enrichment from WWTPs
+PRJDB4244,2,2,2,0,,,0,0,0,1.0,254.9,Japan,Genomic features of uncultured methylotrophs in activated-sludge micro
+PRJNA632452,2,2,1,1,2019-02-25,2019-02-25,1,0,0,0.0,6.5,Netherlands,activated sludge metagenome Raw sequence reads
+PRJNA1274045,2,2,2,0,,,0,0,0,1.0,19.5,South Korea,Antibiotic resistance genes profiling of radish sprouts irrigated with
+PRJNA488992,2,2,2,1,2013-08-12,2013-08-12,1,0,0,1.0,14.7,India,Metagenomics of wastewater drains and river
+PRJDB14878,2,2,1,1,2018-12-17,2018-12-17,1,0,0,1.0,6.4,Japan,Amplicon sequence of pathogenic genes in environmental sample
+PRJNA881609,2,2,1,2,2021-03-17,2021-04-03,2,0,0,1.0,62.7,USA,Abigail EBPR Enrichment Bioreactor Microbial Community
+PRJNA1252916,2,2,1,0,,,0,0,0,1.0,28.7,China,Macrogenomes of SAs bioremediation microecosystems SQXQA
+PRJNA816820,2,2,1,1,2020-09-07,2020-09-07,1,0,0,0.0,34.8,China,active sludge metagenome
+PRJNA862642,2,2,1,2,2017-05-26,2017-07-09,2,0,0,1.0,71.3,Taiwan,Microbial community in a single-stage partial nitritation/anammox bior
+PRJNA1238483,2,2,2,1,2024-01-21,2024-01-21,1,0,0,0.5,2.1,India,Dairy waste water
+PRJNA167559,4,2,1,2,2011-07-01,2011-11-28,2,0,0,0.75,179.6,Denmark,SBR Enriched Microbial Communities from a Danish Wastwater Treatment P
+PRJNA1253104,2,2,1,0,,,0,0,0,1.0,34.1,China,Macrogenomes of SAs bioremediation microecosystems SMXXA
+PRJEB98077,2,2,1,0,,,0,0,0,1.0,480.9,Germany,"Metagenomics of water and lake sediments, wastewater treatment plant a"
+PRJNA1002968,2,2,1,0,,,0,0,0,1.0,50.7,China,Simultaneous anammox and denitrification (SAD) Metagenome
+PRJNA1291772,2,2,1,2,2024-02-24,2024-02-26,2,0,0,1.0,20.9,Canada,HNV in wastewater influent across Ontario
+PRJNA857723,3,2,1,0,,,0,0,0,1.0,0.0,Spain,Dehalobacterium formicoaceticum strain EZ94 proteogenomics DCM
+PRJEB48350,2,2,1,0,,,0,0,0,1.0,243.8,Germany,Stratification analysis of a electrified biotrickling filter treating 
+PRJNA1039823,2,2,1,1,2022-07-30,2022-07-30,1,0,0,0.0,48.4,Pakistan,Metagenomic analysis of wastewater and sludge from wastewater treatmen
+PRJNA868937,2,2,1,1,2021-12-01,2021-12-01,1,0,0,0.0,179.8,Netherlands,Enrichment from activated sludge samples Metagenome
+PRJNA710378,1,1,1,1,2019-12-03,2019-12-03,1,0,0,1.0,39.4,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710380,1,1,1,1,2019-12-31,2019-12-31,1,0,0,1.0,38.0,USA,"Produce water microbial communities from Denver, Colorado, USA - PW_D2"
+PRJNA1248734,1,1,1,1,2023-10-16,2023-10-16,1,0,0,1.0,21.7,Germany,Molecular identification of human and plant pathogens in municipal dom
+PRJNA710377,1,1,1,1,2019-11-18,2019-11-18,1,0,0,1.0,51.4,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710486,1,1,1,1,2019-10-20,2019-10-20,1,0,0,1.0,48.2,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710478,1,1,1,1,2019-05-23,2019-05-23,1,0,0,1.0,33.9,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710487,1,1,1,1,2019-10-20,2019-10-20,1,0,0,1.0,41.4,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710477,1,1,1,1,2019-05-23,2019-05-23,1,0,0,1.0,34.8,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710476,1,1,1,1,2019-05-23,2019-05-23,1,0,0,1.0,33.3,USA,"Produce water microbial communities from Denver, Colorado, USA - PW_D5"
+PRJNA710475,1,1,1,1,2019-04-25,2019-04-25,1,0,0,1.0,32.4,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710474,1,1,1,1,2019-04-08,2019-04-08,1,0,0,1.0,39.5,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710379,1,1,1,1,2019-12-16,2019-12-16,1,0,0,1.0,41.2,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA1437919,2,1,1,1,2025-02-28,2025-02-28,1,0,0,1.0,32.7,China,Metagenome of anaerobic reactor activated sludge
+PRJNA670422,13,1,1,1,2020-05-01,2020-05-01,1,0,0,0.0,0.1,Hungary,Effect of carbon-based nanomaterials on the anaerobic granular sludge
+PRJNA1397345,1,1,1,0,,,0,0,0,1.0,23.2,China,Metagenomic and 16S rRNA gene sequencing of microbial communities in N
+PRJNA1377585,2,1,1,0,,,0,0,0,1.0,0.1,USA,A simple library preparation modification significantly reduces barcod
+PRJNA751728,1,1,1,0,,,0,0,0,0.0,5.1,Turkey,Characterization of phages by metagenomic analysis of hospital wastewa
+PRJNA752971,4,1,1,0,,,0,0,0,1.0,22.0,Germany,Using flow cytometry and metagenomics to improve the recovery of meteg
+PRJNA1195213,1,1,1,1,2023-12-01,2023-12-01,1,0,0,1.0,44.0,China,activated sludge raw sequence
+PRJNA710488,1,1,1,1,2019-11-05,2019-11-05,1,0,0,1.0,37.7,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA1353891,1,1,1,1,2022-05-03,2022-05-03,1,0,0,0.0,52.5,USA,Metagenomic sequencing of untreated wastewater
+PRJNA1233468,3,1,1,0,,,0,0,0,1.0,23.4,China,Macrogenome analysis of outlet water samples from Dashahe and Futian w
+PRJNA710384,1,1,1,1,2020-02-07,2020-02-07,1,0,0,1.0,36.0,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA1243707,1,1,1,1,2024-03-20,2024-03-20,1,0,0,1.0,52.1,China,activated sludge Raw sequence reads
+PRJNA1247212,1,1,1,1,2023-09-17,2023-09-17,1,0,0,1.0,94.8,China,PMS
+PRJNA710383,1,1,1,1,2020-01-29,2020-01-29,1,0,0,1.0,37.7,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710382,1,1,1,1,2020-01-13,2020-01-13,1,0,0,1.0,49.1,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710381,1,1,1,1,2019-12-31,2019-12-31,1,0,0,1.0,36.8,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA1354099,1,1,1,1,2021-08-20,2021-08-20,1,0,0,1.0,0.0,Paraguay,Metagenome of treated tannery effluent
+PRJNA630807,1,1,1,1,2018-09-18,2018-09-18,1,0,0,1.0,60.9,France,"Sewage microbial communities from WWTP in Marseille, France - spike0 m"
+PRJNA630806,1,1,1,1,2018-09-18,2018-09-18,1,0,0,1.0,65.3,France,"Sewage microbial communities from WWTP in Marseille, France - spike3 m"
+PRJNA630805,1,1,1,1,2018-09-18,2018-09-18,1,0,0,1.0,77.2,France,"Sewage microbial communities from WWTP in Marseille, France - spike2 m"
+PRJNA630804,1,1,1,1,2018-09-18,2018-09-18,1,0,0,1.0,71.3,France,"Sewage microbial communities from WWTP in Marseille, France - spike1 m"
+PRJNA627084,2,1,1,1,2018-11-15,2018-11-15,1,0,0,1.0,188.8,China,PNA reactor metagenome
+PRJNA624319,17,1,1,1,2019-09-18,2019-09-18,1,0,0,1.0,19.2,India,Global Meta-Omics Survey of Microbiomes in Fecal Sludge
+PRJNA621144,1,1,1,1,2018-12-12,2018-12-12,1,0,0,1.0,38.5,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA1348348,1,1,1,1,2024-07-29,2024-07-29,1,0,0,1.0,24.6,missing,"Activated sludge: SBR, DPAO Raw sequence reads"
+PRJNA1340259,1,1,1,1,2021-05-07,2021-05-07,1,0,0,1.0,3.1,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA654910,1,1,1,1,2017-04-26,2017-04-26,1,0,0,1.0,77.2,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA648801,6,1,1,0,,,0,0,0,1.0,10.0,China,Hong Kong Shatin Activated Sludge Metagenome
+PRJNA710479,1,1,1,1,2019-07-24,2019-07-24,1,0,0,1.0,41.5,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA643669,6,1,1,1,2019-06-01,2019-06-01,1,0,0,1.0,135.1,China,Anammox granular sludge in the aquaculture wastewater treatment plant 
+PRJNA640999,1,1,1,0,,,0,0,0,1.0,44.2,China,halophilic alkalithermophilic bacterial consortium Metagenomic assembl
+PRJNA620760,1,1,1,1,2016-10-26,2016-10-26,1,0,0,1.0,49.1,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620759,1,1,1,1,2017-09-27,2017-09-27,1,0,0,1.0,41.0,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620758,1,1,1,1,2017-09-27,2017-09-27,1,0,0,1.0,49.5,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620757,1,1,1,1,2017-09-27,2017-09-27,1,0,0,1.0,40.9,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620756,1,1,1,1,2017-12-20,2017-12-20,1,0,0,1.0,64.5,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620755,1,1,1,1,2017-12-20,2017-12-20,1,0,0,1.0,34.1,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620754,1,1,1,1,2018-08-01,2018-08-01,1,0,0,1.0,70.7,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620680,1,1,1,1,2018-08-01,2018-08-01,1,0,0,1.0,42.9,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620834,1,1,1,1,2017-07-19,2017-07-19,1,0,0,1.0,51.5,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA647942,1,1,1,0,,,0,0,0,1.0,42.6,Netherlands,Enriched anammox lab reactor experiments Metagenomic assembly
+PRJNA710473,1,1,1,1,2019-04-08,2019-04-08,1,0,0,1.0,45.9,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710472,1,1,1,1,2019-04-08,2019-04-08,1,0,0,1.0,36.3,USA,"Produce water microbial communities from Denver, Colorado, USA - PW_D1"
+PRJNA710385,1,1,1,1,2020-02-17,2020-02-17,1,0,0,1.0,47.7,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA1339421,1,1,1,1,2021-06-25,2021-06-25,1,0,0,1.0,1.4,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA1339263,2,1,1,1,2021-10-06,2021-10-06,1,0,0,1.0,1.2,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA1321795,1,1,1,1,2025-05-16,2025-05-16,1,0,0,1.0,21.6,missing,Metagenomic analyses of WAS
+PRJNA1321727,1,1,1,1,2025-05-16,2025-05-16,1,0,0,1.0,21.0,missing,Metagenomic analyses of CSDC
+PRJNA1294747,1,1,1,1,2022-03-10,2022-03-10,1,0,0,1.0,36.9,China,Sludge metagenomic sequencing data
+PRJNA710480,1,1,1,1,2019-08-15,2019-08-15,1,0,0,1.0,34.6,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA715054,1,1,1,1,2017-02-01,2017-02-01,1,0,0,1.0,63.6,Singapore,Activated sludge microbial community primarily treating industrial was
+PRJNA261472,1,1,1,1,2013-08-13,2013-08-13,1,0,0,0.0,5.7,India,AK-R08 Metagenome
+PRJNA261473,1,1,1,1,2013-08-13,2013-08-13,1,0,0,0.0,5.3,India,AK-R09 Metagenome
+PRJNA261470,1,1,1,1,2013-08-13,2013-08-13,1,0,0,0.0,5.2,India,AK-R06 Metagenome
+PRJNA236331,1,1,1,1,2012-08-20,2012-08-20,1,0,0,1.0,17.5,Hong Kong,Hydrogenotrophic denitrifying consortium Metagenome
+PRJNA232551,1,1,1,1,2013-01-01,2013-01-01,1,0,0,0.0,0.0,China,Wastewater treatment sample Metagenome
+PRJNA228949,2,1,1,0,,,0,0,0,1.0,2.3,USA,Red granules from wastewater plant Metagenome
+PRJNA225657,1,1,1,0,,,0,0,0,1.0,15.4,?,Diverse Environmental Samples Metagenome
+PRJNA219165,1,1,1,0,,,0,0,0,1.0,86.8,Denmark,Activated Sludge microbial communities from Denmark Metagenome
+PRJNA621143,1,1,1,1,2018-12-12,2018-12-12,1,0,0,1.0,41.9,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA1475000,1,1,1,1,2025-05-28,2025-05-28,1,0,0,1.0,56.7,USA,Wastewater and phage enrichment metagenomes Raw sequence reads
+PRJNA261478,1,1,1,0,,,0,0,0,0.0,4.4,India,L1-AK-MG Metagenome
+PRJNA261477,1,1,1,0,,,0,0,0,0.0,4.3,India,H2-AK-MG Metagenome
+PRJNA261476,1,1,1,0,,,0,0,0,0.0,5.0,India,L2-AK-MG Metagenome
+PRJNA261475,1,1,1,0,,,0,0,0,0.0,5.3,India,H1-AK-MG Metagenome
+PRJNA261471,1,1,1,1,2013-08-13,2013-08-13,1,0,0,0.0,5.7,India,AK-R07 Metagenome
+PRJNA1005773,1,1,1,1,2021-04-13,2021-04-13,1,0,0,1.0,24.1,Singapore,Activated sludge metagenome
+PRJNA1005436,2,1,1,0,,,0,0,0,1.0,212.8,Austria,18S rRNA diversity in activated sludge
+PRJNA847174,1,1,1,0,,,0,0,0,1.0,38.9,Mexico,Mezquital Valley agricultural soils irrigation chronosequence
+PRJDB13008,2,1,1,1,2020-06-26,2020-06-26,1,0,0,1.0,7.8,Japan,Ultra small organisms in activated sludge
+PRJNA943189,19,1,1,0,,,0,0,0,0.0,7.9,USA,Targeted metagenomic sequencing of vertebrate viruses in wastewater us
+PRJNA928855,1,1,1,1,2022-06-15,2022-06-15,1,0,0,1.0,61.5,China,Comammox bacteria in a weakly acidic continuous flow membrane (CFM) re
+PRJDB9252,1,1,1,1,2018-07-20,2018-07-20,1,0,0,0.0,6.4,Japan,Metabolic potentials of valuable products in activated sludge of treat
+PRJDB7172,1,1,1,0,,,0,0,0,0.0,0.2,Japan,Amplicon sequencing analysis of 16S rRNA gene of SCN-degrading consort
+PRJDB17782,2,1,1,1,2022-01-09,2022-01-09,1,0,0,1.0,1.6,Japan,Characterization of PFOS biodegrading bacterial consortium
+PRJNA365753,1,1,1,0,,,0,0,0,0.0,16.7,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA620835,1,1,1,1,2017-10-25,2017-10-25,1,0,0,1.0,35.4,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA359993,1,1,1,1,2015-09-20,2015-09-20,1,0,0,0.0,0.1,China,archaea in TSAD system Genome sequencing and assembly
+PRJNA359992,1,1,1,1,2015-12-14,2015-12-14,1,0,0,0.0,0.0,China,unclassified sequences metagenomes ecological metagenomes wastewater m
+PRJNA982871,1,1,1,0,,,0,0,0,0.0,16.6,India,Low temperature methanogenesis
+PRJNA964586,1,1,1,1,2019-05-02,2019-05-02,1,0,0,1.0,31.8,Ireland,AMR in Biowastes
+PRJNA365860,1,1,1,1,2008-04-24,2008-04-24,1,0,0,1.0,50.7,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA365859,1,1,1,1,2007-09-17,2007-09-17,1,0,0,1.0,49.7,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA365858,1,1,1,1,2005-06-14,2005-06-14,1,0,0,1.0,51.0,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA365758,5,1,1,0,,,0,0,0,0.8,0.1,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA365757,1,1,1,0,,,0,0,0,1.0,32.0,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA365756,1,1,1,0,,,0,0,0,0.0,31.3,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA365755,1,1,1,0,,,0,0,0,0.0,13.1,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA364546,1,1,1,1,2016-04-07,2016-04-07,1,0,0,1.0,34.6,Germany,"Activated sludge bacterial and archeal communities from Konstanz, Germ"
+PRJNA1029223,1,1,1,1,2021-08-19,2021-08-19,1,0,0,1.0,1.9,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029222,1,1,1,1,2021-08-19,2021-08-19,1,0,0,1.0,1.9,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029221,1,1,1,1,2021-07-01,2021-07-01,1,0,0,1.0,2.3,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029220,1,1,1,1,2021-07-01,2021-07-01,1,0,0,1.0,1.6,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029219,1,1,1,1,2021-01-20,2021-01-20,1,0,0,1.0,1.8,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029218,1,1,1,1,2021-01-20,2021-01-20,1,0,0,1.0,2.0,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029217,1,1,1,1,2020-07-02,2020-07-02,1,0,0,1.0,1.6,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029233,1,1,1,1,2021-08-11,2021-08-11,1,0,0,1.0,2.8,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA1029232,1,1,1,1,2021-08-11,2021-08-11,1,0,0,1.0,174.1,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA1029231,3,1,1,1,2021-05-07,2021-05-07,1,0,0,1.0,0.1,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA1029230,1,1,1,1,2021-05-07,2021-05-07,1,0,0,1.0,1.0,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA1020095,1,1,1,1,2021-10-20,2021-10-20,1,0,0,0.0,51.4,China,themophlic consortium
+PRJNA1029228,1,1,1,1,2021-01-21,2021-01-21,1,0,0,1.0,1.2,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA1029227,1,1,1,1,2020-11-23,2020-11-23,1,0,0,1.0,233.9,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA1029226,2,1,1,1,2020-11-23,2020-11-23,1,0,0,1.0,0.4,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA839919,1,1,1,1,2019-12-05,2019-12-05,1,0,0,1.0,69.9,Sweden,microbial electrolysis cells metagenomes Raw sequence reads
+PRJNA823832,9,1,1,1,2021-08-13,2021-08-13,1,0,0,1.0,23.6,China,Activated sludge Raw sequence reads
+PRJNA804905,1,1,1,1,2019-01-10,2019-01-10,1,0,0,0.0,34.8,India,Sirsa river metagenome
+PRJNA803959,19,1,1,1,2019-11-04,2019-11-04,1,0,0,1.0,31.7,Hong Kong,HK_Shatin-Activated sludge sample Metagenome
+PRJNA799876,14,1,1,0,,,0,0,0,0.0,39.6,China,Acclimated activated sludge that degraded SMX as sole carbon source
+PRJNA1029234,1,1,1,1,2021-10-06,2021-10-06,1,0,0,1.0,306.2,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJDB12729,2,1,1,1,2018-07-20,2018-07-20,1,0,0,1.0,66.2,Japan,Nitrifiers in activated sludge treating landfill leachate
+PRJNA1029198,1,1,1,1,2021-10-06,2021-10-06,1,0,0,1.0,200.9,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA1029229,1,1,1,1,2021-01-21,2021-01-21,1,0,0,1.0,1.4,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA1029216,1,1,1,1,2020-07-02,2020-07-02,1,0,0,1.0,1.8,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029215,1,1,1,1,2020-02-12,2020-02-12,1,0,0,1.0,1.3,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029214,1,1,1,1,2020-02-12,2020-02-12,1,0,0,1.0,1.4,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029213,1,1,1,1,2019-10-02,2019-10-02,1,0,0,1.0,1.8,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029212,4,1,1,1,2021-10-05,2021-10-05,1,0,0,1.0,0.6,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029211,1,1,1,1,2021-10-05,2021-10-05,1,0,0,1.0,2.6,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029210,3,1,1,1,2021-08-26,2021-08-26,1,0,0,1.0,0.2,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029209,1,1,1,1,2021-08-26,2021-08-26,1,0,0,1.0,2.1,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1271453,96,1,1,1,2020-08-01,2020-08-01,1,0,0,1.0,39.3,China,Activated sludge sequencing
+PRJNA1262003,1,1,1,1,2023-04-05,2023-04-05,1,0,0,1.0,37.4,Mexico,Hospital discharge - treated wastewater metagenome
+PRJNA1253159,1,1,1,0,,,0,0,0,1.0,31.8,China,Macrogenomes of SAs bioremediation microecosystems SMZZA
+PRJNA365754,1,1,1,0,,,0,0,0,1.0,36.2,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA1339901,1,1,1,1,2020-11-23,2020-11-23,1,0,0,1.0,0.1,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA710485,1,1,1,1,2019-10-08,2019-10-08,1,0,0,1.0,43.4,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710484,1,1,1,1,2019-09-29,2019-09-29,1,0,0,1.0,52.6,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710483,1,1,1,1,2019-09-29,2019-09-29,1,0,0,1.0,38.9,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710482,1,1,1,1,2019-09-18,2019-09-18,1,0,0,1.0,39.1,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA710481,1,1,1,1,2019-09-12,2019-09-12,1,0,0,1.0,50.7,USA,"MBR feed microbial communities from membrane bioreactor in Denver, Col"
+PRJNA1282049,36,1,1,0,,,0,0,0,1.0,26.1,Hungary,Functional resistomes in municipal wastewater treatment plant posing c
+PRJNA745436,2,1,1,1,2020-12-20,2020-12-20,1,0,0,1.0,110.7,Hong Kong,Hi-C metagenomic sequencing in WWTPs
+PRJNA743349,4,1,1,1,2019-07-22,2019-07-22,1,0,0,1.0,24.5,USA,Anaerobic granular sludge Metagenomic assembly
+PRJNA739473,1,1,1,0,,,0,0,0,0.0,38.0,Australia,Worldwide distribution and environmental origin of the Adelaide Imipen
+PRJNA731021,1,1,1,1,2019-07-31,2019-07-31,1,0,0,0.0,37.1,China,activated sludge metagenome
+PRJNA1340164,2,1,1,1,2021-10-06,2021-10-06,1,0,0,1.0,0.6,USA,Biomass microbial communities from acid-phase anaerobic digester in WW
+PRJNA997747,1,1,1,1,2020-10-30,2020-10-30,1,0,0,0.0,42.2,China,YM consortium
+PRJNA365867,1,1,1,1,2013-05-23,2013-05-23,1,0,0,1.0,47.4,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA365866,1,1,1,1,2013-05-13,2013-05-13,1,0,0,1.0,49.5,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA365865,1,1,1,1,2012-01-23,2012-01-23,1,0,0,1.0,47.0,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA365864,1,1,1,1,2011-01-10,2011-01-10,1,0,0,1.0,54.9,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA365863,1,1,1,1,2010-10-04,2010-10-04,1,0,0,1.0,47.5,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA365862,1,1,1,1,2010-07-15,2010-07-15,1,0,0,1.0,45.6,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA365861,1,1,1,1,2009-02-02,2009-02-02,1,0,0,1.0,47.7,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA1091381,1,1,1,1,2021-09-30,2021-09-30,1,0,0,0.0,47.6,China,Metagenome sequencing
+PRJNA1191880,1,1,1,0,,,0,0,0,0.0,33.9,Netherlands,EBT_EBPR_Acc0922 Metagenomic assembly
+PRJNA1187900,1,1,1,1,2024-05-09,2024-05-09,1,0,0,1.0,20.6,India,Metagenome Sequencing and Analysis of Wastewater Samples Collected fro
+PRJNA787318,1,1,1,1,2021-06-07,2021-06-07,1,0,0,1.0,101.9,China,Metagenomic raw sequence
+PRJNA1159482,5,1,1,1,2022-07-20,2022-07-20,1,0,0,1.0,37.5,China,Response of ammonium transformation in bioanodes to potential regulati
+PRJNA1153129,1,1,1,1,2023-09-13,2023-09-13,1,0,0,0.0,22.6,South Korea,Microbial composition in Microbial Electrosynthesis Cell
+PRJNA768537,1,1,1,1,2020-10-12,2020-10-12,1,0,0,0.0,7.8,USA,UTK SARS-CoV-2 Wastewater Surveillance
+PRJNA1041404,1,1,1,0,,,0,0,0,1.0,1.1,USA,Long-read metagenomes of plastic-assocaiated communites
+PRJNA1145449,6,1,1,1,2023-07-01,2023-07-01,1,0,0,1.0,70.2,USA,Genome Centric Multiomics enabled discovery of metabolic versatility a
+PRJNA1108002,9,1,1,0,,,0,0,0,0.0,0.1,missing,activated sludge samples
+PRJNA799245,1,1,1,1,2021-05-03,2021-05-03,1,0,0,0.0,1.0,USA,SARS-CoV-2 WGS from MO Wastewater Raw sequence reads
+PRJNA797852,2,1,1,0,,,0,0,0,1.0,42.5,China,Activated sludge sample Genome sequencing and assembly
+PRJNA797516,27,1,1,1,2019-10-01,2019-10-01,1,0,0,1.0,25.3,China,Partial denitrification and anammox across different temperatures Raw 
+PRJNA793184,1,1,1,1,2017-04-01,2017-04-01,1,0,0,0.0,15.0,Qatar,Study of Viral Metagenome from Wastewater Effluents.
+PRJNA791182,1,1,1,1,2015-11-20,2015-11-20,1,0,0,0.0,15.2,Hong Kong,Metagenome sequencing from the perchlorate enriched consortium
+PRJNA1160004,1,1,1,1,2022-05-10,2022-05-10,1,0,0,1.0,111.2,Switzerland,Catabolic degradation of trace organic chemicals in activated sludge
+PRJNA377109,2,1,1,0,,,0,0,0,1.0,59.2,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA377108,2,1,1,0,,,0,0,0,0.0,37.6,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA377107,2,1,1,0,,,0,0,0,1.0,33.7,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA377106,2,1,1,0,,,0,0,0,0.0,37.1,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA375479,1,1,1,0,,,0,0,0,1.0,35.4,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA474088,1,1,1,1,2018-04-04,2018-04-04,1,0,0,0.0,0.1,South Africa,Wastewater metagenome Raw sequence reads
+PRJNA472216,1,1,1,1,2017-12-25,2017-12-25,1,0,0,0.0,0.4,China,SCUT-541-Activated sludge-180521 Genome sequencing and assembly
+PRJNA433747,1,1,1,0,,,0,0,0,0.0,27.4,China,Sewage metagenome
+PRJNA430952,1,1,1,1,2017-06-25,2017-06-25,1,0,0,0.0,0.2,China,activated sludge Metagenome
+PRJNA406093,1,1,1,1,2014-02-16,2014-02-16,1,0,0,1.0,101.1,Austria,"Active sludge microbial communities from wastewater in Klosterneuburg,"
+PRJNA405288,1,1,1,1,2016-06-13,2016-06-13,1,0,0,1.0,100.8,Austria,"Active sludge microbial communities from wastewater, Klosterneuburg, A"
+PRJNA620841,1,1,1,1,2017-05-17,2017-05-17,1,0,0,1.0,32.9,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA389994,1,1,1,1,2016-03-20,2016-03-20,1,0,0,1.0,39.9,China,Denitratation Metagenome
+PRJNA367173,1,1,1,1,2014-10-23,2014-10-23,1,0,0,1.0,174.9,USA,"Wastewater effluent complex algal communities from Wisconsin, to seaso"
+PRJNA367172,1,1,1,1,2014-09-18,2014-09-18,1,0,0,1.0,54.5,USA,"Wastewater effluent complex algal communities from Wisconsin, to seaso"
+PRJNA367171,1,1,1,1,2014-09-18,2014-09-18,1,0,0,1.0,55.9,USA,"Wastewater effluent complex algal communities from Wisconsin, to seaso"
+PRJNA367170,1,1,1,1,2014-08-11,2014-08-11,1,0,0,1.0,56.5,USA,"Wastewater effluent complex algal communities from Wisconsin, to seaso"
+PRJNA367169,1,1,1,1,2014-08-11,2014-08-11,1,0,0,1.0,56.0,USA,"Wastewater effluent complex algal communities from Wisconsin, to seaso"
+PRJNA367168,1,1,1,1,2014-07-17,2014-07-17,1,0,0,1.0,63.5,USA,"Wastewater effluent complex algal communities from Wisconsin, to seaso"
+PRJNA367167,1,1,1,1,2014-06-11,2014-06-11,1,0,0,1.0,58.6,USA,"Wastewater effluent complex algal communities from Wisconsin, to seaso"
+PRJNA365869,1,1,1,1,2014-06-25,2014-06-25,1,0,0,1.0,57.4,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA340758,1,1,1,1,2015-05-20,2015-05-20,1,0,0,1.0,45.6,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340757,1,1,1,1,2015-05-20,2015-05-20,1,0,0,1.0,45.3,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340756,1,1,1,1,2015-05-20,2015-05-20,1,0,0,1.0,49.8,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA401089,3,1,1,0,,,0,0,0,1.0,0.2,missing,industrial waste metagenome Metagenome
+PRJNA340745,1,1,1,1,2014-12-17,2014-12-17,1,0,0,1.0,52.7,Hong Kong,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340744,1,1,1,1,2015-01-26,2015-01-26,1,0,0,1.0,51.1,Hong Kong,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340743,1,1,1,1,2014-12-17,2014-12-17,1,0,0,1.0,40.4,Hong Kong,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340509,1,1,1,1,2015-06-16,2015-06-16,1,0,0,1.0,51.2,Canada,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340508,1,1,1,1,2015-06-16,2015-06-16,1,0,0,1.0,51.4,Canada,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340507,1,1,1,1,2015-04-20,2015-04-20,1,0,0,1.0,50.5,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340506,1,1,1,1,2015-04-20,2015-04-20,1,0,0,1.0,43.9,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA348372,1,1,1,1,2016-10-30,2016-10-30,1,0,0,0.0,0.0,China,SC-ANAMMOX Raw sequence reads
+PRJNA340786,1,1,1,1,2015-01-07,2015-01-07,1,0,0,1.0,49.9,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340785,1,1,1,1,2015-05-05,2015-05-05,1,0,0,1.0,52.4,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340784,1,1,1,1,2015-04-21,2015-04-21,1,0,0,1.0,43.5,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA377111,2,1,1,0,,,0,0,0,0.0,26.2,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA340777,1,1,1,1,2014-11-24,2014-11-24,1,0,0,1.0,51.2,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340776,1,1,1,1,2014-11-24,2014-11-24,1,0,0,1.0,51.4,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340775,1,1,1,1,2014-11-24,2014-11-24,1,0,0,1.0,44.6,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA375478,1,1,1,0,,,0,0,0,1.0,35.0,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA375477,5,1,1,0,,,0,0,0,0.0,0.1,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA375476,1,1,1,0,,,0,0,0,1.0,33.1,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA375475,2,1,1,0,,,0,0,0,0.0,38.9,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA375324,1,1,1,1,2014-01-28,2014-01-28,1,0,0,1.0,31.7,Austria,"Active sludge microbial communities from Klosterneuburg, Austria, stud"
+PRJNA375323,1,1,1,1,2014-01-28,2014-01-28,1,0,0,1.0,52.5,Austria,"Active sludge microbial communities from Klosterneuburg, Austria, stud"
+PRJNA375322,1,1,1,1,2014-01-28,2014-01-28,1,0,0,1.0,35.2,Austria,"Active sludge microbial communities from Klosterneuburg, Austria, stud"
+PRJNA375321,1,1,1,1,2015-01-19,2015-01-19,1,0,0,1.0,39.9,Austria,"Active sludge microbial communities from Klosterneuburg, Austria, stud"
+PRJNA377112,2,1,1,0,,,0,0,0,1.0,41.1,South Africa,"Wastewater bioreactor microbial communities from Cape Town, South Afri"
+PRJNA340783,1,1,1,1,2015-04-07,2015-04-07,1,0,0,1.0,55.0,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA1029201,3,1,1,1,2020-02-05,2020-02-05,1,0,0,1.0,0.2,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029200,1,1,1,1,2019-10-23,2019-10-23,1,0,0,1.0,0.8,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJEB7844,1,1,1,0,,,0,0,0,0.0,1.9,Zimbabwe,Metagenomic Characterisation of Opaque Beer Industry Wastewater
+PRJNA1002972,28,1,1,0,,,0,0,0,1.0,39.9,China,Simultaneous anammox and denitrification (SAD) and partial-denitrifica
+PRJEB7850,1,1,1,0,,,0,0,0,0.0,1.3,Zimbabwe,Metagenomic Characterisation of Opaque Beer Industry Wastewater
+PRJNA1029208,1,1,1,1,2021-06-24,2021-06-24,1,0,0,1.0,2.7,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA861902,1,1,1,0,,,0,0,0,1.0,35.7,China,Metavirome sequencing to evaluate the diversity of phages in human fec
+PRJEB29943,1,1,1,0,,,0,0,0,1.0,62.2,?,Plasmidome from hospital's sewers biofilm
+PRJEB27622,1,1,1,1,2017-05-12,2017-05-12,1,0,0,1.0,85.2,Australia,How deep ectomycorrhizae can go? A case study down to 4-meters in a Br
+PRJEB116091,1,1,1,1,2024-01-15,2024-01-15,1,0,0,1.0,1016.7,Hong Kong,Illumina bulk metagenomic sequencing of the sewage microbiome from the
+PRJEB11413,10,1,1,1,2012-09-24,2012-09-24,1,0,0,1.0,7.6,Slovenia,Genomic and in situ investigations of the novel uncultured Chloroflexi
+PRJNA340755,1,1,1,1,2015-04-22,2015-04-22,1,0,0,1.0,56.0,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJDB14362,1,1,1,1,2021-10-19,2021-10-19,1,0,0,1.0,39.1,Japan,Wastewater treatment plant effluent metagenome Raw sequence reads
+PRJNA900445,4,1,1,1,2018-11-11,2018-11-11,1,0,0,1.0,35.5,China,The partial denitrification and anammox across different carbon source
+PRJNA895590,1,1,1,1,2021-12-01,2021-12-01,1,0,0,1.0,55.7,China,Sequence of bacterial in active sludge
+PRJNA885859,1,1,1,1,2018-11-25,2018-11-25,1,0,0,1.0,3.1,USA,ARS acidic ammonia-scrubber community Metagenome
+PRJNA884640,1,1,1,1,2017-12-13,2017-12-13,1,0,0,0.0,241.4,China,Anammox-EGSB microbiome
+PRJNA882786,1,1,1,1,2021-12-01,2021-12-01,1,0,0,1.0,55.7,China,Sequence of bacterial in active sludge
+PRJNA870278,10,1,1,1,2019-08-22,2019-08-22,1,0,0,0.0,0.1,China,Sequencing raw data of
+PRJNA954606,1,1,1,1,2022-06-04,2022-06-04,1,0,0,0.0,34.1,China,Activated sludge Metagenomic assembly
+PRJNA1029199,1,1,1,1,2019-10-09,2019-10-09,1,0,0,1.0,1.3,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029207,3,1,1,1,2021-06-24,2021-06-24,1,0,0,1.0,0.3,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA365868,8,1,1,1,2013-05-28,2013-05-28,1,0,0,1.0,0.4,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA1029224,1,1,1,1,2021-10-20,2021-10-20,1,0,0,1.0,1.9,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJEB109763,1,1,1,1,2025-11-01,2025-11-01,1,0,0,0.0,39.2,Turkey,Metagenomic analysis of hospital wastewater
+PRJNA340754,1,1,1,1,2015-04-22,2015-04-22,1,0,0,1.0,54.5,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA375320,1,1,1,1,2015-01-05,2015-01-05,1,0,0,1.0,39.9,Austria,"Active sludge microbial communities from Klosterneuburg, Austria, stud"
+PRJNA375319,2,1,1,1,2015-01-05,2015-01-05,1,0,0,1.0,70.2,Austria,"Active sludge microbial communities from Klosterneuburg, Austria, stud"
+PRJNA367361,1,1,1,1,2014-04-15,2014-04-15,1,0,0,0.0,45.8,Netherlands,Wastewater microbial communities from Netherlands to study Microbial D
+PRJNA340766,1,1,1,1,2015-05-15,2015-05-15,1,0,0,1.0,45.0,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340765,1,1,1,1,2015-05-15,2015-05-15,1,0,0,1.0,58.8,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340764,1,1,1,1,2015-05-15,2015-05-15,1,0,0,1.0,51.4,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340763,1,1,1,1,2015-05-17,2015-05-17,1,0,0,1.0,45.3,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340762,1,1,1,1,2015-05-17,2015-05-17,1,0,0,1.0,46.1,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340761,1,1,1,1,2015-05-26,2015-05-26,1,0,0,1.0,61.4,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340760,1,1,1,1,2015-05-26,2015-05-26,1,0,0,1.0,53.7,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA1029202,3,1,1,1,2020-02-26,2020-02-26,1,0,0,1.0,0.1,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA340774,1,1,1,1,2015-03-02,2015-03-02,1,0,0,1.0,55.4,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340773,1,1,1,1,2015-02-18,2015-02-18,1,0,0,1.0,56.8,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340772,1,1,1,1,2015-02-18,2015-02-18,1,0,0,1.0,46.3,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340771,1,1,1,1,2015-07-16,2015-07-16,1,0,0,1.0,47.6,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340770,1,1,1,1,2015-02-05,2015-02-05,1,0,0,1.0,50.3,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340769,1,1,1,1,2015-02-05,2015-02-05,1,0,0,1.0,45.8,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340768,1,1,1,1,2015-02-05,2015-02-05,1,0,0,1.0,53.2,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340767,1,1,1,1,2015-02-05,2015-02-05,1,0,0,1.0,48.8,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA1029206,3,1,1,1,2021-01-27,2021-01-27,1,0,0,1.0,0.2,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029205,1,1,1,1,2021-01-27,2021-01-27,1,0,0,1.0,2.6,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029204,3,1,1,1,2020-07-14,2020-07-14,1,0,0,1.0,0.1,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA1029203,1,1,1,1,2020-07-14,2020-07-14,1,0,0,1.0,305.2,USA,"Activated sludge microbial communities from bioreactor in WWTP, Madiso"
+PRJNA340759,1,1,1,1,2015-05-26,2015-05-26,1,0,0,1.0,56.4,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA278476,1,1,1,1,2011-09-20,2011-09-20,1,0,0,0.0,4.8,Belgium,"Mobilome, on-farm biopurification system Kortrijk"
+PRJNA273666,1,1,1,1,2012-04-17,2012-04-17,1,0,0,0.0,2.8,?,Pesticide treated soil microcosm mobilome
+PRJNA545514,1,1,1,1,2018-09-01,2018-09-01,1,0,0,1.0,12.8,USA,Saline BTEX enrichment Genome sequencing and assembly
+PRJNA323398,1,1,1,1,2016-03-15,2016-03-15,1,0,0,0.0,0.1,China,Raw sequence reads
+PRJNA322301,1,1,1,0,,,0,0,0,0.0,3.9,USA,wastewater metagenome Metagenomic assembly
+PRJNA316939,1,1,1,1,2014-05-15,2014-05-15,1,0,0,0.0,0.2,China,activated sludge samples across china Raw sequence reads
+PRJNA304667,3,1,1,1,2014-04-23,2014-04-23,1,0,0,1.0,5.3,India,wastewaters Metagenome
+PRJNA29421,1,1,1,0,,,0,0,0,0.0,0.4,?,Metagenome isolated from wastewater treatment plant
+PRJNA591931,1,1,1,1,2016-01-15,2016-01-15,1,0,0,0.0,0.0,Mexico,Manipulation of ruminal fermentation using a bioelectrochemical system
+PRJNA591406,1,1,1,0,,,0,0,0,0.0,22.4,China,activated sludge metagenome
+PRJNA571456,1,1,1,1,2017-08-09,2017-08-09,1,0,0,1.0,89.4,Netherlands,"Activated sludge microbial communities from bioreactor in Nijmegen, Ge"
+PRJNA340746,1,1,1,1,2015-01-26,2015-01-26,1,0,0,1.0,49.2,Hong Kong,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA563559,1,1,1,1,2016-02-06,2016-02-06,1,0,0,0.0,13.7,Pakistan,Shotgun metagenome sequences of POPs metabolizing bacteria from variou
+PRJNA562179,7,1,1,1,2018-01-01,2018-01-01,1,0,0,1.0,0.2,Hungary,Microbial community rearrangements in power-to-biomethane reactors emp
+PRJNA553659,1,1,1,1,2019-04-23,2019-04-23,1,0,0,1.0,23.2,China,QDW2 Metagenome
+PRJNA553237,1,1,1,1,2018-04-12,2018-04-12,1,0,0,1.0,3.4,Denmark,Unlinked rRNA Metagenomic Nanopore Fastq Datasets
+PRJNA620679,1,1,1,1,2018-08-01,2018-08-01,1,0,0,1.0,36.2,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA606465,1,1,1,1,2017-12-20,2017-12-20,1,0,0,0.0,10.5,China,Taxonomic and genomic insight of a novel A. ferrooxidans dominated bac
+PRJNA601861,3,1,1,1,2018-04-01,2018-04-01,1,0,0,1.0,26.2,China,activated sludge metagenome Raw sequence reads
+PRJNA600116,1,1,1,1,2018-03-28,2018-03-28,1,0,0,1.0,39.2,Belgium,Wastewater microbial community from thermophilic ANAMMOX bioreactor Ra
+PRJNA594186,1,1,1,1,2015-03-20,2015-03-20,1,0,0,0.0,74.0,China,Metagenome for anaerobic digestion
+PRJNA593594,2,1,1,1,2018-01-31,2018-01-31,1,0,0,1.0,62.1,USA,"Sewage microbial communities from Oakland, California, United States -"
+PRJNA593593,2,1,1,1,2018-01-31,2018-01-31,1,0,0,1.0,21.9,USA,"Sewage microbial communities from Oakland, California, United States -"
+PRJNA502785,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,31.6,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA571455,1,1,1,1,2017-08-11,2017-08-11,1,0,0,0.0,73.8,Netherlands,"Activated sludge microbial communities from WWTP in Nijmegen, Gelderla"
+PRJNA620833,1,1,1,1,2017-07-19,2017-07-19,1,0,0,1.0,35.7,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620832,1,1,1,1,2017-06-08,2017-06-08,1,0,0,1.0,65.6,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620831,1,1,1,1,2017-06-08,2017-06-08,1,0,0,1.0,40.9,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620830,1,1,1,1,2017-02-01,2017-02-01,1,0,0,1.0,44.3,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620829,1,1,1,1,2017-01-18,2017-01-18,1,0,0,1.0,50.1,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620761,1,1,1,1,2016-10-26,2016-10-26,1,0,0,1.0,49.3,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620843,1,1,1,1,2017-06-20,2017-06-20,1,0,0,1.0,48.6,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620842,1,1,1,1,2017-06-20,2017-06-20,1,0,0,1.0,38.4,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620840,1,1,1,1,2017-05-17,2017-05-17,1,0,0,1.0,43.4,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620839,1,1,1,1,2017-05-17,2017-05-17,1,0,0,1.0,42.1,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA620838,1,1,1,1,2017-03-21,2017-03-21,1,0,0,1.0,47.3,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA289429,2,1,1,1,2012-06-01,2012-06-01,1,0,0,0.0,0.0,China,bacteria for pharmaceutical VOCs treatment Genome sequencing and assem
+PRJNA620836,1,1,1,1,2017-10-25,2017-10-25,1,0,0,1.0,51.5,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA194095,1,1,1,0,,,0,0,0,1.0,15.5,China,Foam and foaming activated sludge Metagenome
+PRJNA188382,1,1,1,1,2013-03-22,2013-03-22,1,0,0,0.0,5.3,China,Phosphorus removal system Targeted Locus
+PRJNA176347,1,1,1,1,2011-01-31,2011-01-31,1,0,0,0.0,0.1,USA,Microbial diversity and functionality in wastewater effluent
+PRJNA1541073,1,1,1,1,2025-10-09,2025-10-09,1,0,0,1.0,35.1,India,Integrated domestic wastewater treatment and resource recovery using a
+PRJNA621142,1,1,1,1,2018-10-17,2018-10-17,1,0,0,1.0,46.4,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA621141,1,1,1,1,2018-10-17,2018-10-17,1,0,0,1.0,42.3,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA621140,1,1,1,1,2017-06-20,2017-06-20,1,0,0,1.0,40.6,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA294040,1,1,1,1,2014-04-03,2014-04-03,1,0,0,0.0,5.4,Taiwan,wastewater Metagenome
+PRJNA291646,1,1,1,1,2014-04-05,2014-04-05,1,0,0,0.0,0.3,?,Waste water Raw sequence reads
+PRJNA291319,1,1,1,1,2014-04-05,2014-04-05,1,0,0,0.0,101.9,?,Waste water metagenome
+PRJNA289616,2,1,1,1,2014-11-25,2014-11-25,1,0,0,0.0,20.2,Spain,Environmental bacteria Raw sequence reads
+PRJNA620837,1,1,1,1,2017-03-21,2017-03-21,1,0,0,1.0,38.1,Canada,"Wastewater microbial communities from Lulu Island WWTP, Vancouver, Can"
+PRJNA540397,1,1,1,1,2018-12-09,2018-12-09,1,0,0,1.0,22.1,China,activated sludge Raw sequence reads
+PRJNA502782,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,29.3,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA502781,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,32.7,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA502780,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,31.7,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA502779,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,32.3,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA498419,1,1,1,1,2017-11-10,2017-11-10,1,0,0,0.0,0.1,China,Comparison of bacterial and archaeal community between second- stage a
+PRJNA488089,1,1,1,1,2015-08-04,2015-08-04,1,0,0,1.0,28.5,South Africa,South African research farm wastewater metagenome
+PRJNA481090,1,1,1,1,2010-03-01,2010-03-01,1,0,0,1.0,23.9,Antarctica,Antarctic marine sediment and animal faeces metagenomes for the purpos
+PRJNA337665,1,1,1,1,2007-12-21,2007-12-21,1,0,0,1.0,15.7,USA,Wastewater treatment Type I Accumulibacter community from EBPR Bioreac
+PRJNA327803,20,1,1,1,2015-11-01,2015-11-01,1,0,0,1.0,13.7,Hong Kong,wastewater metagenome Raw sequence reads
+PRJNA326039,1,1,1,1,2015-05-12,2015-05-12,1,0,0,0.0,0.4,India,Anaerobic bacteria for Ammoniacal nitrogen removal(AN)
+PRJNA340753,1,1,1,1,2015-04-22,2015-04-22,1,0,0,1.0,54.5,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA325863,1,1,1,1,2015-05-12,2015-05-12,1,0,0,0.0,1.7,India,fermentation metagenome Metagenome
+PRJNA325848,1,1,1,1,2015-08-12,2015-08-12,1,0,0,0.0,0.8,India,Aerobic bacterial cultures for ammoniacal nitrogen removal(AE)
+PRJNA502784,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,27.8,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA502783,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,30.9,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA340505,1,1,1,1,2015-04-20,2015-04-20,1,0,0,1.0,45.0,Japan,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340504,1,1,1,1,2015-03-03,2015-03-03,1,0,0,1.0,54.1,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340503,1,1,1,1,2015-03-03,2015-03-03,1,0,0,1.0,47.8,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340502,1,1,1,1,2015-03-09,2015-03-09,1,0,0,1.0,50.6,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340498,1,1,1,1,2015-02-12,2015-02-12,1,0,0,1.0,57.0,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340497,1,1,1,1,2014-12-10,2014-12-10,1,0,0,1.0,54.2,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340496,1,1,1,1,2015-01-08,2015-01-08,1,0,0,1.0,53.3,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340495,1,1,1,1,2015-02-09,2015-02-09,1,0,0,1.0,47.4,USA,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA325865,1,1,1,1,2015-05-12,2015-05-12,1,0,0,0.0,0.6,India,Anaerobic digestion Metagenomic assembly(T)
+PRJNA340752,1,1,1,1,2015-12-16,2015-12-16,1,0,0,1.0,37.7,China,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340751,1,1,1,1,2015-12-16,2015-12-16,1,0,0,1.0,44.7,China,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340750,1,1,1,1,2015-03-03,2015-03-03,1,0,0,1.0,44.9,Hong Kong,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340749,1,1,1,1,2015-01-27,2015-01-27,1,0,0,1.0,48.7,Hong Kong,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340748,1,1,1,1,2014-12-23,2014-12-23,1,0,0,1.0,49.4,Hong Kong,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA340747,1,1,1,1,2015-03-06,2015-03-06,1,0,0,1.0,61.8,Hong Kong,Active sludge microbial communities of municipal wastewater-treating a
+PRJNA502793,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,28.4,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA502792,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,32.9,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA502791,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,29.7,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA502790,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,32.8,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA502789,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,30.2,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA502788,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,31.9,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA261480,1,1,1,0,,,0,0,0,0.0,6.1,India,AK-MG-012 Metagenome
+PRJNA502786,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,30.7,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA532338,2,1,1,1,2017-06-13,2017-06-13,1,0,0,1.0,30.0,Singapore,Lab-scale Enhance Biological Phosphorus Removal Enrichment Culture Raw
+PRJNA518550,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,26.8,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA518549,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,30.6,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA510526,1,1,1,1,2017-11-10,2017-11-10,1,0,0,0.0,0.2,China,Archaeal community in single-stage and second-stage methane fermentati
+PRJNA502794,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,31.4,USA,Enriched activated sludge microbial communities from anaerobic digeste
+PRJNA273520,2,1,1,1,2012-03-01,2012-03-01,1,0,0,1.0,91.4,Hong Kong,Stanley AS Metagenome
+PRJNA271040,4,1,1,0,,,0,0,0,1.0,0.7,China,Methane-producing microbial community Metagenome
+PRJNA268639,1,1,1,1,2014-03-06,2014-03-06,1,0,0,0.0,38.0,Switzerland,Initial activated sludge and aerobic granule GCZ14 Metagenome
+PRJNA268638,1,1,1,1,2014-04-06,2014-04-06,1,0,0,0.0,26.1,Switzerland,Final activated sewage sludge GCZ13 Metagenome
+PRJNA268585,1,1,1,1,2014-03-06,2014-03-06,1,0,0,0.0,22.1,Switzerland,Initial activated sewage sludge GCZ12 Metagenome
+PRJNA261481,1,1,1,0,,,0,0,0,0.0,4.4,India,AK-MG-013 Metagenome
+PRJNA502787,1,1,1,1,2017-04-17,2017-04-17,1,0,0,1.0,30.0,USA,Enriched activated sludge microbial communities from anaerobic digeste
