@@ -36,7 +36,7 @@ def load_nhv(path: str | Path) -> Dataset:
     X = a.layers["counts"]
     X = X.toarray() if hasattr(X, "toarray") else np.asarray(X)
     counts = np.asarray(X, dtype=float).T
-    dates = pd.to_datetime(a.var["Date"])
+    dates = pd.to_datetime(a.var["Date"], format="%m/%d/%y")
     order = np.argsort(dates.values, kind="stable")
     if not np.all(order == np.arange(len(order))):
         raise ValueError("timepoints are not in chronological order")

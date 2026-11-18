@@ -6,3 +6,4 @@ __pycache__/
 data/raw/*.h5ad
 # predictions stay on gibbs but are too large for git
 experiments/*/predictions/*.npz
+experiments/*/run_*.log
