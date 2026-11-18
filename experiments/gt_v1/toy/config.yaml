@@ -1,0 +1,19 @@
+# ADR-004 step 1: toy gate. Generator defaults in wwdl.toy_panel.make_toy (calibrated before any model run:
+# sd_drift 0.4, amp_t 0.35, amp_c 0.55 -> persistence/EWMA MSE ~1.37-1.45, as on NHV / TX).
+settings: ["null", temporal, cross, both]   # quoted: bare null is YAML None
+toy_seeds: [0, 1, 2]
+shape: {P_cities: [4, 6], W: 40, G: 300, miss: 0.15}
+min_train: 16
+origins: [16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38]   # every 2nd origin to bound compute
+horizons: [1, 2, 4]
+variants: [gt_temporal, gt_spatial, gt_graph, gt_graph_tax]
+model_seeds: [0, 1, 2]
+refs: [persistence, train_mean, ewma, shrunk_ewma, cross_ar1]
+# Implementation notes (fixed before any result):
+# - one model per variant predicts h = 1, 2, 4 jointly (multi-horizon heads); supervision for each h only
+#   uses targets inside the history, so this does not change what the model may see.
+# - "impulse response" for gate T3 = effective linear filter: OLS of the model's h=1 z-forecast on its 12
+#   input weeks (its response to a unit impulse at each lag, linearised around the data), compared with the
+#   population best linear predictor of the same process (wwdl.toy_panel.population_filter).
+# - toy taxonomy: random 3-level hierarchy (10 / 40 / 300 groups) so that gt_graph_tax runs; it carries no signal.
+gates: {T1_frac_of_oracle: 0.5, T2_max_gain: 0.01, T2_max_loss: 0.05, T3_min_r: 0.8, T4_vs_cross_ar1: -0.01}
