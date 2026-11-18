@@ -1,7 +1,7 @@
 """Fetch public run/sample metadata for every TX run accession from the ENA portal API.
 
 ENA mirrors NCBI SRA. Only public run accessions are sent.
-Usage: python scripts/fetch_sra_metadata.py
+Usage: python data/bin/fetch_tx_sra_metadata.py
 Writes data/raw/sra_metadata/ena_runs.tsv (one row per run).
 """
 
@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 FIELDS = ["run_accession", "sample_accession", "sample_title", "sample_alias", "experiment_accession",
           "study_accession", "collection_date", "country", "lat", "lon", "library_strategy",
           "library_source", "instrument_model", "read_count", "first_public"]

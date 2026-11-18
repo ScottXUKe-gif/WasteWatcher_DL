@@ -1,6 +1,8 @@
 # ADR-003: CASPER pilot — longer series, same baseline protocol (`baseline_v3`)
 
-Status: **DRAFT**, awaiting review by the project lead. No data downloaded, no result exists.
+Status: **WITHDRAWN** 2026-11-18 by the project lead before any download: CASPER is untargeted RNA-Seq and
+too different from our DNA viral-capture data to be worth processing. Kept as a record; the ADR number
+is not reused.
 
 ## Question
 

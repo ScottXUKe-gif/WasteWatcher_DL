@@ -69,7 +69,7 @@ def build_cache(root: Path) -> None:
 def attach_plants(samples: pd.DataFrame, root: str | Path) -> pd.DataFrame:
     """Add plant ID (ENA sample_title, e.g. 'HOU R5') and campaign to the sample table.
 
-    Requires data/raw/sra_metadata/ena_runs.tsv from scripts/fetch_sra_metadata.py.
+    Requires data/raw/sra_metadata/ena_runs.tsv from data/bin/fetch_tx_sra_metadata.py.
     """
     meta = pd.read_csv(Path(root) / "data/raw/sra_metadata/ena_runs.tsv", sep="\t", dtype=str)
     title = meta.set_index("run_accession").sample_title
