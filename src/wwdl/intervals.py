@@ -13,13 +13,16 @@ import numpy as np
 Forecaster = Callable[[np.ndarray, int], np.ndarray]
 
 
-def innovation_residuals(model: Forecaster, z: np.ndarray, h: int, min_origin: int = 8) -> np.ndarray:
+def innovation_residuals(model: Forecaster, z: np.ndarray, h: int, min_pairs: int = 6) -> np.ndarray:
     """Residuals of ``model`` at every origin inside the training window.
 
     Returns (n_inner, N). Each row is a genuine out-of-sample residual within the
-    training window, so nothing after the outer origin is touched.
+    training window, so nothing after the outer origin is touched. The earliest
+    origin leaves ``min_pairs`` (input, target) pairs for the model to fit on.
     """
-    origins = range(min_origin, len(z) - h + 1)
+    first = h + 2 + min_pairs
+    last = len(z) - h
+    origins = range(min(first, last), last + 1)
     return np.stack([z[o + h - 1] - model(z[:o], h) for o in origins])
 
 

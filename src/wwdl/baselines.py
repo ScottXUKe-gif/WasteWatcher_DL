@@ -11,6 +11,8 @@ import numpy as np
 from .splits import inner_origins
 
 LAMBDA_GRID = (0.1, 1.0, 10.0, 100.0)
+DEFAULT_LAMBDA = 10.0
+MIN_PAIRS = 3  # with p <= 3 lags, an inner window of length o gives o - h - 2 pairs
 
 
 # ---------- trivial ----------
@@ -99,10 +101,14 @@ def _ridge_ar_once(z, h, p, lam, env=None, env_shift=0, env_new=None):
 
 def select_lambda(fit_predict, z: np.ndarray, h: int, grid=LAMBDA_GRID) -> float:
     """Pick lambda by inner rolling validation inside the training window."""
+    # an inner window needs >= MIN_PAIRS (input, target) pairs, else fall back to a default
+    origins = [o for o in inner_origins(len(z), h) if o - h - 2 >= MIN_PAIRS]
+    if not origins:
+        return DEFAULT_LAMBDA
     errs = {}
     for lam in grid:
         e = 0.0
-        for o in inner_origins(len(z), h):
+        for o in origins:
             e += float(np.mean((fit_predict(z[:o], h, lam) - z[o + h - 1]) ** 2))
         errs[lam] = e
     return min(errs, key=errs.get)

@@ -88,11 +88,19 @@ def test_shuffled_fold_keeps_target():
     assert not np.allclose(sh.train_z, fold.train_z)
 
 
-def test_registry_outputs_have_right_shape():
+@pytest.mark.parametrize("h", [1, 2, 4, 6])
+def test_registry_and_intervals_run_at_min_train_for_every_horizon(h):
+    """The real config: min_train=20, horizons up to 6. This crashed once at h=4."""
+    from wwdl.intervals import innovation_residuals
+    from wwdl.registry import z_model
+
     rng = np.random.default_rng(4)
-    counts = rng.poisson(20, size=(30, 40)).astype(float) + 1
-    fold = make_fold(counts, rng.normal(size=(30, 5)), 20, 3)
+    counts = rng.poisson(20, size=(42, 40)).astype(float) + 1
+    fold = make_fold(counts, rng.normal(size=(42, 5)), 20, h)
     for name, model in MODELS.items():
-        out = model(fold, 3)
+        out = model(fold, h)
         assert out.shape == (40,), name
         assert np.all(np.isfinite(out)), name
+    for name in ("mean_revert_taxon", "ridge_ar1"):
+        resid = innovation_residuals(z_model(name), fold.train_z, h)
+        assert resid.shape[0] >= 1 and resid.shape[1] == 40
