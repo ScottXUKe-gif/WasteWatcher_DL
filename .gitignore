@@ -12,3 +12,4 @@ data/raw/tx_bracken_genus_data.csv
 data/processed/
 reports/
 .hf_cache/
+experiments/*/slurm-*.out
