@@ -1,0 +1,7 @@
+gate,setting,model,value,threshold,passed,note
+T1,temporal,gt_spatial,-0.12834890683492026,0.1773064136505127,False,oracle 0.355; signal captured vs oracle increment over null: -1.20
+T1,cross,gt_graph,-0.16540682315826416,0.18578586975733438,False,oracle 0.372; signal captured vs oracle increment over null: -1.33
+T1,both,gt_graph,-0.07847289244333903,0.22042378783226013,False,oracle 0.441; signal captured vs oracle increment over null: -0.41
+T2,null,all variants,-0.21856518586476645,0.01,False,min -0.229
+T3,temporal,gt_spatial,0.9597992872952645,0.8,True,"effective filter vs population linear predictor, h=1"
+T4,cross,best spatial variant,-0.16540682315826416,,False,"gt_temporal -0.167, cross_ar1 -0.029"
