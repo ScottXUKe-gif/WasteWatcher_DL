@@ -10,6 +10,7 @@ from .impute_data import Fold, nowcast_ok, task_visibility, holdout_cells
 from .impute_model import ImputeGT, windows
 
 SIMPLE = ["plant_mean", "ewma", "interp", "local_level", "city", "state"]
+MAX_SEQ = 32768  # sequences (graphs x plants) per forward pass; CUDA grid limit is 65,535
 
 
 def _cell_set(fold: Fold, cities, cells, task):
@@ -63,8 +64,9 @@ def train_gt(fold, cells, vis, anchors, truth, same, dist, seed, device, genera_
             opt.zero_grad(); loss.backward(); opt.step()
         model.eval()
         with torch.no_grad():
-            pv = torch.cat([model(T(xv[s:s + 4096]), T(tv[s:s + 4096], torch.long), T(mv[s:s + 4096], torch.bool), S, N,
-                                  T(av[s:s + 4096])) for s in range(0, len(av), 4096)]).cpu().numpy()
+            ch = max(1, MAX_SEQ // P)  # graphs per chunk so that graphs x plants stays under the CUDA grid limit
+            pv = torch.cat([model(T(xv[s:s + ch]), T(tv[s:s + ch], torch.long), T(mv[s:s + ch], torch.bool), S, N,
+                                  T(av[s:s + ch])) for s in range(0, len(av), ch)]).cpu().numpy()
         v = float(np.mean((pv[ok] - yv[ok]) ** 2))
         if v < best - 1e-6:
             best, bad, state = v, 0, {k: x.clone() for k, x in model.state_dict().items()}
@@ -84,7 +86,9 @@ def predict_gt(model, fold, cells, vis, anchors, same, dist, device):
     out = []
     for i, c in enumerate(cells):
         x, t, m, a = _batches(fold, cells[i:i + 1], [vis[i]], anchors[i:i + 1], [np.arange(G)])
-        out.append(model(T(x), T(t, torch.long), T(m, torch.bool), S, N, T(a)).cpu().numpy())
+        ch = max(1, MAX_SEQ // x.shape[1])
+        out.append(torch.cat([model(T(x[s:s + ch]), T(t[s:s + ch], torch.long), T(m[s:s + ch], torch.bool), S, N,
+                                    T(a[s:s + ch])) for s in range(0, len(a), ch)]).cpu().numpy())
     return np.stack(out)
 
 

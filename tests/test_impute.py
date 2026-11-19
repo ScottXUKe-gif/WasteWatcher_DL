@@ -81,3 +81,25 @@ def test_run_fold_end_to_end():
         preds, y, test, beta = run_fold(fold, panel.cities, same, dist, task, seeds=[0], device="cpu")
         assert set(preds) >= {"plant_mean", "local_level", "ridge_combo", "gt_impute"}
         assert preds["gt_impute"].shape == y.shape and np.isfinite(preds["gt_impute"]).all()
+
+
+def test_prediction_is_chunk_invariant():
+    """Chunked prediction (used to stay under the CUDA grid limit) equals unchunked prediction."""
+    import wwdl.impute_run as R
+    panel = toy()
+    cells = holdout_cells(panel.obs); fid = assign_folds(cells, 5, 0)
+    fold = make_fold(panel.clr, panel.obs, cells, fid, 2)
+    same, dist = graph_static(panel.cities, np.c_[29 + np.arange(5) * 0.1, -95 - np.arange(5) * 0.1])
+    torch.manual_seed(0)
+    model = ImputeGT(5).eval()
+    with torch.no_grad():
+        model.gate.fill_(0.5)
+    test = fold.test[:3]
+    vis = [task_visibility(fold.visible, p, t, "A") for p, t in test]
+    anchors = np.zeros((3, fold.z.shape[2]), np.float32)
+    old = R.MAX_SEQ
+    a = R.predict_gt(model, fold, test, vis, anchors, same, dist, "cpu")
+    R.MAX_SEQ = 7
+    b = R.predict_gt(model, fold, test, vis, anchors, same, dist, "cpu")
+    R.MAX_SEQ = old
+    np.testing.assert_allclose(a, b, atol=1e-5)
