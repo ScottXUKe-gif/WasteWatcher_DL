@@ -60,5 +60,6 @@ Primary family = the comparators of microbe-quant's headline claims that are ava
 
 ## Output
 
-`notebooks/05_v1_external_validation_tx.ipynb` (data → per-series datasets → backtests → evaluation → figures,
-all inline); tables and figures in `experiments/v1_tx_validation/`.
+First run: `notebooks/05_v1_external_validation_tx.ipynb` (since removed), tables and figures in
+`experiments/v1_tx_validation/`. Canonical implementation (moved 2026-11-18): microbe-quant
+`scripts/12_external_validation_tx.py` and `notebooks/14_external_validation_tx.ipynb`.

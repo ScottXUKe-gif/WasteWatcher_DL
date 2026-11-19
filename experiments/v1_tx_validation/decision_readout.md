@@ -52,3 +52,14 @@ very different dataset, without any retuning. What it does better is shrink low-
 abundant units, and on MAE, simple exponential smoothing and the 2-parameter count model are as good or better.
 A fair description: "v1 is a robust, externally validated default whose advantage over EWMA-type smoothing is about
 1% in MSE and concentrated in rare units."
+
+
+## Where the canonical implementation lives (moved 2026-11-18)
+
+The validation is implemented in the method's own repository, `/gpfs/gibbs/project/gerstein/kx44/microbe-quant`:
+`scripts/12_external_validation_tx.py` (`make texas`), `configs/texas.yaml`, `src/microbe_quant/data/texas.py`,
+`tests/test_texas.py` and `notebooks/14_external_validation_tx.ipynb`; outputs in `outputs/external_validation_tx/`.
+Its results equal the first run recorded here exactly (per-series errors, pooled reductions, intervals, Holm p,
+tier table). Only the per-campaign intervals differ, by ≤ 0.0007, because each scope now uses its own fixed
+bootstrap seed. The notebook that produced this folder (`notebooks/05_v1_external_validation_tx.ipynb`) was removed
+from this repo to avoid two copies; the tables and figures here are kept as the record of that first run.
