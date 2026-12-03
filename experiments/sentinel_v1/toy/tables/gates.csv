@@ -1,0 +1,3 @@
+gate,setting,value,passed
+ridge vs local_level (C50 nowcast),both,0.02538550623536347,True
+ridge vs local_level (C50 nowcast),null,4.0672626974010605e-05,True
