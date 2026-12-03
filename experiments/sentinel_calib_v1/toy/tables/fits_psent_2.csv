@@ -1,0 +1,2 @@
+dataset,scenario,draw,gamma,s0,replay_frac_dt2,n_pseudo,pseudo_dt_mean,K,alpha,nu
+psent_2,P-sentinel,0,0.05217851101334752,0.8407398096824454,0.918918918918919,82,1.170731707317073,6,0.25,50.0

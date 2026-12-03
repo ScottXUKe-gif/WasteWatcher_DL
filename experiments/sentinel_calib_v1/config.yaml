@@ -1,0 +1,32 @@
+# ADR-008 (+ ADR-008a) interval recalibration of the sentinel simulation. Do not edit after a run without a new ADR.
+# Point model, panels, scenarios, seeds and bootstrap as sentinel_v1 (ADR-007 / 007a).
+impute_config: experiments/impute_v1a/config.yaml
+tasks: [B]
+panel_start_min_coverage: 0.9
+sd_shrink_n0: 5
+random_draws: 50
+seed: 20261203
+real:
+  scenarios:
+    "2024": [C50, C33, P-sentinel, P-random]
+    "2022-23": [C50, C33]
+joint: {K: 20, inner_folds: 4, alpha_grid: [0.0, 0.1, 0.25, 0.5, 0.75, 1.0], nu_grid: [3, 4, 6, 10, 20, 50, .inf]}
+virus_genera: [Mastadenovirus, Rotavirus, Enterovirus, Norovirus, Bocaparvovirus, Alphapolyomavirus,
+               Betapolyomavirus, Mamastrovirus, Betacoronavirus, Sapovirus]
+gamma_guard: 0.2               # fit gamma only if >= 20% of replay targets have dt >= 2
+min_pseudo_cells: 20           # S starts once this many pseudo-target cells exist (sentinel_calib.MIN_CELLS)
+bootstrap: {draws: 2000, seed: 20261203}
+gates:
+  cov80: [0.75, 0.85]
+  cov95: [0.92, 0.98]
+  min_scenarios_pass: 4         # S+D adopted if rule 1 passes in >= 4 of 6 real scenarios
+toy:
+  seeds: [0, 1, 2]
+  W: 40
+  G: 300
+  miss: 0.15
+  cal_end: 16
+  runs:
+    ramp:   {setting: both, P_cities: [4, 6], scenario: C50, noise_ramp: 2.0}   # ADR-008a (was 1.5)
+    noramp: {setting: both, P_cities: [4, 6], scenario: C50}
+    psent:  {setting: both, P_cities: [2, 2, 3, 3], scenario: P-sentinel}

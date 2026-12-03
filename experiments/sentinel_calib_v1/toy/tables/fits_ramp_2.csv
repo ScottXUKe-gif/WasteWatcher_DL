@@ -1,0 +1,2 @@
+dataset,scenario,draw,gamma,s0,replay_frac_dt2,n_pseudo,pseudo_dt_mean,K,alpha,nu
+ramp_2,C50,0,0.0,1.0008097214493705,0.19696969696969696,104,2.269230769230769,12,0.1,50.0

@@ -1,0 +1,4 @@
+run,requirement,value,value2,passed,value3
+ramp,"frozen cov95 < 0.92 and S cov95 in [0.92, 0.98]",0.8859354838709678,0.930763440860215,True,
+noramp,S coverage inside both bands,0.8228924731182796,0.9602258064516129,True,
+psent,gamma > 0 (every seed) and S+D dropped-plant cov95 closer to 0.95 than S,0.0453876988985931,0.9590567765567766,True,0.9179487179487179
