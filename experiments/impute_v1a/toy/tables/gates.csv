@@ -1,0 +1,7 @@
+gate,setting,task,value,passed
+gt >= ridge - 0.01,both,A,0.011347407862346967,True
+ridge beats plant mean,both,A,0.22172061258884834,True
+gt >= ridge - 0.01,both,B,0.012379244246247404,True
+ridge beats plant mean,both,B,0.19270574965512413,True
+gt >= ridge - 0.01,null,A,-7.404636918432553e-07,True
+gt >= ridge - 0.01,null,B,0.0004416307459727727,True
