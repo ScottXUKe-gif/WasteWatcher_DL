@@ -1,0 +1,13 @@
+# Headroom probe v3 before ADR-007 (exploratory, not a gate). Supersedes headroom_v2: every model is fitted
+# inside each fold on its visible pseudo targets (no cross-fold fitting); adds multivariate t, conditional
+# factor mean / scale from other plants' same-week innovations, and the per-genus (marginal) spread probe.
+impute_config: experiments/impute_v1a/config.yaml
+K: 20                         # factors (best shrunk rank in headroom_v2)
+alpha_grid: [0.0, 0.1, 0.25, 0.5, 0.75, 1.0]
+nu_grid: [3, 4, 6, 10, 20, 50, .inf]
+lambda_grid: [0.1, 1, 10, 100, 1000, 10000, 100000]
+inner_folds: 4                # random split of the fold's training cells for alpha, nu, lambda
+draws: 200
+vs_genera: 300
+seed: 20261203
+levels: [0.8, 0.95]          # central interval coverage (marginal part)
