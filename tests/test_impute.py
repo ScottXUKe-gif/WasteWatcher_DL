@@ -103,3 +103,34 @@ def test_prediction_is_chunk_invariant():
     b = R.predict_gt(model, fold, test, vis, anchors, same, dist, "cpu")
     R.MAX_SEQ = old
     np.testing.assert_allclose(a, b, atol=1e-5)
+
+
+def _iid_fold(seed=0, P=4, W=30, G=40):
+    rng = np.random.default_rng(seed)
+    clr, obs = rng.normal(size=(P, W, G)), np.ones((P, W), bool)
+    cells = holdout_cells(obs)
+    return make_fold(clr, obs, cells, assign_folds(cells, 5, 0), 0)
+
+
+def test_training_targets_are_normalised_like_test_cells():
+    """ADR-006a: a test cell's own plant mean (other visible weeks) is exactly 0; a pseudo training cell must match."""
+    from wwdl.impute_run import _cell_set
+    fold = _iid_fold()
+    z0 = fold.z.copy()
+    pseudo = holdout_cells(fold.visible)[:20]
+    for cells in (fold.test[:20], pseudo):
+        _, est, _, _ = _cell_set(fold, np.zeros(4, int), cells, "A", loo=cells is pseudo)
+        np.testing.assert_allclose(est["plant_mean"], 0.0, atol=1e-9)
+    np.testing.assert_array_equal(np.isnan(fold.z), np.isnan(z0))
+    np.testing.assert_allclose(np.nan_to_num(fold.z), np.nan_to_num(z0))  # the view is restored
+
+
+def test_pseudo_target_not_anticorrelated_with_own_level():
+    """On iid noise the plant's own temporal level carries no information about a training target."""
+    from wwdl.impute_run import _cell_set
+    fold = _iid_fold(1, W=12)
+    pseudo = holdout_cells(fold.visible)
+    for loo, check in [(False, lambda r: r < -0.5), (True, lambda r: abs(r) < 0.1)]:  # buggy: about -0.9
+        _, est, y, _ = _cell_set(fold, np.zeros(4, int), pseudo, "A", loo=loo)
+        r = np.corrcoef(est["local_level"].ravel(), y.ravel())[0, 1]
+        assert check(r), (loo, r)

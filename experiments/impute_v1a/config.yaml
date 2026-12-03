@@ -1,0 +1,19 @@
+# ADR-006a rerun of ADR-006 (training-target normalisation fixed). Identical to impute_v1; do not edit.
+folds: 5
+fold_seed: 20261119
+tasks: [A, B]
+model_seeds: [0, 1, 2]
+toy:
+  settings: ["null", both]          # quoted: bare null is YAML None
+  seeds: [0, 1, 2]
+  shape: {P_cities: [4, 6], W: 40, G: 300, miss: 0.15}
+real:
+  campaigns: ["2022-23", "2024"]
+  min_weeks: 15
+  min_train: {"2022-23": 16, "2024": 10}   # only used for the genus set (as baseline_v2)
+  min_prevalence: 0.5
+  n_fm_genera: 500                  # unused here; kept so build_panel matches baseline_v2
+bootstrap: {draws: 2000, seed: 20261119}
+gates:
+  toy_min_skill_vs_ridge: -0.01
+  real_min_skill: 0.03

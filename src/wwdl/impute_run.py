@@ -2,34 +2,43 @@
 
 from __future__ import annotations
 
+from contextlib import nullcontext
+
 import numpy as np
 import torch
 
 from .impute_baselines import features, fit_ridge
-from .impute_data import Fold, nowcast_ok, task_visibility, holdout_cells
+from .impute_data import Fold, holdout_cells, loo_view, nowcast_ok, task_visibility
 from .impute_model import ImputeGT, windows
 
 SIMPLE = ["plant_mean", "ewma", "interp", "local_level", "city", "state"]
 MAX_SEQ = 32768  # sequences (graphs x plants) per forward pass; CUDA grid limit is 65,535
 
 
-def _cell_set(fold: Fold, cities, cells, task):
+def _view(fold: Fold, p, t, loo):
+    """Training targets (loo=True) see p's row normalised without week t, as a test cell does (ADR-006a)."""
+    return loo_view(fold, p, t) if loo else nullcontext(fold.truth[p, t])
+
+
+def _cell_set(fold: Fold, cities, cells, task, loo=False):
     """Features, simple estimates and truth for a list of (p, t) cells under the task's visibility."""
     X, est, y, vis = [], {k: [] for k in SIMPLE}, [], []
     for p, t in cells:
         v = task_visibility(fold.visible, p, t, task)
-        f, e = features(fold.z, v, cities, p, t, task)
-        X.append(f); y.append(fold.truth[p, t]); vis.append(v)
+        with _view(fold, p, t, loo) as target:
+            f, e = features(fold.z, v, cities, p, t, task)
+        X.append(f); y.append(target); vis.append(v)
         for k in SIMPLE:
             est[k].append(e[k])
     return np.stack(X), {k: np.stack(a) for k, a in est.items()}, np.stack(y), vis
 
 
-def _batches(fold, cells, vis, anchors, genera_idx):
+def _batches(fold, cells, vis, anchors, genera_idx, loo=False):
     """Graph tensors for (cell, genus) pairs: x (B,P,L,2), target (B,), node mask (B,P), anchor (B,)."""
     xs, tg, nm, an = [], [], [], []
     for i, (p, t) in enumerate(cells):
-        w = windows(fold.z, vis[i], t)[genera_idx[i]]  # (g, P, L, 2)
+        with _view(fold, p, t, loo):
+            w = windows(fold.z, vis[i], t)[genera_idx[i]]  # (g, P, L, 2)
         xs.append(w); tg.append(np.full(len(w), p)); an.append(anchors[i, genera_idx[i]])
         mask = vis[i].any(axis=1).copy(); mask[p] = True
         nm.append(np.broadcast_to(mask, (len(w), len(mask))))
@@ -47,14 +56,14 @@ def train_gt(fold, cells, vis, anchors, truth, same, dist, seed, device, genera_
     order = rng.permutation(len(cells)); n_val = max(1, len(cells) // 10)
     va, tr = order[:n_val], order[n_val:]
     vg = [np.arange(G)] * n_val
-    xv, tv, mv, av = _batches(fold, cells[va], [vis[i] for i in va], anchors[va], vg)
+    xv, tv, mv, av = _batches(fold, cells[va], [vis[i] for i in va], anchors[va], vg, loo=True)
     yv = np.concatenate([truth[i] for i in va]).astype(np.float32)
     ok = np.isfinite(yv)
     best, state, bad = np.inf, None, 0
     for _ in range(max_epochs):
         model.train()
         gi = [rng.choice(G, min(genera_per_cell, G), replace=False) for _ in tr]
-        xb, tb, mb, ab = _batches(fold, cells[tr], [vis[i] for i in tr], anchors[tr], gi)
+        xb, tb, mb, ab = _batches(fold, cells[tr], [vis[i] for i in tr], anchors[tr], gi, loo=True)
         yb = np.concatenate([truth[i][g] for i, g in zip(tr, gi)]).astype(np.float32)
         perm = rng.permutation(len(yb))
         for s in range(0, len(perm), 512):
@@ -96,7 +105,7 @@ def run_fold(fold: Fold, cities, same, dist, task, seeds, device, use_gt=True):
     """Returns dict method -> (n_test, G) estimates, truth (n_test, G), test cells (n_test, 2)."""
     test = fold.test[nowcast_ok(fold.visible, fold.test)] if task == "B" else fold.test
     pseudo = holdout_cells(fold.visible)  # visible cells used as training targets (each hidden in turn)
-    Xtr, _, ytr, vtr = _cell_set(fold, cities, pseudo, task)
+    Xtr, _, ytr, vtr = _cell_set(fold, cities, pseudo, task, loo=True)
     ok = np.isfinite(ytr)
     beta = fit_ridge(Xtr[ok], ytr[ok])
     Xte, est, yte, vte = _cell_set(fold, cities, test, task)
