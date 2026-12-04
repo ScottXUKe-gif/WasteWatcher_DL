@@ -1,0 +1,13 @@
+protocol,scope,studies,series,samples,median_series_dates,inferred_site_share
+hybrid_capture_dna,all,9,96,3141,23.0,0.6354166666666666
+hybrid_capture_dna,multi_site,4,90,2272,23.0,0.6222222222222222
+hybrid_capture_dna,multi_site_not_ours,3,65,1593,23.0,0.7076923076923077
+hybrid_capture_rna,all,1,3,213,77.0,0.0
+hybrid_capture_rna,multi_site,1,3,213,77.0,0.0
+hybrid_capture_rna,multi_site_not_ours,1,3,213,77.0,0.0
+rna,all,2,17,694,37.0,1.0
+rna,multi_site,1,16,646,37.0,1.0
+rna,multi_site_not_ours,1,16,646,37.0,1.0
+shotgun_dna,all,23,41,3133,37.0,0.4878048780487805
+shotgun_dna,multi_site,5,19,925,37.0,0.2631578947368421
+shotgun_dna,multi_site_not_ours,5,19,925,37.0,0.2631578947368421

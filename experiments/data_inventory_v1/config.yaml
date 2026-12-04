@@ -1,0 +1,9 @@
+# ADR-009 probe B: ENA longitudinal inventory by protocol (metadata of 2026-11-18, data/bin/query_ena_survey.sh)
+inputs:
+  - data/external/ena_survey/ena_527639_WGS.tsv
+  - data/external/ena_survey/ena_527639_Targeted-Capture.tsv
+  - data/external/ena_survey/ena_942017_WGS.tsv
+min_dates: 20          # a series = (study, site) with >= 20 distinct collection dates
+min_sites: 3           # a multi-site longitudinal study has >= 3 such series
+our_studies: [PRJNA966185]
+rule: {min_samples: 1000, min_studies: 2}   # protocol-matched plan if hybrid capture (DNA), not ours, meets both

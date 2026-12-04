@@ -1,0 +1,36 @@
+study_accession,protocol,series,samples,median_dates,max_dates,inferred_share,title,multi_site,ours
+PRJEB102331,hybrid_capture_dna,46,1047,22.0,24,1.0,Towards a Comprehensive Wastewater Virome Atlas for Pathogen Monitoring,True,False
+PRJNA966185,hybrid_capture_dna,25,679,22.0,42,0.4,Comprehensive Wastewater Sequencing Reveals Community and Variant Dynamics of the Collective Human Virome,True,True
+PRJNA1070654,hybrid_capture_dna,2,576,37.5,52,1.0,"Seasonality of Respiratory, Enteric and Urinary Viruses in Wastewater",False,False
+PRJNA1438722,hybrid_capture_dna,14,426,30.5,33,0.0,Hybrid-capture metagenomic sequencing of wastewater from the WastewaterSCAN network,True,False
+PRJNA1391037,hybrid_capture_dna,1,124,124.0,124,0.0,Probe-capture powered longitudinal metagenomics strengthens strain-resolved human-associated virus surveillance in wastewater,False,False
+PRJNA1421147,hybrid_capture_dna,5,120,24.0,24,0.0,MiWaGen: Twist-enriched Wastewater Virome from Finland 2020-21 and 2024-25,True,False
+PRJNA1301889,hybrid_capture_dna,1,81,37.0,37,1.0,UPHC Pathogen Biosurveillance Program,False,False
+PRJDB6962,hybrid_capture_dna,1,61,26.0,26,1.0,Metagenomic survey and whole genome sequencing of antimicrobial resistant bacteria in Japanese wastewater treatment plant,False,False
+PRJEB62830,hybrid_capture_dna,1,27,27.0,27,1.0,Viral wastewater epidemiology by targeted and untargeted genomic sequencing,False,False
+PRJNA729801,hybrid_capture_rna,3,213,77.0,89,0.0,Metatranscriptomic sequencing of Southern California wastewater,True,False
+PRJNA946141,rna,16,646,37.0,39,1.0,South Florida - Rapid Acceleration of Diagnostics: Development and Proof-of-Concept Implementation of the South Florida Miami RADx-rad,True,False
+PRJNA230567,rna,1,48,48.0,48,1.0,Systems Biology of Lipid Accumulating Organisms,False,False
+PRJNA1295920,shotgun_dna,1,469,204.0,204,1.0,US National Wastewater Surveillance System (NWSS) wastewater project: Kansas Health and Environment Laboratory,False,False
+PRJNA300541,shotgun_dna,1,285,48.0,48,1.0,Antibiotic resistance exchange between microbiota in resource-poor settings in Latin America,False,False
+PRJEB34633,shotgun_dna,3,277,93.0,122,0.0,Long-term temporal stability of the resistome in sewage from Copenhagen,True,False
+PRJEB68319,shotgun_dna,7,238,39.0,41,0.0,"An extensive metagenomic dataset of sewage samples across five European cities: A resource for analyzing microbial communities, antimicrobial resistance and pathogens",True,False
+PRJEB87273,shotgun_dna,1,236,144.0,144,1.0,Global urban virome,False,False
+PRJNA1083020,shotgun_dna,3,231,82.0,103,0.0,CIWARS - Wastewater Based Surveillance of AMR in Two VA Communities,True,False
+PRJNA1302164,shotgun_dna,1,138,30.0,30,1.0,Untreated Wastewater as a Reservoir of Priority Pathogens and Antimicrobial Resistance Genes in Central India,False,False
+PRJEB40798,shotgun_dna,1,137,66.0,66,1.0,Global surveillance of antimicrobial resistance - batch November 2018,False,False
+PRJEB40815,shotgun_dna,1,136,43.0,43,1.0,Global surveillance of antimicrobial resistance - batch November 2017,False,False
+PRJEB40816,shotgun_dna,1,124,44.0,44,1.0,Global surveillance of antimicrobial resistance - batch June 2018,False,False
+PRJNA1090773,shotgun_dna,2,109,22.0,23,1.0,Metagenomic nanopore sequencing of hospital sink wastewater,False,False
+PRJNA432264,shotgun_dna,1,100,99.0,99,1.0,activated sludge metagenome Raw sequence reads,False,False
+PRJNA1259946,shotgun_dna,3,98,31.0,37,1.0,Welsh National Wastewater Monitoring Programme,True,False
+PRJEB51229,shotgun_dna,1,93,79.0,79,1.0,"Global sewage metagenomics provides unparalleled insight into spatial, taxonomic, and genomic evolution of antimicrobial resistance",False,False
+PRJEB114145,shotgun_dna,3,81,28.0,29,0.6666666666666666,Municipal wastewater treatment plants (WWTPs) for surveying microbial and viral dynamics,True,False
+PRJDB6962,shotgun_dna,1,61,26.0,26,1.0,Metagenomic survey and whole genome sequencing of antimicrobial resistant bacteria in Japanese wastewater treatment plant,False,False
+PRJNA484416,shotgun_dna,1,60,60.0,60,0.0,Time series genome centric analysis in activated sludge microbial communities,False,False
+PRJEB13832,shotgun_dna,2,53,26.5,27,0.0,Local surveillance of infectious diseases and antimicrobial resistance from sewage,False,False
+PRJNA230567,shotgun_dna,1,48,48.0,48,1.0,Systems Biology of Lipid Accumulating Organisms,False,False
+PRJNA556302,shotgun_dna,2,48,24.0,24,0.0,Activated sludge metagenomes,False,False
+PRJDB20715,shotgun_dna,1,46,46.0,46,1.0,Comparative evaluation of antibiotic resistome in hospital wastewater sources,False,False
+PRJEB123261,shotgun_dna,2,41,20.5,21,0.5,capture-based sequencing of longitudinally collected urban sewage samples from European cities,False,False
+PRJNA731554,shotgun_dna,1,24,24.0,24,0.0,Time-series metagenome survey of activated sludge in a full-scale wastewater treatment plant,False,False

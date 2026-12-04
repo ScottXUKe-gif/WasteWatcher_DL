@@ -1,0 +1,3 @@
+gate,value,passed
+(i) linear: |skill mlp vs lin_ridge_z| <= tol at every depth,0.04849468878423302,False
+(ii) nonlinear: skill > min at 1e5,0.0032443506220326546,False
