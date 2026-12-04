@@ -1,0 +1,5 @@
+requirement,value,passed
+identity rel. error <= 1e-8,2.4938622244738012e-15,True
+"rho(d_par, |x|) >= 0.3",0.34285526784542397,True
+"|rho(d_perp, |x|)| <= 0.1",0.03762192263701648,True
+"|rho(f_hat (factor 0), x)| >= 0.6",0.8415515721973262,True

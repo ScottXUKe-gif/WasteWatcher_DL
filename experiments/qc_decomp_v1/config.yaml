@@ -1,0 +1,10 @@
+# ADR-012 A: QC decomposition. Fits as headroom_v3 (fold-internal shrunk t low-rank, task A). Do not edit after a run.
+headroom_config: experiments/headroom_v3/config.yaml
+task: A
+n_factors_reported: 3
+flag_quantile: 0.99
+min_cos_match: 0.5
+bootstrap: {draws: 2000, seed: 20261203}
+reading: {min_abs_rho: 0.2}
+toy: {G: 300, K: 5, n_train: 400, n_test: 400, w_sd: 0.3, d_lo: 0.5, d_hi: 1.5, x_coef: 1.5, seed: 0,
+      req: {identity_tol: 1.0e-8, min_rho_par: 0.3, max_abs_rho_perp: 0.1, min_abs_rho_f1: 0.6}}

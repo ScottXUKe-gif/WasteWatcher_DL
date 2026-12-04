@@ -1,0 +1,9 @@
+# ADR-012 C: abundance-stratified borrowing gain by taxon group, from the local impute_v1a predictions. Do not edit after a run.
+impute_config: experiments/impute_v1a/config.yaml
+predictions: experiments/impute_v1a/real/predictions
+task: B
+campaigns: ["2022-23", "2024"]
+virus_genera: [Mastadenovirus, Rotavirus, Enterovirus, Norovirus, Bocaparvovirus, Alphapolyomavirus,
+               Betapolyomavirus, Mamastrovirus, Betacoronavirus, Sapovirus]
+compare: [Phage, Other virus, Archaea, Eukaryota]
+bootstrap: {draws: 2000, seed: 20261203}
