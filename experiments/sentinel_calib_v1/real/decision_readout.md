@@ -72,3 +72,35 @@ The conformal multiplier k95 rises from the frozen 1.98 to 2.5–3.0 by the end 
 - The intervals widen over the evaluation window because the calibration-window model ages. Refitting the point
   model online would address the cause rather than the symptom. That is out of scope here and needs its own ADR.
 - The staleness term D is kept in `S+D` as preregistered. On these panels it changes little.
+
+## Addendum (2026-12-04): per-genus calibration (descriptive, not gated)
+
+A rerun of the same configuration (SLURM 17076917) added `tables/genus_*.csv`. Every other table was
+byte-identical. Analysis: `notebooks/09`, §8; figure: `figures/coverage_by_genus.png`.
+
+- **Abundance quintiles** (calibration-window mean CLR). `S+D` 95% coverage:
+  - rarest quintile: 0.944 (2024) and 0.946 (2022-23);
+  - quintiles 2–4: 0.917–0.931. 2024 quintile 4 is at 0.917 and 2022-23 quintile 3 at 0.917, both below 0.92.
+- **Spread across genera.** Excluding P-random, 42% (2024) and 52% (2022-23) of genera have 95% coverage
+  outside [0.92, 0.98]. About 20% would be outside from binomial noise alone.
+- **Virus panel**, `S+D` 95% / 80%, pooled over datasets and scenarios:
+
+  | Genus | 95% | 80% | |
+  |---|---|---|---|
+  | Enterovirus | 0.855 | 0.628 | under at both |
+  | Mamastrovirus | 0.940 | 0.741 | under at 80% |
+  | Sapovirus | 0.963 | 0.803 | |
+  | Norovirus | 0.964 | 0.824 | |
+  | Alphapolyomavirus | 0.974 | 0.882 | |
+  | Betacoronavirus | 0.985 | 0.905 | over at 95% |
+  | Mastadenovirus | 0.987 | 0.917 | over at 95% |
+  | Betapolyomavirus | 0.992 | 0.923 | over at 95% |
+  | Rotavirus | 0.992 | 0.828 | over at 95% |
+  | Bocaparvovirus | 0.994 | 0.907 | over at 95% |
+
+**Reading.** The ADR-008 result is a pooled calibration. One shared conformal multiplier corrects the overall
+scale but not genus-level miscalibration, which is larger than sampling noise. For the public-health panel this
+matters: Enterovirus intervals are too narrow, most others too wide.
+
+**Next step.** A genus-level recalibration (per-genus or per-tier conformal multipliers shrunk toward the pooled
+one) is a candidate for a separate ADR. The ADR-008 decision is unchanged.

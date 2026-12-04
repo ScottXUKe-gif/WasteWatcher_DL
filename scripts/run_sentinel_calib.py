@@ -3,7 +3,7 @@
 Usage:
   python scripts/run_sentinel_calib.py experiments/sentinel_calib_v1/config.yaml toy <run> <toy_seed>
   python scripts/run_sentinel_calib.py experiments/sentinel_calib_v1/config.yaml real <campaign>
-Writes <mode>/tables/{plant,week,staleness,path,fits}_<name>.csv.
+Writes <mode>/tables/{plant,week,staleness,path,fits}_<name>.csv; real also genus_<name>.csv (per-genus coverage).
 """
 
 import sys
@@ -29,9 +29,17 @@ def load(cfg, mode, args):
         ramp = (t["cal_end"], r["noise_ramp"]) if r.get("noise_ramp") else None
         panel, _ = make_toy(r["setting"], int(args[1]), P_cities=tuple(r["P_cities"]), W=t["W"], G=t["G"],
                             miss=t["miss"], noise_ramp=ramp)
-        return panel, t["cal_end"], [r["scenario"]], f"{args[0]}_{args[1]}"
-    panel, cal_end, scenarios, _, name, _ = RS.load(cfg, "real", args)
-    return panel, cal_end, scenarios, name
+        return panel, t["cal_end"], [r["scenario"]], f"{args[0]}_{args[1]}", None
+    panel, cal_end, scenarios, _, name, virus = RS.load(cfg, "real", args)
+    return panel, cal_end, scenarios, name, virus[1]
+
+
+def genus_info(panel, cal_end, names):
+    """Genus names and abundance quintile (0 = rarest) from the calibration window's mean CLR over observed cells."""
+    v = np.where(panel.obs[:, :cal_end, None], panel.clr[:, :cal_end], np.nan)
+    m = np.nanmean(v.reshape(-1, v.shape[2]), axis=0)
+    tier = pd.qcut(m, 5, labels=False)
+    return pd.DataFrame(dict(genus=names, calib_mean_clr=m, tier=tier))
 
 
 def rows_for(res, meta, panel, cells, ok, dt, nll, drop):
@@ -52,11 +60,12 @@ def rows_for(res, meta, panel, cells, ok, dt, nll, drop):
 def main(cfg_path, mode, *args):
     cfg = yaml.safe_load(Path(cfg_path).read_text())
     assert cfg["min_pseudo_cells"] == C.MIN_CELLS
-    panel, cal_end, scenarios, name = load(cfg, mode, args)
+    panel, cal_end, scenarios, name, names = load(cfg, mode, args)
     clr, obs, cities, n0, warm_end = panel.clr, panel.obs, panel.cities, cfg["sd_shrink_n0"], cal_end // 2
     out_dir = Path(cfg_path).parent / mode / "tables"
     out_dir.mkdir(parents=True, exist_ok=True)
     T = {k: [] for k in ("plant", "week", "staleness", "path", "fits")}
+    gen = {}  # (scenario, variant) -> per-genus [n_target, cov80, cov95] summed over draws (real only)
     for sc in scenarios:
         for draw, masks in RS.mask_sets(sc, panel, cal_end, cfg):
             t0 = time.time()
@@ -78,11 +87,18 @@ def main(cfg_path, mode, *args):
                 meta = dict(dataset=name, scenario=sc, draw=draw, variant=var)
                 pl, wk, st = rows_for(res, meta, panel, cells, ok, dt, res["nll"] + jac, masks.get("drop"))
                 T["plant"] += pl; T["week"] += wk; T["staleness"] += st
+                if names is not None:
+                    a = np.stack([ok.sum(0), res["cov"][0.8].sum(0), res["cov"][0.95].sum(0)])
+                    gen[(sc, var)] = gen.get((sc, var), 0) + a
                 if var.startswith("S"):
                     T["path"] += [dict(**meta, **r) for r in res["path"]]
             if draw < 2 or draw % 10 == 0:
                 print(f"[{name} {sc} draw {draw}] gamma={gamma:.3f} s0={s0:.3f} pseudo={len(pseudo[0])} "
                       f"replay dt>=2 {(DTr >= 2).mean():.2f} {time.time() - t0:.0f}s", flush=True)
+    if names is not None:
+        info = genus_info(panel, cal_end, names)
+        pd.concat([info.assign(dataset=name, scenario=sc, variant=var, n_target=a[0], cov80=a[1], cov95=a[2])
+                   for (sc, var), a in gen.items()]).to_csv(out_dir / f"genus_{name}.csv", index=False)
     for k, v in T.items():
         pd.DataFrame(v).to_csv(out_dir / f"{k}_{name}.csv", index=False)
     print("saved", name, flush=True)
