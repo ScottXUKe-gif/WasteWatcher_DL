@@ -1,0 +1,3 @@
+run,requirement,value,value2,value3,passed
+shift,"mean Delta(Sg+D) / Delta(S+D) <= 0.7, Sg+D pooled in both bands",0.7019291268588878,0.8145551982851018,0.9535798499464094,False
+noshift,"mean Delta(Sg+D) / Delta(S+D) <= 1.05, Sg+D pooled in both bands",0.8379246191454615,0.8204180064308682,0.9595819935691319,True

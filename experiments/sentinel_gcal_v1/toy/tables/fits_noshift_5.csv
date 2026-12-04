@@ -1,0 +1,2 @@
+dataset,scenario,draw,gamma,s0,n_pseudo,K,alpha,nu
+noshift_5,C50,0,0.0,0.999426148993799,98,13,0.1,50.0

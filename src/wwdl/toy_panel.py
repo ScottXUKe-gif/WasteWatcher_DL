@@ -4,7 +4,7 @@ x[p,t,g] = level[p,g] + drift[p,t,g] + a*s[p,t,g] + b*cross[p,t,g] + noise
   drift : AR(1), phi 0.95  (slow level change, what EWMA tracks)
   s     : AR(2) with a ~6-week oscillation  (setting 'temporal' / 'both')
   cross : city shock c (AR(1), phi 0.5); the city's leader plant gets c[t], others c[t-1]  ('cross' / 'both')
-  noise : iid N(0, 1) observation noise (optionally with an SD ramp, ADR-008)
+  noise : iid N(0, 1) observation noise (optionally with an SD ramp, ADR-008, or a per-genus SD shift, ADR-010)
 """
 
 from __future__ import annotations
@@ -36,8 +36,10 @@ def _ar2(rng, shape, T, burn=50):
 
 
 def make_toy(setting: str, seed: int, P_cities=(4, 6), W=40, G=300, miss=0.15,
-             sd_drift=0.4, amp_t=0.35, amp_c=0.55, noise_ramp=None):
-    """noise_ramp = (start, factor): noise SD 1 up to week start, rising linearly to factor at the last week (ADR-008)."""
+             sd_drift=0.4, amp_t=0.35, amp_c=0.55, noise_ramp=None, genus_shift=None):
+    """noise_ramp = (start, factor): noise SD 1 up to week start, rising linearly to factor at the last week (ADR-008).
+    genus_shift = (start, factors): from week start on, genus g's noise SD is multiplied by factors[j], genera split
+    into equal groups by a seed-fixed permutation (ADR-010). Drawn from a separate stream: the panel is otherwise unchanged."""
     a, b = SETTINGS[setting]
     rng = np.random.default_rng(seed)
     cities = np.repeat([f"C{i}" for i in range(len(P_cities))], P_cities)
@@ -54,14 +56,20 @@ def make_toy(setting: str, seed: int, P_cities=(4, 6), W=40, G=300, miss=0.15,
     if noise_ramp is not None:
         start, factor = noise_ramp
         sd = 1 + (factor - 1) * np.clip((np.arange(W) - start) / max(W - 1 - start, 1), 0, 1)
-    x = latent + rng.normal(size=latent.shape) * sd[None, :, None]
+    sd = np.repeat(sd[:, None], G, axis=1)
+    fac = np.ones(G)
+    if genus_shift is not None:
+        start, factors = genus_shift
+        fac = np.asarray(factors, float)[np.random.default_rng([seed, 10]).permutation(G) % len(factors)]
+        sd[start:] *= fac
+    x = latent + rng.normal(size=latent.shape) * sd[None]
     obs = rng.random((P, W)) > miss
     obs[:, :3] = True
     clr = np.where(obs[..., None], x, np.nan)
     panel = Panel(np.array([f"P{i}" for i in range(P)]), cities,
                   pd.date_range("2024-01-01", periods=W, freq="7D"), clr, obs,
                   np.arange(G).astype(str), np.ones(G, bool))
-    truth = dict(level=level, drift=drift, s=s, c=c, leader=leader, ci=ci, a=a * amp_t, b=b * amp_c)
+    truth = dict(level=level, drift=drift, s=s, c=c, leader=leader, ci=ci, a=a * amp_t, b=b * amp_c, genus_factor=fac)
     return panel, truth
 
 

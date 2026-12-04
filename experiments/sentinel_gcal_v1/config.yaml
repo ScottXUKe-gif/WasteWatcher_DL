@@ -1,0 +1,35 @@
+# ADR-010 + ADR-010a genus-level shrunk conformal recalibration. Do not edit after a run without a new ADR.
+# Point model, panels, scenarios, seeds, staleness factor and bootstrap as sentinel_calib_v1 (ADR-007 / 007a / 008 / 008a).
+impute_config: experiments/impute_v1a/config.yaml
+tasks: [B]
+panel_start_min_coverage: 0.9
+sd_shrink_n0: 5
+random_draws: 50
+seed: 20261203
+real:
+  scenarios:
+    "2024": [C50, C33, P-sentinel, P-random]
+    "2022-23": [C50, C33]
+joint: {K: 20, inner_folds: 4, alpha_grid: [0.0, 0.1, 0.25, 0.5, 0.75, 1.0], nu_grid: [3, 4, 6, 10, 20, 50, .inf]}
+virus_genera: [Mastadenovirus, Rotavirus, Enterovirus, Norovirus, Bocaparvovirus, Alphapolyomavirus,
+               Betapolyomavirus, Mamastrovirus, Betacoronavirus, Sapovirus]
+gamma_guard: 0.2
+min_pseudo_cells: 20
+m0: null                        # ADR-010a: empirical-Bayes weight (primary); ADR-010 had m0 = 50
+m0_sensitivity: [50]            # ADR-010 fixed weight, descriptive only
+bootstrap: {draws: 2000, seed: 20261203}
+gates:
+  cov80: [0.75, 0.85]
+  cov95: [0.92, 0.98]
+  min_scenarios_pass: 4         # each rule must pass in >= 4 of 6 real scenarios
+toy:
+  seeds: [3, 4, 5]               # ADR-010a (ADR-010 step on 0-2: toy/adr010_step/)
+  W: 40
+  G: 300
+  miss: 0.15
+  cal_end: 16
+  runs:
+    shift:   {setting: both, P_cities: [4, 6], scenario: C50, genus_shift: [0.6, 1.0, 1.6]}
+    noshift: {setting: both, P_cities: [4, 6], scenario: C50}
+  max_ratio_shift: 0.7
+  max_ratio_noshift: 1.05
