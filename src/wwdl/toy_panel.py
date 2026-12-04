@@ -36,10 +36,12 @@ def _ar2(rng, shape, T, burn=50):
 
 
 def make_toy(setting: str, seed: int, P_cities=(4, 6), W=40, G=300, miss=0.15,
-             sd_drift=0.4, amp_t=0.35, amp_c=0.55, noise_ramp=None, genus_shift=None):
+             sd_drift=0.4, amp_t=0.35, amp_c=0.55, noise_ramp=None, genus_shift=None, regime=None):
     """noise_ramp = (start, factor): noise SD 1 up to week start, rising linearly to factor at the last week (ADR-008).
     genus_shift = (start, factors): from week start on, genus g's noise SD is multiplied by factors[j], genera split
-    into equal groups by a seed-fixed permutation (ADR-010). Drawn from a separate stream: the panel is otherwise unchanged."""
+    into equal groups by a seed-fixed permutation (ADR-010). Drawn from a separate stream: the panel is otherwise unchanged.
+    regime = (start, k_t, k_c): from week start on, the temporal and cross amplitudes are multiplied by k_t and k_c
+    (ADR-011 mechanism change; no extra random draws)."""
     a, b = SETTINGS[setting]
     rng = np.random.default_rng(seed)
     cities = np.repeat([f"C{i}" for i in range(len(P_cities))], P_cities)
@@ -51,7 +53,10 @@ def make_toy(setting: str, seed: int, P_cities=(4, 6), W=40, G=300, miss=0.15,
     leader = np.r_[True, np.diff(pd.factorize(cities)[0]) != 0]
     ci = pd.factorize(cities)[0]
     cross = np.where(leader[:, None, None], c[ci, 1:], c[ci, :-1])
-    latent = level[:, None] + drift + a * amp_t * s + b * amp_c * cross
+    m_t, m_c = np.ones(W), np.ones(W)
+    if regime is not None:
+        m_t[regime[0]:], m_c[regime[0]:] = regime[1], regime[2]
+    latent = level[:, None] + drift + a * amp_t * m_t[None, :, None] * s + b * amp_c * m_c[None, :, None] * cross
     sd = np.ones(W)
     if noise_ramp is not None:
         start, factor = noise_ramp

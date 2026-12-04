@@ -1,0 +1,20 @@
+# ADR-011 (draft) design check. Point model, panels, scenarios, seeds and bootstrap as sentinel_calib_v1.
+impute_config: experiments/impute_v1a/config.yaml
+panel_start_min_coverage: 0.9
+sd_shrink_n0: 5
+random_draws: 50
+seed: 20261203
+joint: {K: 20, inner_folds: 4, alpha_grid: [0.0, 0.1, 0.25, 0.5, 0.75, 1.0], nu_grid: [3, 4, 6, 10, 20, 50, .inf]}
+toy:
+  seeds: [0, 1, 2]
+  W: 40
+  G: 300
+  miss: 0.15
+  cal_end: 16
+  design_runs:                 # regime = (k_t, k_c): temporal / cross amplitude multipliers from cal_end
+    stationary_C50:   {P_cities: [4, 6], scenario: C50}
+    cross_x2_C50:     {P_cities: [4, 6], scenario: C50, regime: [1.0, 2.0]}
+    cross_off_C50:    {P_cities: [4, 6], scenario: C50, regime: [1.0, 0.0]}
+    temporal_x2_C50:  {P_cities: [4, 6], scenario: C50, regime: [2.0, 0.0]}
+    stationary_Psent: {P_cities: [2, 2, 3, 3], scenario: P-sentinel}
+    cross_x2_Psent:   {P_cities: [2, 2, 3, 3], scenario: P-sentinel, regime: [1.0, 2.0]}
