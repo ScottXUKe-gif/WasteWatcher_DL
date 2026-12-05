@@ -25,7 +25,8 @@ reconstruction under reduced sampling, and calibrated uncertainty.*
   2-parameter Poisson-lognormal local-level model (PLN) are the best one-step forecasters; foundation and AR
   models are not.
 - Frozen and applied unchanged to 28 Texas plant series, v1 keeps its ranking: +6.7% vs Projected Taxon AR, +1.0%
-  vs SES. The simpler PLN is at least as good as v1 overall and in every abundance tier.
+  vs SES. On TX the simpler PLN is at least as good as v1 overall and in every abundance tier. On New Haven, v1 is
+  ahead of PLN (+0.87%, 15 of 25 dates).
 - On the multi-plant TX panels, the gain over exponential smoothing is small and, in 2022-23, not distinguishable
   from zero.
 
@@ -35,14 +36,18 @@ reconstruction under reduced sampling, and calibrated uncertainty.*
 - Its residual is a static, heavy-tailed, low-rank sample-level structure.
 - In a preregistered calibrate-then-deploy simulation of reduced sampling:
   - borrowing pays where a plant's own series is thin;
-  - halving visit cadence keeps more of the virus curves than dropping plants;
+  - halving visit cadence vs dropping plants is not resolved: the preregistered MSE ratio is inconclusive, and the
+    virus-curve r favours cadence only descriptively, with overlapping CIs and a slightly larger budget;
   - choosing sentinels by coverage is no better than chance.
 - Frozen intervals drift. A parameter-free online conformal recalibration (`S+D`) restores the preregistered
   bands in 6 of 6 scenarios.
 - Applications:
-  - an exact decomposition of each sample's Mahalanobis distance gives a QC score, whose shared part tracks the
-    Eukaryota read share, not depth;
-  - at equal abundance, viruses gain more from borrowing than bacteria.
+  - an exact decomposition of each sample's Mahalanobis distance gives a QC score. Neither part tracks depth. Both
+    the shared and the genus-specific part track the within-plant Eukaryota read share, so that association is
+    not specific to the shared factor;
+  - at equal abundance, phage, other viruses and Eukaryota gain more from borrowing than bacteria. The genus
+    bootstrap understates the uncertainty (ADR-012). Why this happens (for example, regional epidemic
+    synchrony) is not tested.
 
 **Wording constraint.** New Haven and TX differ at once in:
 - taxonomic level (species-level reference units vs genera);
@@ -86,13 +91,21 @@ censoring causes" anything.
 - **TX raw data.** 826 samples, 4,448 genera, 2.0–72.9 M reads per sample (median 14.3 M). Source:
   `notebooks/02_tx_data_overview.ipynb`, cell 2.
 - **Plants.** 25 plants are attached in the raw data. The analysis panels have 10 (2022-23) and 21 (2024) plants;
-  the 10 plants of 2022-23 all reappear in 2024, so there are 21 distinct plants.
-  - TODO: emit these counts to a committed table, e.g. `experiments/impute_v1a/real/tables/panels.csv`. They are
-    computed with `build_panel` but not yet written to a file.
+  the 10 plants of 2022-23 all reappear in 2024, so there are 21 distinct plants. Source:
+  `experiments/data_facts_v1/tables/plants.csv`, `panels.csv`.
+- **Panel sizes.**
+  - 2022-23: 10 plants in 2 cities × 40 weeks, 342 observed plant-weeks. The sentinel panel starts at week index 6
+    (ADR-007a), leaving 34 weeks.
+  - 2024: 21 plants in 9 cities × 22 weeks, 409 observed plant-weeks.
+
+  Source: `experiments/data_facts_v1/tables/panels.csv`.
 - **Panel genera.** 1,154 (2022-23) and 1,478 (2024). Source: `experiments/baseline_v2/decision_readout.md`.
-- **Count floor.** The smallest positive raw count is 10, so the CLR pseudocount is 5–7.5.
+- **Count floor.** The smallest positive raw count is 10 (no positive count below 10 in any of the 826 samples).
+  The CLR pseudocount (half the plant-week's smallest positive count) is therefore 5–6.5 (2022-23) and 5–7.5 (2024).
   - Per-genus median panel counts: median 165 / 185; ≤ 5 for 1.4% / 0.1% of genera.
-  - TODO: archive this check as a table, e.g. `experiments/synchrony_v1/tables/count_floor.csv`.
+  - Zero cells: 11.1% / 8.0%.
+
+  Source: `experiments/data_facts_v1/tables/count_floor.csv`, `count_floor_genus.csv`; figure `figures/count_floor.png`.
 
 ### Module A — single-site forecasting
 
@@ -167,7 +180,7 @@ Task B, `ridge_combo`; source `experiments/sentinel_v1/real/tables/gates.csv` un
 | Bound | Value | Source |
 |---|---|---|
 | Deep model over the linear one | ≤ 0.15% | impute_v1a |
-| Conditional factor models | ≤ 0.0005 nats/genus | headroom_v3 |
+| Conditional factor models | ≤ 0.0005 nats/genus, i.e. ≤ about 0.6 / 0.7 nats per plant-week (× 1,154 / 1,478 genera; compare 179 / 361 for the low-rank t structure) | headroom_v3 |
 | Point-model staleness (oracle refit of the 7 weights) | 2022-23 ≤ 1.3%; 2024 2.1–5.4% CLR MSE (6–8% in the second half) | `experiments/sentinel_online_v1/real/step0_readout.md` |
 | Genus-level recalibration (oracle τ) | Δ ratio 0.53 on the toy | `experiments/sentinel_gcal_v1/toy/tables/diag_oracle_floor.csv` |
 | Single-site temporal layer on TX | v1 vs SES +1.0% [+0.1, +1.8] overall; +0.03% in 2022-23 | `experiments/mq_reference/tables/texas/v1_vs_comparators.csv` |
@@ -192,13 +205,14 @@ Source: `experiments/qc_decomp_v1/decision_readout.md`, `experiments/synchrony_v
 ## Why the count layer is not inside `ridge_combo` (discussion / supplement)
 
 Each point is a data fact, not an experiment:
-1. TX raw counts are 0 or ≥ 10. A Poisson zero model is misspecified for these left-censored zeros.
+1. TX raw counts are 0 or ≥ 10. A 0 may stand for any count below 10, and a Poisson zero model ignores that
+   floor. Why the floor exists (a reporting or classification threshold) is not established here.
 2. After the panel's prevalence filter, per-genus median counts are around 170. Poisson noise is small next to CLR
    variation.
 3. The single-site temporal gain on TX is ≤ about 1% (v1 vs SES +1.0%; +0.03% in 2022-23). The temporal
    features are only part of the 7 `ridge_combo` weights.
 
-Both TODO tables in "Data" must be committed before this section cites them.
+Source for points 1–2: `experiments/data_facts_v1/tables/count_floor.csv`.
 
 ## Sections
 
@@ -226,5 +240,5 @@ Both TODO tables in "Data" must be committed before this section cites them.
 ## Open items
 
 - Redraw Module A figures from `experiments/mq_reference/tables/`.
-- Commit the two TODO tables in "Data".
+- Paper-1 figure notebooks: rules and figure list in `docs/paper1/figure_plan.md`.
 - Choose the target journal; it decides how much of the supplement moves to the main text.
