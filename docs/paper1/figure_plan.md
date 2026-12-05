@@ -123,3 +123,49 @@ cell's predictive SD. Two options:
 
   This is descriptive, with no gate. It needs a short ADR-008 addendum, a sbatch job, and a check that the
   rerun's pooled coverage equals `summary.csv`.
+
+## A1 / B1 → Fig 1 and supplement (draft 2026-12-05, for review before drawing)
+
+**Rule 1 extension (walkthroughs only).** A1 and B1 may also call the package data loaders, read-only:
+- `wwdl.tx_data`, `wwdl.tx_panel` and the scenario masks in `wwdl.sentinel` (via `scripts/run_sentinel.py`), with
+  committed configs;
+- the vendored New Haven arrays in `third_party/microbe_quant/outputs/dataset/`.
+
+These loaders fit nothing. Every count the walkthroughs print and the paper cites is asserted equal to a committed
+table, mainly `data_facts_v1/tables/panels.csv`. Nothing else is cited from them.
+
+**Fig 1 — data and design** (drawn in B1; panel a reads the New Haven arrays):
+
+| Panel | Content | Source |
+|---|---|---|
+| a | New Haven: the 42 site samples (2022-09-07 – 2023-06-28) as a depth-per-sample strip, with the 25 one-step target dates marked | `outputs/dataset/series.npz`, `outputs/backtest/classical.npz` (`target_dates`) |
+| b | TX panels: plant × week observation grids, 2022-23 (10 × 40, sentinel start at index 6) and 2024 (21 × 22). Rows are grouped by city, and the calibration end (16 / 10) is marked | panel loader; asserted against `panels.csv` (342 / 409 observed, 331 after the sentinel start) |
+| c | Calibrate-then-deploy timeline for 2024: warm-up half (fully visible), replay half (scenario applied inside calibration), deployment window | ADR-007 / 007a values from `sentinel_v1/config.yaml`; schematic |
+| d | The four 2024 scenarios as the actual deployment visibility masks: C50, C33, P-sentinel, and P-random draw 0 (plants × evaluation weeks) | `run_sentinel.mask_sets` with the committed seed |
+| e | Two-module schematic: A (a plant's own past → one-step forecast) and B (same week at other plants → reconstruction, intervals, QC) | schematic |
+
+No example is selected in Fig 1, so no selection rule is needed.
+
+**A1 — Module A walkthrough (supplement).**
+- S-A1. New Haven data facts: 14,229 reference units, zero fraction 0.327, depth per sample, and the rank mix.
+  Source: `outputs/dataset/summary.json`.
+- S-A2. Rolling-origin design: origins vs targets, 25 one-step targets.
+- S-A3. What v1 averages: its 4 components and v1 on the 3 Fig 2a taxa (the same rule-selected taxa).
+  - The components are Projected Taxon AR, Nested history mean, Local-level filter and Centered shrunk AR
+    (`ensemble.py:79`).
+  - Source: `classical.npz`, whose `model_order` holds all 4.
+- S-A4. TX series inventory: 28 series by campaign, dates and targets per series. Source:
+  `mq_reference/tables/texas/` (`series.csv` is vendored as `outputs/external_validation_tx/series.csv`).
+
+**B1 — Module B walkthrough (supplement).**
+- S-B1. Count floor and zero cells. Source: `data_facts_v1/tables/count_floor*.csv` (redrawn in the paper palette).
+- S-B2. `ridge_combo`: the 7 fitted weights per fold and campaign. Source: `impute_v1a/real/tables/ridge_weights.csv`.
+- S-B3. Toy checks behind each mechanism claim (ADR-007 / 008 / 008a / 010 / 012), one row per gate with the
+  observed value. Source: each `toy/` readout and gates table.
+- S-B4. Fig 6d (factor-1 loadings), moved here as agreed 2026-12-05. The main text gets one descriptive sentence.
+- **Table S1 — decision ledger.** Each ADR (001–014): question, preregistered rule, outcome
+  (pass / fail / withdrawn / descriptive), and readout path. Every failed rule is listed, as outline §6 requires.
+  The table is written by hand from the readouts; each cell cites its file.
+- Bounds table (outline "Bounds") and the count-layer note go to the supplement text, not to a figure.
+
+**Not drawn.** The paper-2 probe archive (ADR-009) is cited by path only.
