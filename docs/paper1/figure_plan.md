@@ -17,11 +17,14 @@ This plan fixes how the main figures are drawn **before** any of them is drawn. 
 4. **Captions** are written after the figure exists, from what it shows.
 5. **Colours.** One palette across all figures, set in the first cell of each notebook:
    - observed: black;
-   - Last value / carry: grey;
-   - SES / local_level: blue;
-   - v1 / `ridge_combo`: orange;
-   - PLN: green;
-   - `gt_impute`: purple.
+   - Last value / carry: grey `#8c8c8c` (reference ink, not a categorical slot);
+   - SES / local_level: blue `#3b6ea8`;
+   - v1 / `ridge_combo`: orange `#d6862a`;
+   - PLN: teal `#2a9d8f`;
+   - `gt_impute`: purple `#8a5ab0`.
+
+   The four hues pass the colour-vision check (worst adjacent protan ΔE 12.1). The first choice, green
+   `#4f9a5a`, failed against the orange (ΔE 5.3) and was replaced.
 
 **Order.**
 1. `A2_single_site_benchmarks` gives Fig 2.

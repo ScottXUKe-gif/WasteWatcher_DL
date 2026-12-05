@@ -26,7 +26,7 @@ reconstruction under reduced sampling, and calibrated uncertainty.*
   models are not.
 - Frozen and applied unchanged to 28 Texas plant series, v1 keeps its ranking: +6.7% vs Projected Taxon AR, +1.0%
   vs SES. On TX the simpler PLN is at least as good as v1 overall and in every abundance tier. On New Haven, v1 is
-  ahead of PLN (+0.87%, 15 of 25 dates).
+  ahead of PLN (+0.87%, 15 of 25 dates; derived CI [−1.0, +2.1] includes 0, `notebooks/paper1/A2`).
 - On the multi-plant TX panels, the gain over exponential smoothing is small and, in 2022-23, not distinguishable
   from zero.
 
@@ -133,7 +133,7 @@ censoring causes" anything.
   Chronos-2), none beats EWMA. Example: Chronos-2 −0.014 [−0.058, 0.029] (2022-23) and −0.073 [−0.196, −0.008]
   (2024). Source: `experiments/baseline_v2/tables/decision.csv`.
   - This statement is limited to those models; it does not cover v1 or PLN.
-- **MSE only.** On MAE, v1 loses to SES (−1.0%) and PLN (−1.1%) on TX. Source:
+- **MSE only.** On MAE, v1 loses to SES (−1.0%) and PLN (−1.1%) on TX, and to TimesFM 3.0 on New Haven (−3.3%; MSE +6.6%; `mq_reference/tables/new_haven/paired_vs_v1.csv`, `MAE_reduction_pct`). Source:
   `experiments/mq_reference/tables/texas/v1_vs_comparators.csv` (`mae_reduction`).
 
 ### Module B — imputation and nowcast
