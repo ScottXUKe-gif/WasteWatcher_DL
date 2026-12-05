@@ -59,15 +59,15 @@ dividing by the comparator's MSE in `scores.csv`; this is derived, and the arith
 | Panel | Content | Source |
 |---|---|---|
 | a | Per-plant MSE: `local_level` → `ridge_combo` → `gt_impute`, task B, both campaigns | `impute_v1a/real/tables/per_plant_mse.csv` |
-| b | headroom ladder in **one unit**: nats per genus (independent → low-rank → t → conditional), with nats per plant-week on a second axis | `headroom_v3/tables/ladder.csv` |
+| b | Headroom ladder in **one unit**: nats per genus (independent → low-rank → t → conditional). Each bar is annotated with the derived nats per plant-week; there is no second axis | `headroom_v3/tables/ladder.csv` |
 
 **Fig 4 — reduced sampling.**
 
 | Panel | Content | Source |
 |---|---|---|
 | a | Skill vs `local_level` per scenario with CI | `sentinel_v1/real/tables/gates.csv`, `summary.csv` |
-| b | P-sentinel against the 50 P-random draws (target MSE per draw) | `sentinel_v1/real/tables/plant_metrics_2024.csv` |
-| c | Virus trajectories under C50 and P-sentinel, 2024. Filled dots: sampled weeks. Open circles: hidden true values. Line: `ridge_combo`. Each panel is labelled with full-trajectory r and nowcast-only r | `sentinel_v1/real/tables/trajectories_2024.csv` |
+| b | P-sentinel against the 50 P-random draws: **full-window** MSE of `ridge_combo` per draw, as in ADR-007 rule 3 and the readout's 26 of 50 | `sentinel_v1/real/tables/plant_metrics_2024.csv` |
+| c | Virus trajectories under C50 and P-sentinel, 2024. Filled dots: sampled weeks. Open circles: hidden true values. Line: `ridge_combo`, with `S+D` 80% / 95% bands and `local_level` dashed (option R, ADR-014). Each panel is labelled with full-trajectory r, and with nowcast-only r when at least 5 weeks are hidden | `sentinel_v1/real/tables/trajectories_2024.csv`, `sentinel_bands_v1/tables/bands_2024.csv` |
 
 **Viruses for 4c.** The panel viruses are ranked by mean excess borrowing gain over the two campaigns,
 b − (Bacteria mean b in the genus's quintile), from `synchrony_v1/tables/virus.csv`. Applied 2026-12-05:
@@ -80,7 +80,7 @@ b − (Bacteria mean b in the genus's quintile), from `synchrony_v1/tables/virus
 | 10 (last) | Norovirus | −0.067 (below Bacteria in both campaigns) |
 
 **Plant for 4c.** Among the 12 plants that P-sentinel drops, the plant whose mean r over these 4 viruses under C50
-is the median; with 12 plants, the lower median.
+is the median; with 12 plants, the lower median. Applied 2026-12-05: **HOU B9** (mean r 0.776, 6th of 12).
 
 **Fig 5 — calibration.**
 
@@ -88,7 +88,7 @@ is the median; with 12 plants, the lower median.
 |---|---|---|
 | a | 80% / 95% coverage, 6 scenarios × 4 variants (`frozen`, `S`, `D`, `S+D`), with the target bands | `sentinel_calib_v1/real/tables/summary.csv` |
 | b | `S+D` path over the 2024 evaluation weeks: pooled cells (`MIN_CELLS` = 20), scale c, k₈₀ / k₉₅, weekly coverage | `path_2024.csv`, `week_2024.csv` |
-| c | Per-genus 95% coverage histogram, with the 10 panel viruses marked: Enterovirus under-covered (0.855), 5 viruses over-covered | `genus_*.csv`; `sentinel_calib_v1/real/decision_readout.md` |
+| c | Per-genus 95% coverage histogram (scenarios pooled excluding P-random), plus the 10 panel viruses as one dot per campaign × scenario. Virus coverage is **not** pooled across scenarios: the readout's pooled table weights P-random 50× (Enterovirus 0.855 pooled; 0.846–0.908 in 2024 and 0.975–0.978 in 2022-23 per scenario) | `genus_*.csv` |
 
 **Fig 6 — applications.**
 
@@ -97,6 +97,7 @@ is the median; with 12 plants, the lower median.
 | a | QC association forest: δ²_∥ and δ²_⊥ vs the 4 centred covariates, both campaigns | `qc_decomp_v1/real/tables/assoc.csv` |
 | b | Three flagged plant-weeks with δ²_∥, δ²_⊥ and centred covariates, plus their plant's trajectory of q | `flags.csv`, `cells_*.csv` |
 | c | Borrowing gain by quintile × group, with the panel viruses labelled using leader lines | `synchrony_v1/tables/quintile.csv`, `stratified.csv`, `virus.csv` |
+| d | Factor-1 genus loadings by domain, and the top 20 (descriptive; supplement candidate) | `factor_loadings_v1/tables/loadings_*.csv` (ADR-014) |
 
 **Cases for 6b.** One per rule, taken from `flags.csv` (applied 2026-12-05):
 
@@ -108,7 +109,7 @@ is the median; with 12 plants, the lower median.
 
 The three cases are shown as three profiles. No shared mechanism is claimed.
 
-## Decision needed: intervals in Fig 4c
+## Decision (resolved 2026-12-05: option R, ADR-014): intervals in Fig 4c
 
 `trajectories_2024.csv` has `truth`, `recon` (`ridge_combo`) and `visited` only. It has no `local_level` and no
 per-cell intervals. The sentinel prediction files were not kept, and `path_*.csv` holds the scale only, not each
