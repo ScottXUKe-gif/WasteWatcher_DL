@@ -59,7 +59,12 @@ A fair description: "v1 is a robust, externally validated default whose advantag
 The validation is implemented in the method's own repository, `/gpfs/gibbs/project/gerstein/kx44/microbe-quant`:
 `scripts/12_external_validation_tx.py` (`make texas`), `configs/texas.yaml`, `src/microbe_quant/data/texas.py`,
 `tests/test_texas.py` and `notebooks/14_external_validation_tx.ipynb`; outputs in `outputs/external_validation_tx/`.
-Its results equal the first run recorded here exactly (per-series errors, pooled reductions, intervals, Holm p,
-tier table). Only the per-campaign intervals differ, by ≤ 0.0007, because each scope now uses its own fixed
-bootstrap seed. The notebook that produced this folder (`notebooks/05_v1_external_validation_tx.ipynb`) was removed
+Its point results equal the first run recorded here exactly: per-series errors, all point reductions, the tier
+table, and the pooled intervals and Holm p. The per-campaign intervals differ, because each scope now uses its own
+fixed bootstrap seed. Corrected 2026-12-05, measured under ADR-013, Decision 5:
+- the CI bounds differ by ≤ 0.00071 on the 10 primary rows, and by ≤ 0.0020 on all 30 per-campaign rows;
+- the one-sided p differs by ≤ 0.015.
+
+The earlier text gave "≤ 0.0007" for all rows. The ADR-005 decision uses the pooled rows and is unchanged.
+Paper 1 cites `experiments/mq_reference/tables/texas/`, which `experiments/mq_repro_v1/` reproduces. The notebook that produced this folder (`notebooks/05_v1_external_validation_tx.ipynb`) was removed
 from this repo to avoid two copies; the tables and figures here are kept as the record of that first run.

@@ -1,0 +1,21 @@
+# External validation of the frozen v1 on Texas plants (scripts/12_external_validation_tx.py).
+# Preregistered before any result in WasteWatcher_DL docs/decisions/005-frozen-v1-external-validation-tx.md.
+# v1, its comparators, the PLN model and the dataset recipe come from configs/default.yaml unchanged;
+# only the Texas inputs and the inference settings live here.
+
+paths:
+  # Bracken genus counts, long format (OTU, Sample, Abundance, Collection_Date, geo_loc_name, ...)
+  counts_csv: /gpfs/gibbs/pi/gerstein/kx44/project/WasteWatcher_DL/data/raw/tx_bracken_genus_data.csv
+  # ENA run metadata for PRJNA966185; sample_title = plant code (e.g. "HOU R5")
+  run_metadata: /gpfs/gibbs/pi/gerstein/kx44/project/WasteWatcher_DL/data/raw/sra_metadata/ena_runs.tsv
+
+series:
+  campaign_split: "2024-01-01"     # samples before this date = campaign 2022-23, after = 2024
+  # min dates per series = forecast.first_outer_origin + 2 (at least one outer target); not set here
+
+inference:
+  draws: 2000                      # cluster bootstrap over series
+  seed: 20261118
+  alpha: 0.05
+  primary: [Projected Taxon AR, Nested history mean, SES, Two-way blend, PLN local level]   # Holm family
+  required: [Projected Taxon AR, Nested history mean, SES]                                # must all pass

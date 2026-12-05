@@ -32,7 +32,7 @@ the working tree.
 
 | Kind | Files |
 |---|---|
-| Package (18 files, 2–135 lines each) | `src/microbe_quant/{__init__,cli,config}.py`; `data/{__init__,dataset,io,texas}.py`; `evaluation/{__init__,inference,metrics,rolling,strata}.py`; `models/{__init__,benchmarks,components,count_state_space,ensemble}.py` |
+| Package (17 files, 1–135 lines each) | `src/microbe_quant/{__init__,cli,config}.py`; `data/{__init__,dataset,io,texas}.py`; `evaluation/{__init__,inference,metrics,rolling,strata}.py`; `models/{__init__,benchmarks,components,count_state_space,ensemble}.py` |
 | Stages | `scripts/01_build_dataset.py`, `02_backtest_classical.py`, `03_backtest_count_model.py`, `05_evaluate.py`, `12_external_validation_tx.py` |
 | Configs | `configs/default.yaml`, `configs/texas.yaml` |
 | Tests | `tests/test_models.py`, `tests/test_texas.py`, `tests/test_regression.py` (the last skips without its fixtures) |
@@ -61,7 +61,7 @@ Text added to `docs/01_rules.md` on acceptance:
 > line limit does not apply to it. Code written for this repository that calls it (runners, checks) follows all
 > rules.
 
-All 18 package files are currently under 200 lines (maximum 135), and so are the five stages (maximum 134). The
+All 17 package files are currently under 200 lines (maximum 135), and so are the five stages (maximum 134). The
 exception is still needed, so that a later re-vendor is never edited to fit the limit.
 
 ## Decision 3 — environment

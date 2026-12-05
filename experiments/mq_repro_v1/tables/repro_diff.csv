@@ -1,0 +1,64 @@
+file,column,pln_rows,cls,n,max_abs,max_rel,nan_mismatch,passes
+NH paired_vs_v1,MSE_reduction_pct,False,1,182,1.0658141036401503e-14,1.6122266762899206e-14,0,1.0
+NH paired_vs_v1,MSE_reduction_pct,True,2,13,2.6645352591003757e-15,2.9270226048182475e-15,0,
+NH paired_vs_v1,MSE_date_wins,False,1,182,0.0,0.0,0,1.0
+NH paired_vs_v1,MSE_date_wins,True,2,13,0.0,0.0,0,
+NH paired_vs_v1,MSE_diff_ci_low,False,3,182,2.220446049250313e-16,1.4829024991988062e-13,0,1.0
+NH paired_vs_v1,MSE_diff_ci_low,True,2,13,1.0061396160665481e-16,5.3293968649843174e-15,0,
+NH paired_vs_v1,MSE_diff_ci_high,False,3,182,3.0531133177191805e-16,1.2228681409110693e-14,0,1.0
+NH paired_vs_v1,MSE_diff_ci_high,True,2,13,9.71445146547012e-17,1.5256350584106257e-15,0,
+NH paired_vs_v1,MAE_reduction_pct,False,1,182,9.992007221626409e-15,1.0132954503897769e-13,0,1.0
+NH paired_vs_v1,MAE_reduction_pct,True,2,13,2.6645352591003757e-15,1.631520563448936e-15,0,
+NH paired_vs_v1,MAE_date_wins,False,1,182,0.0,0.0,0,1.0
+NH paired_vs_v1,MAE_date_wins,True,2,13,0.0,0.0,0,
+NH paired_vs_v1,MAE_diff_ci_low,False,3,182,1.0061396160665481e-16,1.8018284133482113e-13,0,1.0
+NH paired_vs_v1,MAE_diff_ci_low,True,2,13,1.0061396160665481e-16,1.0047868295551992e-13,0,
+NH paired_vs_v1,MAE_diff_ci_high,False,3,182,1.1102230246251565e-16,1.1464984980448168e-13,0,1.0
+NH paired_vs_v1,MAE_diff_ci_high,True,2,13,0.0,0.0,0,
+NH paired_vs_v1,n_units,False,1,182,0.0,0.0,0,1.0
+NH paired_vs_v1,n_units,True,2,13,0.0,0.0,0,
+NH scores,MSE,False,1,195,6.661338147750939e-16,4.700367837734517e-16,0,1.0
+NH scores,MSE,True,2,13,0.0,0.0,0,
+NH scores,MAE,False,1,195,2.220446049250313e-16,3.4282666416231107e-16,0,1.0
+NH scores,MAE,True,2,13,0.0,0.0,0,
+NH scores,mean_date_RMSE,False,1,195,2.220446049250313e-16,3.2278882452542575e-16,0,1.0
+NH scores,mean_date_RMSE,True,2,13,0.0,0.0,0,
+NH scores,worst_date_RMSE,False,1,195,8.881784197001252e-16,8.065910181988145e-16,0,1.0
+NH scores,worst_date_RMSE,True,2,13,0.0,0.0,0,
+NH scores,n_units,False,1,195,0.0,0.0,0,1.0
+NH scores,n_units,True,2,13,0.0,0.0,0,
+NH unit_tiers,tier,False,1,14229,0.0,,0,1.0
+TX v1_vs_comparators,reduction,False,1,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,reduction,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,ci_low,False,3,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,ci_low,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,ci_high,False,3,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,ci_high,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,p_one_sided,False,3,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,p_one_sided,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,clusters_won,False,1,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,clusters_won,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,clusters,False,1,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,clusters,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,mae_reduction,False,1,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,mae_reduction,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,primary,False,1,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,primary,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,p_holm,False,3,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,p_holm,True,2,3,0.0,0.0,0,
+TX per_series_errors,mse,False,1,420,0.0,0.0,0,1.0
+TX per_series_errors,mse,True,2,28,0.0,0.0,0,
+TX per_series_errors,mae,False,1,420,0.0,0.0,0,1.0
+TX per_series_errors,mae,True,2,28,0.0,0.0,0,
+TX tier_reduction,Projected Taxon AR,False,1,6,0.0,0.0,0,1.0
+TX tier_reduction,Nested history mean,False,1,6,0.0,0.0,0,1.0
+TX tier_reduction,SES,False,1,6,0.0,0.0,0,1.0
+TX tier_reduction,Two-way blend,False,1,6,0.0,0.0,0,1.0
+TX tier_reduction,PLN local level,False,2,6,0.0,0.0,0,
+TX series,plant,False,1,28,0.0,,0,1.0
+TX series,campaign,False,1,28,0.0,,0,1.0
+TX series,city,False,1,28,0.0,,0,1.0
+TX series,dates,False,1,28,0.0,0.0,0,1.0
+TX series,targets,False,1,28,0.0,0.0,0,1.0
+TX series,reference_units,False,1,28,0.0,0.0,0,1.0
+TX series,pseudocount,False,1,28,0.0,0.0,0,1.0
