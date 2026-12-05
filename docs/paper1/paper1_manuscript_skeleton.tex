@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\title{\textbf{What is predictable in wastewater metagenome time series: single-site dynamics, cross-site reconstruction under reduced sampling, and calibrated uncertainty}}
+\author{Working Manuscript Skeleton --- Results, Discussion, and Methods (Paper 1)}
+\date{Draft, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Longitudinal wastewater metagenomic sequencing promises broad-spectrum pathogen surveillance, yet its operational cost forces programs to choose between sampling fewer sites and sampling less frequently---and it remains unclear how much of a community's weekly trajectory is genuinely predictable. Here we dissect the predictability of wastewater metagenome time series across two complementary regimes: single-site one-step forecasting (New Haven development series, 42 weeks $\times$ 14,229 reference units; external validation across 28 Texas viral-capture plant series) and multi-site same-week reconstruction across two Texas campaigns (21 distinct plants across 9 cities, 1,154--1,478 genera). In single-site forecasting, complex deep, foundation, and autoregressive models fail to beat exponential smoothing, whereas a frozen four-component shrinkage ensemble (\texttt{v1}) retains its ranking on Texas (+6.7\% vs.\ Projected Taxon AR; +1.0\% vs.\ simple exponential smoothing, Holm $p = 0.0345$) and a two-parameter Poisson--lognormal local-level model (\texttt{LocalLevelPLN}) matches or outperforms \texttt{v1} across every Texas abundance tier. By contrast, large gains arise from same-week spatial borrowing: a seven-weight linear model (\texttt{ridge\_combo}) combining a plant's own past with same-week city and state means beats plant-only smoothing on every plant (10/10 and 21/21; +13.6\% to +16.8\% nowcast skill). Residual headroom probes show that virtually all remaining joint structure is a static, heavy-tailed, low-rank sample covariance (+0.13--0.18 low-rank and +0.03--0.07 Student-$t$ nats/genus; $\approx$179--361 nats/plant-week), whereas both a graph transformer ($\le 0.15\%$) and cross-plant conditional factor models ($\le 0.0005$ nats/genus) add negligible signal. In a preregistered calibrate-then-deploy reduced-sampling simulation, borrowing passes our $>3\%$ skill gate in 4 of 6 scenarios, selecting sentinel sites by historical coverage is no better than random site selection (MSE ratio 0.977, 95\% CI [0.558, 1.375]), and week-level virus nowcasts remain weak ($r = 0.26$--0.42 on unsampled weeks). Frozen prediction intervals drift below nominal coverage in 5 of 6 scenarios, but parameter-free causal online conformal recalibration (\texttt{S+D}) restores 80\% and 95\% coverage bands in 6 of 6 scenarios while exposing persistent per-genus miscalibration. Finally, exact orthogonal decomposition of the low-rank Mahalanobis residual yields a multivariate sample quality-control score whose anomalies are missed by sequencing depth alone, and abundance-stratified analysis shows higher cross-plant borrowing gains for phages, other viruses, and eukaryotes than for bacteria.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Results}
+% ==============================================================================
+
+\subsection{Study design: dissecting temporal and spatial information sources (Fig.~1)}
+To separate what can be learned from a treatment plant's own longitudinal history from what can be borrowed across sites in the same week, we organized the study into two modules under a strict preregistration protocol (14 Architecture Decision Records, ADRs, committed before real-data evaluation; Table~S1; Fig.~1e).
+
+\begin{itemize}
+  \item \textbf{Module A (single-site temporal dynamics)} evaluates one-step-ahead forecasting using only a single plant's past. Models were developed on the New Haven wastewater series (42 weekly samples, 2022-09-07 to 2023-06-28, 1.15--5.40~M reads/sample, 14,229 reference units, predominantly species-level; 17 initial history samples and 25 one-step targets; Fig.~1a, Fig.~S-A1) and then frozen and evaluated unchanged on 28 Texas plant series (247 one-step targets across 2022--23 and 2024; 1,324--2,572 genera at $\ge 20\%$ initial prevalence; Fig.~S-A4). Because New Haven served as the development dataset, only Texas constitutes independent external validation.
+  \item \textbf{Module B (multi-site same-week reconstruction and uncertainty)} evaluates cross-plant borrowing on two Texas viral hybrid-capture panels derived from 826 raw samples (4,448 genera; 2.0--72.9~M reads/sample, median 14.3~M; 25 attached plants, 21 distinct plants entering the panels): \textbf{2022--23} (10 plants across 2 cities $\times$ 40 weeks, 342 observed plant-weeks, 1,154 genera; trimmed to 34 weeks / 331 observed plant-weeks after requiring $\ge 90\%$ network coverage per ADR-007a) and \textbf{2024} (21 plants across 9 cities $\times$ 22 weeks, 409 observed plant-weeks, 1,478 genera; Fig.~1b).
+\end{itemize}
+
+In the reduced-sampling evaluation, we enforced a strict \emph{calibrate-then-deploy} timeline (Fig.~1c): all normalization statistics, regression weights, and covariance parameters are fitted exclusively inside an initial calibration window (first 10 weeks in 2024, split into a 5-week warm-up and 5-week scenario replay; first 16 weeks in 2022--23, 8+8) and frozen during deployment. Four operational budget reductions were tested on the real observation mask (Fig.~1d): halving or cutting visit cadence (\texttt{C50}, 50\% visits; \texttt{C33}, 33\% visits), retaining only the highest-coverage sentinel plant per city (\texttt{P-sentinel}, 9/21 = 43\% of plants in 2024), and dropping the same number of plants at random (\texttt{P-random}, 50 independent draws).
+
+Because New Haven and Texas differ simultaneously in taxonomic rank (species vs.\ genus), capture protocol (untargeted vs.\ viral hybrid capture), single- vs.\ multi-site structure, sequencing depth, and minimum positive count (Texas raw counts are either $0$ or $\ge 10$; Fig.~S-B1), all contrasts between Module~A and Module~B are treated as observed cross-regime contrasts rather than causal attributions.
+
+\subsection{Single-site dynamics saturate near exponential smoothing; two-parameter count smoothing matches or beats complex ensembles (Fig.~2)}
+On the New Haven development series, shrinkage toward recent local levels outperformed both classical autoregressive and pretrained foundation baselines on one-step centered log-ratio (CLR) mean squared error (MSE; Fig.~2b). The frozen four-component equal-weight ensemble \texttt{v1} reduced MSE relative to Projected Taxon AR by $+3.26\%$, Nested history mean by $+4.63\%$, simple exponential smoothing (SES) by $+4.65\%$, frozen AutoARIMA by $+17.90\%$, and frozen TimesFM~3.0 by $+6.57\%$. However, \texttt{v1} was statistically indistinguishable from the two-parameter Poisson--lognormal local-level state-space model (\texttt{LocalLevelPLN}: $+0.87\%$, derived 95\% CI $[-1.0\%, +2.1\%]$, winning 15/25 dates). Moreover, the MSE advantage came with a classic shrinkage trade-off on mean absolute error (MAE): on New Haven, \texttt{v1} lost to TimesFM~3.0 on MAE by $-3.3\%$ (95\% CI $[-4.4\%, -2.7\%]$; Fig.~2c).
+
+When frozen and applied unchanged to the 28 external Texas plant series (ADR-005), \texttt{v1} preserved its MSE ranking across all preregistered primary comparators: $+6.7\%$ ($[+5.0\%, +8.3\%]$, 28/28 series, Holm $p < 0.001$) over Projected Taxon AR, $+2.4\%$ ($[+0.4\%, +4.1\%]$, 27/28, Holm $p = 0.0345$) over Nested history mean, and $+1.0\%$ ($[+0.1\%, +1.8\%]$, 19/28, Holm $p = 0.0345$) over SES (Fig.~2b,e). Yet two findings severely bound the practical headroom of single-site temporal modeling on Texas:
+\begin{enumerate}
+  \item \textbf{Simplicity matches or wins externally:} The two-parameter \texttt{LocalLevelPLN} tied \texttt{v1} overall ($-0.7\%$ $[-1.7\%, +0.6\%]$ for \texttt{v1} vs.\ PLN; 12/28 series) and outperformed \texttt{v1} in all six abundance tiers ($-0.2\%$ to $-3.8\%$; Fig.~2d), reversing New Haven's top-tier pattern where \texttt{v1} led PLN ($+7.3\%$ to $+8.2\%$).
+  \item \textbf{Gains over smoothing are small and vanish on longer 2022--23 series:} Relative to SES, \texttt{v1}'s gain in 2022--23 was $+0.03\%$ ($[-0.8\%, +0.8\%]$, 5/10 series; Fig.~2e), with the overall $+1.0\%$ edge driven by the shorter 2024 series (1--5 targets each). On MAE, \texttt{v1} trailed both SES ($-1.0\%$) and PLN ($-1.1\%$; Fig.~2c).
+\end{enumerate}
+
+Visual inspection of rule-selected trajectories across abundance tiers (Fig.~2a, Fig.~S-A3) clarifies the mechanism: for abundant taxa (top 1\%), all smoothers track nearly identical trajectories; for rarer taxa (bottom 50\%), persistence (\texttt{Last value}) chases abrupt zero-count excursions whereas \texttt{v1} and \texttt{LocalLevelPLN} damp extreme squared errors. Consistent with this ceiling, an independent Texas multi-plant forecasting benchmark (\texttt{baseline\_v2}, ADR-002) found that no pooled AR, cross-plant AR, or zero-shot foundation model (Chronos-Bolt, Chronos-2) beat EWMA (e.g., Chronos-2 skill $-0.014$ $[-0.058, +0.029]$ in 2022--23 and $-0.073$ $[-0.196, -0.008]$ in 2024).
+
+\subsection{Same-week cross-plant borrowing drives the main gain; residuals are static, heavy-tailed, and low-rank (Fig.~3)}
+In sharp contrast to week-ahead temporal forecasting, borrowing same-week measurements from other plants produced large, universal error reductions in 5-fold leak-free cross-validation (\texttt{impute\_v1a}, ADR-006/006a). Across all genera, the seven-weight linear model \texttt{ridge\_combo} beat plant-only \texttt{local\_level} on every single plant---10/10 in 2022--23 and 21/21 in 2024 (Fig.~3a)---achieving $+6.4\%$ / $+6.6\%$ skill for retrospective imputation (Task~A) and $+16.8\%$ / $+13.6\%$ skill for causal same-week nowcasting (Task~B, fold $z$ scale). Same-week city and state means carried the largest ridge weights, with the statewide weight doubling from $0.25$ in 2022--23 (2 cities) to $0.51$ in 2024 (9 cities, 6 of which have only 1--2 plants; Fig.~S-B2).
+
+To test whether nonlinear deep architectures or richer cross-plant dependencies could extract further signal beyond \texttt{ridge\_combo}, we performed two complementary audits:
+\begin{enumerate}
+  \item \textbf{Deep spatiotemporal graph transformer (\texttt{gt\_impute}):} Anchored as a residual correction on top of \texttt{ridge\_combo}, \texttt{gt\_impute} gained $\le 0.15\%$ across all four campaign $\times$ task combinations (0/4 gates passed; Fig.~3a). Because \texttt{gt\_impute} used a zero-initialized multiplicative gate (later identified as a saddle-point risk in ADR-009 toy probes), we do not rely on \texttt{gt\_impute} alone to establish the ceiling.
+  \item \textbf{Fold-internal probabilistic headroom ladder (\texttt{headroom\_v3}):} Fitting nested joint residual distributions strictly inside each fold revealed that virtually all post-ridge structure resides in a \emph{static, within-sample} covariance across genera (Fig.~3b). Relative to independent genus residuals, a shrunk low-rank Gaussian covariance gained $+0.126$ to $+0.176$ nats/genus, and matching heavy tails with a multivariate Student-$t$ distribution added a further $+0.028$ to $+0.068$ nats/genus---corresponding to $\approx 179$ nats/plant-week in 2022--23 and $\approx 361$ nats/plant-week in 2024 for Task~B. In contrast, conditioning the latent factor mean or factor scale on other plants' same-week innovations added $\le 0.0005$ nats/genus ($\le 0.6$--0.7 nats/plant-week), a $>$300-fold gap that closes the case for further cross-plant conditional mean/scale modeling on these panels.
+\end{enumerate}
+
+\subsection{Reduced-sampling surveillance: where borrowing pays, why coverage-based sentinels fail, and trajectory limits (Fig.~4)}
+Deploying frozen \texttt{ridge\_combo} under realistic budget cuts (ADR-007/007a) yielded four operational findings:
+\begin{itemize}
+  \item \textbf{Borrowing pays where a plant's own recent series is thin (4/6 scenarios):} Spatial borrowing passed the preregistered skill gate ($> 3\%$ CLR MSE reduction vs.\ \texttt{local\_level}, CI low $> 0$) in 2022--23 cadence reductions (\texttt{C50} $+7.9\%$, \texttt{C33} $+6.9\%$) and 2024 plant-dropping scenarios (\texttt{P-sentinel} $+9.5\%$, \texttt{P-random} $+8.6\%$), but missed the gate in 2024 cadence reductions (\texttt{C50} $+4.7\%$ $[-0.9\%, +9.9\%]$; \texttt{C33} $+2.0\%$ $[-3.9\%, +7.2\%]$; Fig.~4a).
+  \item \textbf{Choosing sentinels by historical coverage is no better than chance:} Comparing \texttt{P-sentinel} against 50 random 12-plant cuts on full-window CLR MSE gave an MSE ratio of $0.977$ ($[0.558, 1.375]$), with 26 of 50 random draws achieving lower MSE than \texttt{P-sentinel} (Fig.~4b).
+  \item \textbf{Cutting cadence vs.\ dropping plants is unresolved:} The preregistered \texttt{C50}/\texttt{P-sentinel} MSE ratio was $0.772$ ($[0.547, 1.340]$, inconclusive). Across 10 human-virus genera in 2024, full-trajectory Pearson correlation $r$ favored \texttt{C50} only descriptively ($0.71$ $[0.67, 0.74]$ vs.\ $0.61$ $[0.46, 0.76]$), with overlapping CIs and a slightly larger sampling budget (50\% of visits vs.\ 9/21 = 43\% of plants).
+  \item \textbf{Week-level virus nowcasts on unsampled weeks remain weak:} Restricted strictly to hidden (unsampled) plant-weeks, virus trajectory correlations dropped to $r = 0.26$--$0.42$ across every scenario. On the median-rule plant \texttt{HOU B9} (Fig.~4c; ADR-014 display dump), \texttt{ridge\_combo} tracked \texttt{Mamastrovirus} under \texttt{P-sentinel} ($r = 0.76$) but failed on \texttt{Norovirus} ($r = -0.64$), and calibrated 95\% intervals remained wide (half-width $\approx 2$--3.5 CLR units).
+\end{itemize}
+
+\subsection{Online conformal recalibration restores pooled coverage in 6/6 scenarios but exposes per-genus miscalibration (Fig.~5)}
+Because the frozen \texttt{t\_lr} model cannot anticipate deployment-period drift, its 95\% intervals fell below the preregistered $[0.92, 0.98]$ band in 5 of 6 scenarios ($0.889$--$0.925$; Fig.~5a). Wrapping the frozen predictor with parameter-free causal online conformal recalibration (\texttt{S+D}, ADR-008/008a) restored both 80\% ($0.772$--$0.790$, target $[0.75, 0.85]$) and 95\% ($0.926$--$0.939$, target $[0.92, 0.98]$) pooled coverage in **6 of 6 scenarios**, with negligible impact on joint NLL ($-0.0001$ to $-0.0006$ nats/genus). Nearly all recovery came from online conformal rescaling (\texttt{S}, which also passed 6/6 alone; staleness $\gamma \approx 0$ on Texas); once 20 causal pseudo-targets accumulated (panel week 13 in 2024), the 95\% multiplier $k_{95}$ stepped upward and lifted weekly coverage above frozen bounds from week 13 onward (Fig.~5b).
+
+However, per-genus auditing exposed a fundamental limitation of pooled calibration (Fig.~5c): excluding \texttt{P-random}, **42\% (2024)** and **52\% (2022--23)** of individual genera still lay outside $[0.92, 0.98]$. Moreover, which pathogen was under-covered flipped across campaigns (\texttt{S+D}, 95\% / 80\%, excluding \texttt{P-random}): \texttt{Enterovirus} was under-covered in 2024 ($0.878 / 0.700$; scenario range $0.846$--$0.908$) but well-covered in 2022--23 ($0.976 / 0.885$), whereas \texttt{Betacoronavirus} showed the reverse ($0.909 / 0.750$ in 2022--23 vs.\ $0.989 / 0.903$ in 2024). Two preregistered attempts to close the remaining calibration and point-drift gaps stopped cleanly under their pre-specified bounds (Table~\ref{tab:bounds}): empirical-Bayes genus-level shrinkage (\texttt{Sg+D}, ADR-010/010a) achieved a toy dispersion ratio of $0.7019$ against a $\le 0.70$ gate (oracle floor $0.53$, binomial sampling noise floor $0.017$), and a non-causal oracle refit of the 7 ridge weights (ADR-011 Step~0) bounded point-model staleness at $\le 1.3\%$ in 2022--23 and $2.1$--$5.4\%$ in 2024 ($6$--$8\%$ in the second half; only 3/6 scenarios $\ge 3\%$).
+
+\subsection{Downstream applications: orthogonal Mahalanobis QC and abundance-stratified synchrony (Fig.~6)}
+The same fitted \texttt{ridge\_combo} + \texttt{t\_lr} model directly supports two preregistered downstream analyses (ADR-012):
+\begin{enumerate}
+  \item \textbf{Multivariate sample QC decomposition (Fig.~6a--b):} Splitting each out-of-fold residual's Mahalanobis distance into exact shared-factor ($\delta_\parallel^2$) and genus-specific ($\delta_\perp^2$) components revealed that \emph{neither} component tracked within-plant sequencing depth (shared Spearman $\rho = 0.03$ in 2022--23 and $0.06$ in 2024; Fig.~6a). Instead, both $\delta_\parallel^2$ ($\rho = 0.22 / 0.28$) and $\delta_\perp^2$ ($\rho = 0.25 / 0.25$) tracked within-plant Eukaryota read share (so this association is not specific to the shared factor), whereas zero fraction selectively tracked genus-specific deviation $\delta_\perp^2$ ($\rho = 0.37 / 0.33$). At the $F_{0.99}(G,\nu)$ threshold, 15 plant-weeks were flagged (8 in 2022--23, 7 in 2024), illustrating three distinct anomaly profiles (Fig.~6b): severe shared and genus-specific deviation at normal depth and near-median Eukaryota share (\texttt{BRSV\_TX1 2024-07-01}, $\delta_\parallel^2 = 11.1$, $\delta_\perp^2 = 10.3$), low-depth dropout (\texttt{EPS J3 2024-03-25}, depth $-0.66\ \log_{10}$, zero fraction $+0.36$), and high Eukaryota share with predominantly genus-specific deviation (\texttt{HOU Z9 2022-07-04}, Eukaryota share $+0.58$, $\delta_\parallel^2 = 1.2$, $\delta_\perp^2 = 2.4$). Descriptively, fold-aligned Factor-1 loadings oppose abundant gut anaerobes (\emph{Clostridia}, \emph{Negativicutes}, \emph{Bacteroidia}) against Eukaryota in both campaigns (cross-fold $|\cos|$ 0.93--0.98 and 0.85--0.88; Fig.~S-B4, no hypothesis test).
+  \item \textbf{Abundance-stratified spatial borrowing spectrum (Fig.~6c):} Controlling for abundance quintile (Q1--Q5), cross-plant borrowing gain $b_g$ exceeded Bacteria in both campaigns for Phage ($+0.075 / +0.087$), Other virus ($+0.099 / +0.069$), and Eukaryota ($+0.037 / +0.057$). Among the 10 human-virus panel genera, 15 of 20 genus $\times$ campaign pairs exceeded their quintile's Bacteria mean, led by \texttt{Betacoronavirus} ($0.380$ vs.\ $0.172$ and $0.286$ vs.\ $0.098$) and \texttt{Betapolyomavirus}, whereas \texttt{Norovirus} and \texttt{Mastadenovirus} fell below Bacteria in both campaigns. Because genera share plants and samples, genus-level bootstrap intervals understate true uncertainty, and underlying epidemiological mechanisms remain untested.
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Quantitative bounds on remaining learnable signal beyond the minimal framework.}}
+\label{tab:bounds}
+\small
+\begin{tabular}{@{}p{4.6cm}p{5.8cm}p{3.8cm}@{}}
+\toprule
+\textbf{Information layer / potential extension} & \textbf{Measured bound} & \textbf{Source} \\
+\midrule
+Single-site temporal layer on TX (vs.\ SES) & \texttt{v1} vs.\ SES $+1.0\%$ $[+0.1, +1.8]$ overall; $+0.03\%$ $[-0.8, +0.8]$ in 2022--23 & \texttt{mq\_reference} (ADR-005) \\
+Deep graph transformer over linear \texttt{ridge\_combo} & $\le 0.15\%$ skill (0/4 gates) & \texttt{impute\_v1a} (ADR-006a) \\
+Cross-plant conditional factor mean / scale & $\le 0.0005$ nats/genus ($\le 0.6$--$0.7$ nats/plant-week vs.\ $179$--$361$ for static \texttt{t\_lr}) & \texttt{headroom\_v3} \\
+Online refit of 7 ridge weights (non-causal oracle) & 2022--23 $\le 1.3\%$; 2024 $2.1$--$5.4\%$ CLR MSE ($6$--$8\%$ second half; 3/6 $\ge 3\%$) & \texttt{sentinel\_online\_v1} (ADR-011) \\
+Per-genus conformal recalibration (toy oracle $\tau$) & $\Delta$ dispersion ratio $0.53$ oracle vs.\ $0.7019$ EB \texttt{Sg+D} (gate $\le 0.70$) & \texttt{sentinel\_gcal\_v1} (ADR-010a) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Discussion (Key Points \& Limitations)}
+% ==============================================================================
+
+\begin{itemize}
+  \item \textbf{Right-sized modeling before complexity:} Across two distinct surveillance regimes, simple statistical structure accounts for nearly all learnable signal---two parameters (\texttt{LocalLevelPLN}) in single-site forecasting, seven shared weights (\texttt{ridge\_combo}) plus static low-rank Student-$t$ covariance (\texttt{t\_lr}) and parameter-free conformal rescaling (\texttt{S+D}) in multi-site reconstruction. Quantifying the headroom ceiling ($\le 0.15\%$ for deep imputation, $\le 0.0005$ nats/genus for conditional factors) prevents wasted complexity and guards against overfitting on short, noisy omics panels.
+  \item \textbf{Why the count layer (\texttt{LocalLevelPLN}) is not placed inside \texttt{ridge\_combo}:} Three empirical properties of the Texas panels separate Modules~A and B without requiring a forced hybrid: (i) raw Texas counts are $0$ or $\ge 10$ (Fig.~S-B1), so a standard Poisson zero likelihood ignores the count floor (whose origin is not established here); (ii) after the $\ge 50\%$ prevalence filter, median per-genus counts are 165--185 reads, making Poisson noise small relative to CLR variance; and (iii) single-site temporal headroom on Texas is already bounded near $\le 1\%$ ($+0.03\%$ in 2022--23), and temporal features form only part of the seven ridge weights.
+  \item \textbf{Practical surveillance takeaways:} Coverage-based sentinel selection does not outperform random plant subsets; frozen uncertainty intervals degrade rapidly under deployment drift and require causal online recalibration; and weak unsampled-week virus correlations ($r = 0.26$--$0.42$) with wide 95\% bands show that spatial reconstruction can supplement network-level summaries but cannot replace physical sampling for detecting single-plant, single-week outbreak inflections.
+  \item \textbf{Limitations and global data context:} Our multi-site evaluation spans two campaigns in one U.S.\ state under one hybrid-capture protocol, with a 12-week 2024 deployment window that leaves the cadence-vs.-plants trade-off statistically unresolved. An ENA metadata survey of 70,414 wastewater runs (\texttt{experiments/data\_inventory\_v1/}, ADR-009) confirms that only four public studies (2,272 samples total) currently meet longitudinal multi-site hybrid-capture criteria ($\ge 3$ sites, $\ge 20$ dates), underscoring both the current data bottleneck and the need for multi-region benchmarks as new cohorts emerge. Additional limitations include pooled-only calibration, unmodeled 2024 weight staleness, small viral group sizes in Application~C, and the non-causal cross-dataset nature of the Module~A/B contrast.
+\end{itemize}
+
+% ==============================================================================
+\section{Methods}
+% ==============================================================================
+
+\subsection{Datasets, compositional transform, and leak-free normalization}
+
+\paragraph{Data assembly.}
+For Module~A, the New Haven series (42 samples) and 28 Texas plant series (samples merged by summing counts per plant-date; minimum 18 sampled dates) were processed using the frozen \texttt{microbe-quant} recipe (vendored read-only at commit \texttt{23bdd4b}, ADR-013): reference units are those with positive counts in $\ge 20\%$ of the first 12 calibration samples, and relative-abundance pseudocount $\varepsilon = 0.1 \times Q_{0.01}$ of positive calibration fractions yields $\mathrm{CLR}(c_t)_g = \log(c_{t,g}/N_t + \varepsilon) - \frac{1}{G}\sum_{j=1}^G \log(c_{t,j}/N_t + \varepsilon)$ with $N_t = \sum_j c_{t,j}$.
+
+For Module~B, Texas samples were aggregated to weekly plant panels ($P$ plants $\times$ $W$ weeks $\times$ $G$ genera) by summing raw Bracken genus counts within each plant-week (\texttt{src/wwdl/tx\_panel.py}). Genera present in $\ge 50\%$ of observed plant-weeks during the initial training window (\texttt{min\_train} $= 16$ weeks in 2022--23, $10$ in 2024) were retained ($G = 1{,}154$ and $1{,}478$). Each observed plant-week was transformed independently using per-sample adaptive pseudocount $\delta_{p,t} = 0.5 \cdot \min\{c_{p,t,g} > 0\}$:
+\begin{equation}
+  y_{p,t,g} = \log(c_{p,t,g} + \delta_{p,t}) - \frac{1}{G}\sum_{j=1}^G \log(c_{p,t,j} + \delta_{p,t}).
+\end{equation}
+Because $\delta_{p,t}$ depends solely on cell $(p,t)$, no cross-time information leaks through the transform.
+
+\paragraph{Leak-free standardization.}
+In 5-fold cross-validation (\texttt{impute\_v1a}), observed non-boundary cells are stratified by plant across folds. For each fold, test cells are hidden and standardized using plant-specific means and standard deviations $(\mu_{p,g}, \sigma_{p,g})$ computed over visible cells only. Crucially, to prevent training-target anti-correlation (ADR-006a), whenever a visible cell $(p,t)$ serves as a training pseudo-target, plant $p$'s row is re-standardized \emph{leaving week $t$ out} ($\mathcal{V}_p \setminus \{t\}$) before extracting features or targets. Without leave-one-out normalization, leaving $t$ inside the sample mean forces the average of the remaining $m-1$ visible weeks to equal $-z_{p,t}/(m-1)$, creating an artificial negative correlation absent at test time.
+
+In calibrate-then-deploy simulations (\texttt{sentinel\_v1}, ADR-007a), panels begin at the first week with $\ge 90\%$ plant coverage, and normalization over $[0, t_{\text{end}})$ shrinks unbiased per-plant variances $s_{p,g}^2$ (\texttt{ddof=1}, degrees of freedom $\mathrm{df}_p = n_p - 1$) toward the $\mathrm{df}$-weighted pooled per-genus variance with prior weight $n_0 = 5$ weeks:
+\begin{equation}
+  s_{\text{pool},g}^2 = \frac{\sum_{p=1}^P \mathrm{df}_p\, s_{p,g}^2}{\sum_{p=1}^P \mathrm{df}_p},
+  \qquad
+  \hat{\sigma}_{p,g} = \max\!\left(\sqrt{\frac{\mathrm{df}_p\, s_{p,g}^2 + n_0\, s_{\text{pool},g}^2}{\mathrm{df}_p + n_0}},\ 10^{-6}\right),
+  \qquad
+  z_{p,t,g} = \frac{y_{p,t,g} - \hat{\mu}_{p,g}}{\hat{\sigma}_{p,g}}.
+\end{equation}
+
+\subsection{Module A: Single-site rolling-origin forecasting}
+
+\paragraph{Nested rolling-origin protocol.}
+At each outer origin $t \ge 16$ (history $0,\dots,t$), candidate hyperparameters are chosen strictly by minimizing one-step MSE over inner targets $s \in \{13,\dots,t\}$ observed prior to $t+1$.
+
+\paragraph{Frozen four-component ensemble (\texttt{v1}).}
+Let $\Pi_0(x) = x - \bar{x}\mathbf{1}$ denote orthogonal projection onto the zero-sum CLR hyperplane. The frozen \texttt{NH\_CLR\_4way\_v1} predictor (\texttt{ensemble.py}) computes the equal-weight CLR average of four individually tuned components:
+\begin{equation}
+  \hat{z}_{t+1}^{\text{v1}} = \Pi_0\!\left(\frac{1}{4}\left[\hat{z}_{t+1}^{\text{ProjAR}} + \hat{z}_{t+1}^{\text{NestedMean}} + \hat{z}_{t+1}^{\text{LocalLevel}} + \hat{z}_{t+1}^{\text{CenteredAR}}\right]\right),
+\end{equation}
+comprising (i) empirical-Bayes shrunk AR(1) ($k=5$, $|\phi|\le 0.98$), (ii) window mean selected over $w \in \{\text{all}, 16, 8, 5\}$, (iii) gap-aware Gaussian local-level Kalman filter selected over $q/r \in \{0, 0.003, 0.01, 0.03, 0.1, 0.3\}$, and (iv) centered shrunk AR(1) selected over $k \in \{100, 20, 5\}$. Classical comparators (SES, Ridge AR, Ridge VAR(1), Two-way blend, Last value) are evaluated identically; AutoARIMA and TimesFM~3.0 are archived frozen benchmarks from upstream commit \texttt{9748cfa} (ADR-013).
+
+\paragraph{Two-parameter Poisson--lognormal local-level model (\texttt{LocalLevelPLN}).}
+To model read-count overdispersion and variable sequencing depth $N_t$ explicitly (\texttt{count\_state\_space.py}), each reference unit $g$ follows a latent random walk with observation-level Gaussian overdispersion and Poisson read sampling:
+\begin{equation}
+  x_{t,g} = x_{t-1,g} + \eta_{t,g},\ \ \eta_{t,g} \sim \mathcal{N}(0, q D_t),
+  \qquad
+  s_{t,g} = x_{t,g} + \epsilon_{t,g},\ \ \epsilon_{t,g} \sim \mathcal{N}(0, \tau^2),
+  \qquad
+  c_{t,g} \mid s_{t,g} \sim \mathrm{Poisson}(N_t e^{s_{t,g}}),
+\end{equation}
+where $D_t$ is the inter-sample gap in weeks and $(q, \tau^2) > 0$ are two scalar hyperparameters shared across all $G$ units. At each history step $t$, given prior $s_{t,g} \sim \mathcal{N}(m_{t|t-1}, v)$ with $v = P_{t|t-1} + \tau^2$, Newton iterations locate the Laplace posterior mode $s^*$ and local variance $v_s = (N_t e^{s^*} + v^{-1})^{-1}$, updating the latent state via Kalman gain $K = P_{t|t-1}/v$:
+\begin{equation}
+  m_{t|t} = m_{t|t-1} + K(s^* - m_{t|t-1}), \qquad P_{t|t} = P_{t|t-1} - K^2(v - v_s).
+\end{equation}
+Hyperparameters $(q, \tau^2)$ are fitted causally on history $1,\dots,t$ by maximizing the summed Laplace marginal log-likelihood via Nelder--Mead. The one-step CLR expectation $\mathbb{E}[\log(c/\hat{N} + \varepsilon)]$ at historical median depth $\hat{N}$ is evaluated under $s_{t+1} \sim \mathcal{N}(m_{t|t}, P_{t|t} + q D_{t+1} + \tau^2)$ by 30-point Gauss--Hermite quadrature coupled with exact Poisson summation ($\lambda \le 80$) and second-order Delta approximation ($\lambda > 80$), then centered across units.
+
+\subsection{Module B: Spatiotemporal point reconstruction (\texttt{ridge\_combo})}
+For a hidden cell $(p,t)$ under task visibility $V^{(p,t)}$ (Task~A: all visible cells except $(p,t)$; Task~B causal nowcast: plant $p$'s past weeks $<t$ and other plants up to week $t$), we compute plant-only temporal features---\texttt{ewma}, nearest visible prior week \texttt{prev}, and Gaussian Kalman \texttt{local\_level} (unit observation variance, $q \in \{0.01, 0.03, 0.1, 0.3, 1.0\}$ selected on $p$'s visible one-step MSE; forward filter for Task~B, two-sided RTS smoother for Task~A)---together with same-week spatial means across other visible plants in the same city ($\bar{z}_{\text{city}}$), across the entire state ($\bar{z}_{\text{state}}$), a same-city indicator, and an intercept (7 features for Task~B; plus \texttt{next} and linear interpolation \texttt{interp} for Task~A, 9 features). Stacking all finite training rows across cells and genera, a single shared weight vector is obtained in closed form with ridge penalty $\lambda = 1$:
+\begin{equation}
+  \hat{\beta} = \left(X^\top X + \lambda I\right)^{-1} X^\top y, \qquad \hat{z}_{p,t} = X_{p,t}\hat{\beta}.
+\end{equation}
+Point predictions are mapped back to CLR via $\hat{y}_{p,t,g} = \hat{\sigma}_{p,g}\hat{z}_{p,t,g} + \hat{\mu}_{p,g}$.
+
+\subsection{Joint residual covariance and conditional headroom probes}
+Let $R \in \mathbb{R}^{n \times G}$ be the matrix of fold-internal training residual vectors $e_i = z_i - \hat{z}_i$ around \texttt{ridge\_combo}. Because $G \gg n$, we fit a \emph{marginal-variance-preserving shrunk low-rank covariance} $\Sigma = WW^\top + D$ (\texttt{src/wwdl/headroom.py}):
+\begin{equation}
+  v_g = \frac{1}{n}\sum_{i=1}^n R_{i,g}^2 + 10^{-4},
+  \qquad
+  W = \sqrt{\alpha}\, V_{:,1:K}\,\mathrm{diag}\!\left(\frac{s_{1:K}}{\sqrt{n}}\right),
+  \qquad
+  d_g = \max\!\left(v_g - \sum_{k=1}^K W_{g,k}^2,\ 10^{-4}\right),
+\end{equation}
+where $R = USV^\top$ is the uncentered SVD and shrinkage $\alpha$ is selected by inner leave-one-group-out Gaussian NLL. Fixing $(WW^\top + D)_{gg} = v_g$ guarantees identical marginal variances between independent (\texttt{indep}) and low-rank (\texttt{gauss\_lr}) models, isolating pure cross-genus covariance gain. Quadratic forms and log-determinants are computed exactly in $O(K^2 G + K^3)$ via the Woodbury identity with $M = I_K + W^\top D^{-1} W$:
+\begin{equation}
+  q(e) = e^\top \Sigma^{-1} e = e^\top D^{-1} e - (D^{-1}W)^\top e \, M^{-1} (D^{-1}W)^\top e,
+  \qquad
+  \log|\Sigma| = \sum_{g=1}^G \log d_g + \log|M|.
+\end{equation}
+Heavy tails (\texttt{t\_lr}) are modeled by a covariance-matched multivariate Student-$t$ distribution with scale matrix $c_\nu \Sigma$, $c_\nu = (\nu - 2)/\nu$, where $\nu > 2$ is selected by inner cross-validation:
+\begin{equation}
+  \mathrm{NLL}_t(e) = -\log\Gamma\!\left(\frac{\nu+G}{2}\right) + \log\Gamma\!\left(\frac{\nu}{2}\right) + \frac{G}{2}\log(\nu\pi c_\nu) + \frac{1}{2}\log|\Sigma| + \frac{\nu+G}{2}\log\!\left(1 + \frac{q(e)}{c_\nu \nu}\right).
+\end{equation}
+Conditional headroom probes (\texttt{src/wwdl/cond\_joint.py}) project other plants' same-week \texttt{local\_level} innovations $F_{\text{raw}}$ onto $V_K$ and test ridge-predicted conditional factor means (\texttt{t\_lr\_cmean}, \texttt{t\_lr\_cmean\_diag}) and log-linear conditional factor scales (\texttt{t\_lr\_cscale}).
+
+\subsection{Calibrate-then-deploy reduced-sampling simulation}
+In \texttt{sentinel\_v1} (\texttt{src/wwdl/sentinel\_run.py}), each scenario is replayed across all phases inside the replay half $[t_{\text{warm}}, t_{\text{cal}})$ of the calibration window (using warm-up normalization $[0, t_{\text{warm}})$) to fit frozen $(\hat{\beta}, K, \alpha, \nu, W, d)$. During deployment $[t_{\text{cal}}, W)$, normalization uses $[0, t_{\text{cal}})$, all parameters stay frozen, and CLR-scale joint NLL adds the per-genus log-SD Jacobian $\frac{1}{G}\sum_g \log \hat{\sigma}_{p,g}$. Plant-cluster bootstrap (2,000 draws) quantifies uncertainty for skill vs.\ \texttt{local\_level} and cross-scenario MSE ratios.
+
+\subsection{Causal online conformal recalibration (\texttt{S+D})}
+Given frozen marginal predictive SDs $\mathrm{sd}_g = \sqrt{\sum_k W_{gk}^2 + d_g}$, let $\Delta t_{p,t}$ denote weeks since plant $p$'s last visible sample before $t$. \texttt{S+D} (\texttt{src/wwdl/sentinel\_calib.py}, ADR-008/008a) combines:
+\begin{enumerate}
+  \item \textbf{Staleness variance factor (\texttt{D}):} On calibration replay residuals only, $f(\Delta t) = s_0(1 + \gamma(\Delta t - 1))$ ($\gamma \ge 0$, free baseline $s_0 > 0$) is fitted by maximizing the independent marginal univariate-$t$ likelihood of $u_{i,g} = e_{i,g}/\mathrm{sd}_g$, subject to a guard requiring $\ge 20\%$ of replay targets with $\Delta t \ge 2$.
+  \item \textbf{Causal online conformal rescaling (\texttt{S}):} Each visible deployment cell $(p', t')$ ($t_{\text{cal}} \le t' < t$) is hidden individually and nowcast by the frozen model to produce causal pseudo-target residuals $e^{\text{pseudo}}$ and normalized scores $u_{i,g} = |e^{\text{pseudo}}_{i,g}| / (\mathrm{sd}_g \sqrt{f(\Delta t_i)})$. Whenever at least $\texttt{MIN\_CELLS} = 20$ pseudo-targets precede week $t$, empirical quantiles $k_{\alpha,t} = Q_\alpha(\{u_{i,g} : t_i < t\})$ ($\alpha \in \{0.80, 0.95\}$) replace the frozen $t$ quantile $k_0(\alpha) = t_\nu^{-1}((1+\alpha)/2)\sqrt{(\nu-2)/\nu}$, and a scalar covariance multiplier $c_t^2$ minimizes the pseudo-target joint $t$ NLL. Deployment intervals at week $t$ are $\hat{z}_{p,t,g} \pm k_{\alpha,t}\,\mathrm{sd}_g\sqrt{f(\Delta t_{p,t})}$.
+\end{enumerate}
+
+\subsection{Downstream applications}
+
+\paragraph{Exact Mahalanobis QC decomposition.}
+For each out-of-fold \texttt{impute\_v1a} (Task~A) residual $e \in \mathbb{R}^G$ and fold-fitted $(W, d, \nu)$ (\texttt{src/wwdl/qc\_decomp.py}), define the posterior factor score $\hat{f} = M^{-1} W^\top D^{-1} e$ and idiosyncratic remainder $r = e - W\hat{f}$. By the Woodbury identity, the squared Mahalanobis norm splits orthogonally and exactly into shared-factor and genus-specific parts:
+\begin{equation}
+  e^\top \Sigma^{-1} e = \hat{f}^\top \hat{f} + r^\top D^{-1} r = \delta_\parallel^2 + \delta_\perp^2,
+  \qquad
+  \mathbb{E}[\delta_\parallel^2] = K - \mathrm{tr}(M^{-1}),
+  \qquad
+  \mathbb{E}[\delta_\perp^2] = G - K + \mathrm{tr}(M^{-1}),
+\end{equation}
+where expectations hold under $\mathcal{N}(0, \Sigma)$. Cells exceeding the covariance-matched multivariate-$t$ 99th-percentile reference,
+\begin{equation}
+  \frac{e^\top \Sigma^{-1} e}{G} > \frac{\nu - 2}{\nu} F_{0.99}(G, \nu),
+\end{equation}
+are flagged. Technical covariates ($\log_{10}$ total reads, panel zero fraction, viral read share, Eukaryota read share) are computed from summed cell counts and centered by each plant's median before Spearman correlation with plant-cluster bootstrap CIs (2,000 draws). Fold loadings $W_k$ are sign-aligned to fold 0 via $\mathrm{sign}(W_{k,:,j}\cdot W_{0,:,j})$ with cross-fold $|\cos|$ checked before pooling.
+
+\paragraph{Abundance-stratified spatial borrowing spectrum.}
+From pooled out-of-fold \texttt{impute\_v1a} Task~B predictions (\texttt{src/wwdl/synchrony.py}), each genus's borrowing gain is $b_g = 1 - \mathrm{SSE}_g(\text{ridge\_combo}) / \mathrm{SSE}_g(\text{local\_level})$. Genera are stratified into abundance quintiles Q1--Q5 by observed mean CLR and grouped into Bacteria, Archaea, Eukaryota, Phage (six bacteriophage viral classes), Other virus, and the 10 ADR-007 human-virus genera. The abundance-controlled difference relative to Bacteria is
+\begin{equation}
+  \Delta_{\text{group}} = \sum_{q=1}^5 w_q \left(\bar{b}_{\text{group},q} - \bar{b}_{\text{Bacteria},q}\right), \qquad w_q \propto n_{\text{group},q},
+\end{equation}
+with 2,000-draw within-(quintile, group) genus bootstrap CIs.
+
+\subsection{Preregistration, leakage verification, and reproducibility}
+Every experimental gate was committed in \texttt{docs/decisions/001--014} prior to real-data results, and failed gates were retained without post-hoc adjustment (Table~S1). Synthetic mechanism checks (\texttt{tableS2\_toy\_gates.csv}) verified recovery and null behavior before real runs, and automated unit tests (\texttt{tests/}) verify exact invariance under target and future corruption. Module~A's vendored core (\texttt{third\_party/microbe\_quant/}, 28 files with SHA-256 manifest) reproduces archived reference outputs in an isolated Python~3.12 environment (\texttt{.venv-mq}) to maximum absolute difference $1.1 \times 10^{-14}$ on New Haven and exact $0$ across all Texas tables (\texttt{experiments/mq\_repro\_v1/}).
+
+\end{document}
