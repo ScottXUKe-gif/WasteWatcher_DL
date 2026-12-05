@@ -97,7 +97,7 @@ is the median; with 12 plants, the lower median. Applied 2026-12-05: **HOU B9** 
 | a | QC association forest: δ²_∥ and δ²_⊥ vs the 4 centred covariates, both campaigns | `qc_decomp_v1/real/tables/assoc.csv` |
 | b | Three flagged plant-weeks with δ²_∥, δ²_⊥ and centred covariates, plus their plant's trajectory of q | `flags.csv`, `cells_*.csv` |
 | c | Borrowing gain by quintile × group, with the panel viruses labelled using leader lines | `synchrony_v1/tables/quintile.csv`, `stratified.csv`, `virus.csv` |
-| d | Factor-1 genus loadings by domain, and the top 20 (descriptive; supplement candidate) | `factor_loadings_v1/tables/loadings_*.csv` (ADR-014) |
+| (d) | Moved to the supplement as S-B4 (2026-12-05): factor-1 loadings. The main text gives them one descriptive sentence | `factor_loadings_v1/tables/loadings_*.csv` (ADR-014) |
 
 **Cases for 6b.** One per rule, taken from `flags.csv` (applied 2026-12-05):
 
@@ -160,8 +160,9 @@ No example is selected in Fig 1, so no selection rule is needed.
 **B1 — Module B walkthrough (supplement).**
 - S-B1. Count floor and zero cells. Source: `data_facts_v1/tables/count_floor*.csv` (redrawn in the paper palette).
 - S-B2. `ridge_combo`: the 7 fitted weights per fold and campaign. Source: `impute_v1a/real/tables/ridge_weights.csv`.
-- S-B3. Toy checks behind each mechanism claim (ADR-007 / 008 / 008a / 010 / 012), one row per gate with the
-  observed value. Source: each `toy/` readout and gates table.
+- S-B3 / Table S2. Every preregistered toy check, one row per gate with the observed value: ADR-004, 006 (rerun under
+  006a), 007, 008 as written and with 008a, 009 A, 010 and 010a, 012 A. Source: the committed `toy/` gate tables.
+  Written to `docs/paper1/tables/tableS2_toy_gates.csv`.
 - S-B4. Fig 6d (factor-1 loadings), moved here as agreed 2026-12-05. The main text gets one descriptive sentence.
 - **Table S1 — decision ledger.** Each ADR (001–014): question, preregistered rule, outcome
   (pass / fail / withdrawn / descriptive), and readout path. Every failed rule is listed, as outline §6 requires.

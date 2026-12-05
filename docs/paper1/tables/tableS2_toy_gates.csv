@@ -1,0 +1,31 @@
+ADR,check,threshold,observed,passed,source
+004,T1 · temporal · gt_spatial,0.1773,-0.1283,False,experiments/gt_v1/toy/tables/toy_gates.csv
+004,T1 · cross · gt_graph,0.1858,-0.1654,False,experiments/gt_v1/toy/tables/toy_gates.csv
+004,T1 · both · gt_graph,0.2204,-0.07847,False,experiments/gt_v1/toy/tables/toy_gates.csv
+004,T2 · all variants,0.01,-0.2186,False,experiments/gt_v1/toy/tables/toy_gates.csv
+004,T3 · temporal · gt_spatial,0.8,0.9598,True,experiments/gt_v1/toy/tables/toy_gates.csv
+004,T4 · cross · best spatial variant,,-0.1654,False,experiments/gt_v1/toy/tables/toy_gates.csv
+006 (rerun under 006a),gt >= ridge - 0.01 · both · A,,0.01135,True,experiments/impute_v1a/toy/tables/gates.csv
+006 (rerun under 006a),ridge beats plant mean · both · A,,0.2217,True,experiments/impute_v1a/toy/tables/gates.csv
+006 (rerun under 006a),gt >= ridge - 0.01 · both · B,,0.01238,True,experiments/impute_v1a/toy/tables/gates.csv
+006 (rerun under 006a),ridge beats plant mean · both · B,,0.1927,True,experiments/impute_v1a/toy/tables/gates.csv
+006 (rerun under 006a),gt >= ridge - 0.01 · A,,-7.405e-07,True,experiments/impute_v1a/toy/tables/gates.csv
+006 (rerun under 006a),gt >= ridge - 0.01 · B,,0.0004416,True,experiments/impute_v1a/toy/tables/gates.csv
+007 / 007a,ridge vs local_level (C50 nowcast) · both,,0.02539,True,experiments/sentinel_v1/toy/tables/gates.csv
+007 / 007a,ridge vs local_level (C50 nowcast),,4.067e-05,True,experiments/sentinel_v1/toy/tables/gates.csv
+008 as written,"ramp · frozen cov95 < 0.92 and S cov95 in [0.92, 0.98]",,"0.9233, 0.9459",False,experiments/sentinel_calib_v1/toy/adr008_step/gates.csv
+008 as written,noramp · S coverage inside both bands,,"0.8229, 0.9602",True,experiments/sentinel_calib_v1/toy/adr008_step/gates.csv
+008 as written,psent · gamma > 0 (every seed) and S+D dropped-plant cov95 closer to 0.95 than S,,"0, 0.9179, 0.9179",False,experiments/sentinel_calib_v1/toy/adr008_step/gates.csv
+008 + 008a,"ramp · frozen cov95 < 0.92 and S cov95 in [0.92, 0.98]",,"0.8859, 0.9308",True,experiments/sentinel_calib_v1/toy/tables/gates.csv
+008 + 008a,noramp · S coverage inside both bands,,"0.8229, 0.9602",True,experiments/sentinel_calib_v1/toy/tables/gates.csv
+008 + 008a,psent · gamma > 0 (every seed) and S+D dropped-plant cov95 closer to 0.95 than S,,"0.04539, 0.9591, 0.9179",True,experiments/sentinel_calib_v1/toy/tables/gates.csv
+009 A,(i) linear: |skill mlp vs lin_ridge_z| <= tol at every depth,,0.04849,False,experiments/lowdepth_v1/toy/tables/gates.csv
+009 A,(ii) nonlinear: skill > min at 1e5,,0.003244,False,experiments/lowdepth_v1/toy/tables/gates.csv
+010 as written,"shift · mean Delta(Sg+D) / Delta(S+D) <= 0.7, Sg+D pooled in both bands",,"0.7642, 0.81, 0.9512",False,experiments/sentinel_gcal_v1/toy/adr010_step/tables/gates.csv
+010 as written,"noshift · mean Delta(Sg+D) / Delta(S+D) <= 1.05, Sg+D pooled in both bands",,"0.8211, 0.8157, 0.9561",True,experiments/sentinel_gcal_v1/toy/adr010_step/tables/gates.csv
+010a,"shift · mean Delta(Sg+D) / Delta(S+D) <= 0.7, Sg+D pooled in both bands",,"0.7019, 0.8146, 0.9536",False,experiments/sentinel_gcal_v1/toy/tables/gates.csv
+010a,"noshift · mean Delta(Sg+D) / Delta(S+D) <= 1.05, Sg+D pooled in both bands",,"0.8379, 0.8204, 0.9596",True,experiments/sentinel_gcal_v1/toy/tables/gates.csv
+012 A,identity rel. error <= 1e-8,,2.494e-15,True,experiments/qc_decomp_v1/toy/tables/gates.csv
+012 A,"rho(d_par, |x|) >= 0.3",,0.3429,True,experiments/qc_decomp_v1/toy/tables/gates.csv
+012 A,"|rho(d_perp, |x|)| <= 0.1",,0.03762,True,experiments/qc_decomp_v1/toy/tables/gates.csv
+012 A,"|rho(f_hat (factor 0), x)| >= 0.6",,0.8416,True,experiments/qc_decomp_v1/toy/tables/gates.csv
