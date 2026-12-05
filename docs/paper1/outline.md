@@ -170,8 +170,13 @@ Task B, `ridge_combo`; source `experiments/sentinel_v1/real/tables/gates.csv` un
   `experiments/sentinel_v1/real/tables/gates.csv`.
 - **`S+D`.** 95% coverage 0.926–0.939 and 80% coverage 0.772–0.790, in band in 6/6. NLL changes by −0.0001 to
   −0.0006 nats/genus. Source: `experiments/sentinel_calib_v1/real/tables/gates.csv`.
-- **Limit: pooled calibration only.** 42–52% of genera are outside [0.92, 0.98]. Enterovirus coverage is
-  0.855 / 0.628. Source: `experiments/sentinel_calib_v1/real/decision_readout.md` (addendum).
+- **Limit: pooled calibration only.** Excluding P-random, 42–52% of genera are outside [0.92, 0.98]. Panel-virus
+  miscalibration depends on the campaign (`S+D`, 95% / 80%, P-random excluded):
+  - Enterovirus is 0.878 / 0.700 in 2024 but 0.976 / 0.885 in 2022-23.
+  - Betacoronavirus is 0.909 / 0.750 in 2022-23 but 0.989 / 0.903 in 2024.
+
+  Source: `experiments/sentinel_calib_v1/real/decision_readout.md` (addendum 2026-12-05). The earlier pooled
+  Enterovirus 0.855 is 91% P-random and is not cited. Fig 5c.
 - **Genus-level near miss** (supplement). EB `Sg+D` gives a toy ratio of 0.7019 against ≤ 0.70, so the real step
   was not run. Source: `experiments/sentinel_gcal_v1/toy/decision_readout.md`.
 

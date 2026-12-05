@@ -104,3 +104,36 @@ matters: Enterovirus intervals are too narrow, most others too wide.
 
 **Next step.** A genus-level recalibration (per-genus or per-tier conformal multipliers shrunk toward the pooled
 one) is a candidate for a separate ADR. The ADR-008 decision is unchanged.
+
+## Addendum (2026-12-05): the virus-panel table above is dominated by P-random
+
+The virus table in the 2026-12-04 addendum pools target cells over all datasets, scenarios and draws. P-random
+contributes 50 draws, so it supplies 58,810 of the 64,490 virus target cells (91%). The table therefore describes
+2024 P-random, not the panel in general. It is also inconsistent with the "42% / 52% of genera" statement just
+above it, which excludes P-random.
+
+The table above is kept unchanged. The per-campaign values below come from the same `tables/genus_*.csv` (`S+D`) and
+replace it for any citation.
+
+- Pooled cells exclude P-random, as in the 42% / 52% statement.
+- The per-scenario range takes P-random as the mean over its draws.
+
+| Genus | 2022-23 95% / 80% | 2024 95% / 80% | 95% range over scenarios, 2022-23 · 2024 |
+|---|---|---|---|
+| Enterovirus | 0.976 / 0.885 | 0.878 / 0.700 | 0.975–0.978 · 0.846–0.908 |
+| Mamastrovirus | 0.952 / 0.793 | 0.950 / 0.761 | 0.924–0.989 · 0.939–0.958 |
+| Sapovirus | 1.000 / 0.904 | 0.967 / 0.794 | 1.000 · 0.949–0.981 |
+| Norovirus | 0.981 / 0.837 | 0.972 / 0.839 | 0.978–0.983 · 0.963–0.990 |
+| Alphapolyomavirus | 0.962 / 0.827 | 0.961 / 0.883 | 0.950–0.978 · 0.950–0.975 |
+| Betacoronavirus | 0.909 / 0.750 | 0.989 / 0.903 | 0.899–0.916 · 0.981–1.000 |
+| Mastadenovirus | 0.938 / 0.788 | 0.975 / 0.925 | 0.916–0.966 · 0.962–0.989 |
+| Betapolyomavirus | 0.986 / 0.861 | 0.992 / 0.925 | 0.983–0.989 · 0.983–1.000 |
+| Rotavirus | 0.966 / 0.928 | 1.000 / 0.864 | 0.966 · 0.993–1.000 |
+| Bocaparvovirus | 0.971 / 0.798 | 0.997 / 0.933 | 0.966–0.978 · 0.993–1.000 |
+
+**Corrected reading.** Genus-level miscalibration is real, but its direction depends on the campaign:
+- Enterovirus is under-covered in 2024 only.
+- Betacoronavirus is under-covered in 2022-23 and over-covered in 2024.
+
+"Enterovirus intervals are too narrow, most others too wide" holds for 2024 only. The ADR-008 decision and the
+next-step note are unchanged. Figure: paper Fig 5c, `notebooks/paper1/B2_multisite_benchmarks.ipynb`.
