@@ -1,68 +1,91 @@
-# Paper 1 — Manuscript Blueprint, Narrative Takeaways, and Claim Provenance
+# Paper 1 — Manuscript Blueprint, Takeaways, and Claim Provenance
 
 > **Target venues:** *Nature Communications* / *Genome Biology* (Method + Predictability Bounds + Community Toolkit).
-> **Review checkpoint (2026-12-07):** This outline and its companion [figure_plan.md](figure_plan.md) fix the paper's
-> biological/surveillance narrative, 6-figure allocation, preregistered-vs-post-hoc boundaries, and exact table
-> provenance **before** redrawing figures or rewriting `paper1_manuscript_skeleton.tex`. Every cited number traces to a
-> committed CSV/readout in this repository (to be verified automatically by `scripts/audit_manuscript_numbers.py`).
+> **Review checkpoint (2026-12-07):** Prepared for Mark's review **before** redrawing final composite figures or
+> rewriting `paper1_manuscript_skeleton.tex`. Every cited number traces to a committed CSV/readout in this repository.
+
+---
+
+## Executive Brief for Mark (Half-Page Summary)
+
+- **One-sentence positioning:** Across three wastewater metagenomic cohorts (New Haven, Texas, and an independent
+  11-state WastewaterSCAN validation), we show that complex temporal/deep models add negligible accuracy over simple
+  baselines, introduce **`wwdl`**—a lightweight, calibrated framework & CLI for same-week cross-site borrowing, online
+  uncertainty calibration (`S+D`), and multivariate sample QC (`wwdl qc`)—and establish exact empirical bounds on what
+  replicates across networks and what does not.
+- **Six main figures in six lines:**
+  1. **Fig 1 (Framework & cohorts):** End-to-end `wwdl` workflow + CLI across 3 cohorts (NHV, TX, 11-state WWSCAN) and calibrate-then-deploy masks.
+  2. **Fig 2 (Why this design):** Single-site forecasting yields small or null gains over `SES` across all 3 cohorts (AR/AutoARIMA/TimesFM/Chronos never win); same-week linear borrowing (`ridge_combo`) beats single-site smoothing on every TX plant while deep `gt_impute` adds `≤ 0.15%`. Pairs with **Table 1 (Bounds)**.
+  3. **Fig 3 (National replication & portability):** Side-by-side TX and WWSCAN residual headroom ladders + WWSCAN B2a (`+10.55%`, 13/14 sites) confirm **3/3 structural gates replicate**, while a 10-run TX database bridge (`1.10×` weekly shift) shows cross-database numeric values are not directly portable.
+  4. **Fig 4 (Downstream 1 — Reduced sampling & `S+D` calibration; all preregistered):** TX reduced-sampling skill, `P-sentinel` vs 50 `P-random` (`26/50`), virus trajectories with `S+D` bands, `S+D` coverage recovery (`6/6`), and per-genus coverage limits (`post-hoc` MDE stays in Supplement S3; unequal `C50` 51.0% vs `P-sentinel` 57.8% budgets disclosed in text).
+  5. **Fig 5 (Downstream 2 — Unsupervised sample QC, `wwdl qc`):** Exact orthogonal Mahalanobis decomposition ($\delta_\parallel^2 + \delta_\perp^2$) across TX and WWSCAN (`descriptive B4`), flagging candidate normal-depth compositional anomalies alongside low-depth dropouts.
+  6. **Fig 6 (Downstream 3 — Operational viral fidelity & borrowing boundary):** Strictly unsampled `nowcast_only` viral fidelity (truth = full-sampling metagenomic panel, not clinical truth) pairing TX (`post-hoc`) with preregistered WWSCAN ADR-018 (**D1 primary trend FAIL**, both models `56.5–58.2%` near 50% chance; **D2 secondary AUROC PASS** `0.778 vs 0.745`, 9/10 viruses; raw `+1 SD` recall `3.88%`), next to TX (`post-hoc` bootstraps) vs WWSCAN (`B3 FAIL`) borrowing spectrum.
+- **Three decisions requested before drawing final figures:**
+  1. **Approve the 6-figure narrative & target venue framing** (*Nature Communications* / *Genome Biology*).
+  2. **Approve three targeted pre-figure experiments** that strengthen Figs 5–6 without changing any preregistered results:
+     - *(a) QC injection validation (Fig 5):* Inject synthetic compositional perturbations/contaminants into TX & WWSCAN panels to quantify `wwdl qc` precision/recall (upgrading "candidate anomalies" to validated detection).
+     - *(b) D1 noise-ceiling estimate (Fig 6a):* Estimate the irreducible half-weekly trend ceiling from read-resampling/adjacent-slot noise to distinguish "model failure" from "near-ceiling noise floor."
+     - *(c) `S+D` calibrated exceedance-probability alerting (Fig 6b):* Develop calibrated exceedance probabilities on TX, preregister via ADR-019 (with transparency note), and validate on WWSCAN to turn the `3.88%` raw-threshold recall failure into a working `wwdl` feature.
+  3. **Confirm `microbe-quant` attribution** (unified `wwdl` naming in prose; explicit origin credit in Methods & Code Availability; ADR-015 equivalence $\le 10^{-12}$; `third_party/` kept read-only).
 
 ---
 
 ## Working Title & Draft Abstract
 
-**Working title.** *Predictability geometry, calibrated cross-site reconstruction, and operational boundaries of
-wastewater metagenomic surveillance*
+**Working title.** *Simple cross-site borrowing captures the learnable signal in wastewater metagenomic surveillance*
 
-**Draft abstract (~195 words).**
-Wastewater metagenomics promises broad, pathogen-agnostic epidemic surveillance, yet fundamental questions remain
-unresolved: whether complex deep or foundation models extract nonlinear temporal dynamics from sewage time series,
-whether cross-site imputation can safely reduce sampling budgets, and which statistical properties generalize across
-independent surveillance networks. Across three cohorts—New Haven (single-site development), Texas (21 wastewater
-plants across two campaigns), and a preregistered national validation across 11 U.S. states (WastewaterSCAN, 14 sites,
-426 paired-end metagenomes)—we show that single-site temporal forecasting saturates near simple exponential smoothing,
-consistent with municipal sewage acting as a short-memory, continuously flushed mixed fluid. Learnable community-level
-signal instead splits cleanly into two components: linear same-week cross-site coupling (`+10.55%` MSE skill on 13/14
-national sites) and static, heavy-tailed, low-rank sample covariance (`+179` to `+442` nats per sample), with deep and
-conditional factor models adding `<= 0.15%` MSE or `<= 0.0005` nats/genus. Exploiting this geometry, we introduce
-`wwdl`, a lightweight calibrated framework and CLI for cross-site reconstruction, online conformal uncertainty
-recalibration (`S+D`), and unsupervised sample quality control (`wwdl qc`) that catches normal-depth compositional
-anomalies missed by read-depth filtering. Finally, preregistered external testing establishes four operational
-boundaries: cross-site structure replicates nationally while database reclassification (`1.10×` weekly variation) bars
-direct cross-pipeline numeric pooling; unsampled short-term viral trend direction remains near chance (`56.5–58.2%`)
-even as exceedance ranking improves (`AUROC 0.778 vs 0.745`, 9/10 viruses); raw point-estimate cutoffs severely
-under-alert under shrinkage (`3.9–19.1%` recall); and Texas excess viral borrowing over bacteria fails to replicate
+**Draft abstract (~175 words).**
+Wastewater metagenomics promises broad, pathogen-agnostic epidemic surveillance, yet it remains unclear whether deep
+or foundation models extract nonlinear temporal dynamics from sewage time series, how much accuracy cross-site
+imputation recovers under reduced sampling, and which statistical properties generalize across independent networks.
+Across three cohorts—New Haven (single-site development), Texas (21 wastewater plants across two campaigns), and a
+preregistered national validation across 11 U.S. states (WastewaterSCAN, 14 sites, 426 paired-end metagenomes)—we find
+that complex autoregressive, deep, and foundation models fail to outperform simple exponential smoothing at a single
+site, with gains over `SES` small or statistically indistinguishable from zero on multi-plant panels. In contrast, a
+seven-weight linear model borrowing same-week signal from other sites improves reconstruction on every Texas plant and
+replicates nationally (`+10.55%` MSE skill across 13/14 WastewaterSCAN sites), while static low-rank Student-$t$ sample
+covariance accounts for virtually all remaining joint structure (`+0.155` to `+0.253` nats/genus, with deep and
+conditional factor models adding `≤ 0.15%` MSE or `≤ 0.0005` nats/genus). Building on these bounds, we deliver **`wwdl`**,
+a lightweight toolkit and CLI providing calibrated cross-site reconstruction, parameter-free online conformal
+recalibration (`S+D`, restoring 80%/95% coverage in 6/6 scenarios), and orthogonal Mahalanobis sample QC (`wwdl qc`)
+that flags candidate compositional anomalies at normal sequencing depth. External testing also defines clear
+operational boundaries: cross-site structure replicates nationally even as database reclassification (`1.10×` weekly
+variation) prevents direct cross-pipeline numeric pooling, unsampled viral trend direction remains near chance despite
+modest exceedance-ranking gains (`AUROC 0.778`), and Texas excess viral borrowing over bacteria fails to replicate
 nationally.
 
 ---
 
-## 1. Four Core Takeaways (Biological, Ecological, and Surveillance Interpretation)
+## 1. Four Statistical and Surveillance Takeaways
 
-Rather than a benchmark catalog, the manuscript is structured around **four overarching insights** about urban
-wastewater microbiomes and genomic surveillance:
+Rather than a benchmark catalog, the manuscript is structured around **four statistical and surveillance takeaways**
+(mechanistic physical/ecological hypotheses are reserved strictly for the Discussion):
 
-1. **Urban sewage is a short-memory mixed fluid on weekly timescales—explaining why single-site deep and foundation
-   models hit a hard predictability ceiling (Fig 2, Table 1).**
-   Unlike host gut microbiomes or bioreactors with slow ecological succession, municipal wastewater is a short-residence,
-   continuously flushed population-scale aggregate dominated by stochastic mixing, catchment inflow, and sampling noise.
-   Across three independent cohorts (New Haven, Texas, and national WastewaterSCAN), single-site one-step forecasting
-   saturates near exponential smoothing (`SES` / 2-parameter `LocalLevelPLN`), while AR, AutoARIMA, TimesFM 3.0, and
-   Chronos add no gain.
-2. **Learnable multi-site metagenomic signal separates into a linear spatial-synchrony layer and a static, bursty
-   (heavy-tailed) low-rank sample layer (Figs 2–3, Table 1).**
+1. **Single-site temporal gains over simple smoothing are small or null across three cohorts, and complex temporal
+   models do not beat `SES` (Fig 2, Table 1).**
+   Across New Haven (development; `v1` vs `SES +4.65%`), Texas (`+1.0%` overall, driven by short 2024 series; `+0.03%`
+   in 2022–23), and national WastewaterSCAN (`+0.86%`, Holm `p = 0.15`), single-site forecasting yields at most modest
+   MSE improvements over `SES` (and loses on MAE), while AR, AutoARIMA, TimesFM 3.0, and Chronos fail to beat simple
+   smoothers. Possible physical mechanisms (such as short hydraulic residence times and stochastic catchment mixing) are
+   discussed strictly as untested hypotheses in the Discussion.
+2. **Learnable multi-site metagenomic signal separates into a linear spatial-borrowing layer and a static, heavy-tailed
+   low-rank sample covariance layer (Figs 2–3, Table 1).**
    Same-week linear borrowing (`ridge_combo`) outperforms single-site smoothing on every Texas plant (`10/10`, `21/21`)
    and replicates prospectively on `13/14` national WastewaterSCAN sites (`+10.55%`), whereas deep imputation
    (`gt_impute`) adds `<= 0.15%`. Virtually all remaining joint structure across 1,154–1,745 genera resides in static
-   low-rank Student-$t$ sample covariance (`+179 / +361 / +442` nats per sample), while cross-site conditional nonlinear
-   factors add `<= 0.0005` nats/genus (TX) and `7.9e-6` (WWSCAN). This empirical geometry explains why a compact,
-   interpretable framework (`wwdl`) already approaches the learnable information ceiling.
-3. **Background community covariance acts as an intrinsic, depth-independent quality sensor (`wwdl qc`, Fig 5).**
-   Exact orthogonal decomposition of each sample's residual Mahalanobis distance ($\delta_\parallel^2 + \delta_\perp^2$)
-   separates coherent multi-taxon shifts from genus-specific library sparsity across both Texas and WastewaterSCAN.
-   Sequencing depth is not the primary driver of global community anomalies (TX `ρ = 0.03–0.06`; WWSCAN 95% CI excludes
-   `|ρ| >= 0.25`), whereas within-site host/Eukaryota read shifts track coherent community perturbations ($\delta_\parallel^2$)
-   and zero fraction tracks taxon-specific noise ($\delta_\perp^2$). Routine depth QC misses severe normal-depth
-   compositional outliers (`BRSV_TX1` in TX; `CA_Los_Angeles 2026-02-12` in WWSCAN) that `wwdl qc` flags unsupervised.
-4. **Four empirical operating boundaries govern real-world genomic wastewater surveillance (Figs 3c, 4, 6).**
+   low-rank Student-$t$ sample covariance (`+0.155` to `+0.253` nats/genus across TX and WWSCAN), while cross-site
+   conditional nonlinear factors add `<= 0.0005` nats/genus (TX) and `7.9e-6` (WWSCAN). This empirical structure explains
+   why a compact, interpretable framework (`wwdl`) already approaches the learnable information ceiling.
+3. **Orthogonal low-rank covariance decomposition provides an unsupervised sample QC score not primarily driven by
+   sequencing depth (`wwdl qc`, Fig 5).**
+   Exact decomposition of each sample's residual Mahalanobis distance ($\delta_\parallel^2 + \delta_\perp^2$) separates
+   coherent multi-taxon shifts from genus-specific library sparsity across both Texas and WastewaterSCAN. Sequencing
+   depth is not the dominant driver of shared anomalies (TX `ρ = 0.03–0.06`; WWSCAN 95% CI `[−0.006, +0.243]` excludes
+   `|ρ| >= 0.25`), whereas within-site host/Eukaryota read shifts track $\delta_\parallel^2$ and zero fraction tracks
+   $\delta_\perp^2$. `wwdl qc` flags **candidate** normal-depth compositional anomalies (`BRSV_TX1` in TX;
+   `CA_Los_Angeles 2026-02-12` in WWSCAN) missed by read-depth thresholds alone (with synthetic perturbation validation
+   proposed prior to final figures to quantify precision and recall).
+4. **Four empirical operating boundaries govern genomic wastewater surveillance (Figs 3c, 4, 6).**
    - *Operational viral fidelity (strictly unsampled cells):* Spatial borrowing modestly improves relative exceedance
      ranking (`AUROC 0.778 vs 0.745`, 9/10 human viruses; secondary gate D2 pass), **but** short-term trend direction on
      unsampled half-week slots sits near random chance (`56.5–58.2%`, primary gate D1 fail), and raw `+1.0 SD` cutoffs
@@ -77,10 +100,12 @@ wastewater microbiomes and genomic surveillance:
      yet reclassifying 10 TX runs with an updated Kraken2/Bracken database shifts composition by **`1.10×` a routine
      weekly change** (union-genus `ρ = 0.511`, `78.2%` genus recall). Multi-network surveillance can transfer statistical
      architecture across cohorts, but cannot pool absolute abundances across unharmonized reference databases.
-   - *Taxonomic synchrony is not guaranteed to generalize:* Texas's excess borrowing of phages and other viruses over
-     abundance-matched bacteria (robust to `post-hoc` sample-level bootstraps in TX; Eukaryota withdrawn) **failed to
-     replicate** on the national winter WastewaterSCAN cohort (`B3 fail: −0.0060`), underscoring that single-region
-     ecological contrasts require external replication before generalization.
+   - *Taxonomic borrowing contrasts are confounded and did not generalize:* Texas's excess borrowing of phages and other
+     viruses over abundance-matched bacteria (robust to `post-hoc` sample-level bootstraps in TX; Eukaryota withdrawn)
+     **failed to replicate** on the national winter WastewaterSCAN cohort (`B3 fail: −0.0060`). Crucially, both TX and
+     WWSCAN use **Twist viral hybrid-capture enrichment**, placing probe-enriched viruses and unenriched off-target
+     bacteria on unequal measurement baselines alongside differences in geography, cadence, sequencing depth, and
+     database version.
 
 ---
 
@@ -97,11 +122,12 @@ wastewater microbiomes and genomic surveillance:
      CLI); three cohorts (New Haven development, TX 2022–23 & 2024 primary multi-site, WastewaterSCAN 11-state national
      validation); calibrate-then-deploy protocol. Explicit upfront note that cohorts differ simultaneously in rank,
      capture protocol, depth, cadence, and database (no causal cross-cohort attribution).
-   - **§2.2 Why `wwdl` is designed this way: short-memory single-site saturation and cross-site borrowing bounds
-     (Fig 2, Table 1).** Three-cohort single-site saturation (New Haven dev, TX external, WastewaterSCAN B1 external; AR,
-     AutoARIMA, TimesFM 3.0, Chronos fail to beat simple smoothers); same-week cross-site `ridge_combo` beats
-     single-site smoothing on `10/10` and `21/21` TX plants while deep `gt_impute` adds `<= 0.15%`. **Table 1 (Bounds)**
-     synthesizes why the lightweight design already approaches the learnable ceiling.
+   - **§2.2 Why `wwdl` is designed this way: single-site ceiling and cross-site borrowing bounds
+     (Fig 2, Table 1).** Three-cohort single-site evaluation (New Haven dev `+4.65%`, TX ext `+1.0%` overall / `+0.03%`
+     in 2022–23, WastewaterSCAN B1 ext `+0.86%` Holm `p = 0.15`; AR, AutoARIMA, TimesFM 3.0, Chronos never beat simple
+     smoothers); same-week cross-site `ridge_combo` beats single-site smoothing on `10/10` and `21/21` TX plants while
+     deep `gt_impute` adds `<= 0.15%`. **Table 1 (Bounds)** synthesizes why the lightweight design approaches the
+     learnable ceiling.
    - **§2.3 National structural replication and cross-database portability limits (Fig 3, Table 2).** Side-by-side TX and
      WastewaterSCAN residual headroom ladders (`indep → gauss_lr → t_lr → conditional`, `B2b/B2c` pass); WastewaterSCAN
      `B2a` per-site skill (`+10.55%`, 13/14 sites); paired with the 10-run TX pipeline bridge (Aitchison shift ratio
@@ -114,8 +140,9 @@ wastewater microbiomes and genomic surveillance:
      breadth (sites), not duration, governs MDE sensitivity.
    - **§2.5 Downstream 2 — Unsupervised sample quality control via orthogonal community decomposition (Fig 5).** Exact
      Mahalanobis split ($\delta_\parallel^2 + \delta_\perp^2$); TX and WastewaterSCAN (`descriptive B4`, CI excluding
-     `|ρ| >= 0.25`) covariate associations; dual-cohort normal-depth compositional outlier cases (`BRSV_TX1` and
-     `CA_Los_Angeles 2026-02-12`) alongside low-depth dropouts; leak-free `wwdl qc` CLI workflow.
+     `|ρ| >= 0.25`) covariate associations; dual-cohort candidate normal-depth compositional anomalies (`BRSV_TX1` and
+     `CA_Los_Angeles 2026-02-12`) alongside low-depth dropouts; leak-free `wwdl qc` CLI workflow (plus optional
+     pre-figure synthetic perturbation injection benchmark to quantify precision/recall).
    - **§2.6 Downstream 3 — Operational viral surveillance fidelity and the cross-cohort borrowing boundary (Fig 6,
      Table 3).** Explicit non-circular ground-truth definition (full-sampling metagenomic panel = operational fidelity,
      not clinical truth; strictly hidden `nowcast_only` primary view). TX exploratory baseline paired with preregistered
@@ -126,8 +153,12 @@ wastewater microbiomes and genomic surveillance:
      B3 fail`) borrowing spectrum, noting positive absolute human-virus borrowing on WWSCAN (`0.122`) strictly as
      `descriptive`.
 3. **Discussion**
-   - Physical/ecological synthesis of the four takeaways and guidance for public-health surveillance deployments.
-   - Explicit limitations: non-clinical reference truth (clinical/ddPCR linkage deferred to follow-up/revision), 10.5-week
+   - Synthesis of the four statistical/surveillance takeaways, plus clearly labeled **untested mechanistic hypotheses**
+     for why single-site predictability is limited (short municipal hydraulic residence time, rainfall/inflow dilution,
+     and stochastic catchment mixing compared with slower-turnover ecological systems) and why viral hybrid-capture
+     enrichment places enriched viruses and unenriched background bacteria on unequal baselines.
+   - Explicit limitations: non-clinical reference truth (clinical/ddPCR linkage deferred to follow-up/revision), lack of
+     ground-truth lab-failure labels for QC flags unless supplemented by synthetic perturbation validation, 10.5-week
      winter national window with 9 single-site states, pooled-only calibration, 2024 point-weight staleness (`2.1–5.4%`),
      and unharmonized taxonomic databases.
    - Why a count-layer model is kept outside `ridge_combo` (TX reporting floor `>= 10`, high median panel counts ~170,
@@ -318,7 +349,7 @@ wastewater microbiomes and genomic surveillance:
   - Source: `experiments/wwscan_decision_v1/tables/{gates,deploy_summary,plant_decision_metrics,network_decision_metrics,per_virus_decision_metrics}.csv`.
 - **Taxonomic borrowing-spectrum boundary (TX vs WastewaterSCAN side-by-side):**
   - **TX (`synchrony_v1` + `post-hoc` sample-level bootstraps, ADR-016 C):** At equal abundance, `Phage` (`+0.075 / +0.087`) and `Other virus` (`+0.099 / +0.069`) exceed Bacteria across `genus`, `plant`, `week_block` ($b=2$), and `two_way` bootstraps in both campaigns (`Human-virus panel` passes all 4 in 2024: `+0.079`, `two_way` `[+0.021, +0.135]`). `Eukaryota` fails sample-level inference (`2022-23` `plant` `[−0.008, +0.078]`) and is excluded from robust claims. Source: `experiments/synchrony_boot_v1/tables/stratified_boot.csv`.
-  - **WastewaterSCAN (`preregistered B3` — FAIL):** Pooled `All virus` ($n = 159$) shows **no excess borrowing over Bacteria** (`−0.0060`, `plant` CI `[−0.0257, +0.0139]`, `two_way` `[−0.0281, +0.0156]`; `Phage −0.0020`, `Other virus −0.0125`, `Human-virus panel −0.0080`). Descriptively (**not a preregistered test**), human viruses still achieve positive absolute borrowing in WWSCAN (mean $b = 0.122$, led by `Rotavirus 0.209`, `Sapovirus 0.152`, `Betacoronavirus 0.150`), comparable to Bacteria (`0.108` overall, `0.130` in tier 4). Because cohort, cadence, depth, and database shift (`1.10×`) differ simultaneously, TX viral excess over Bacteria is reported strictly as a **single-source, externally unreplicated finding**. Source: `experiments/wwscan_val_v1/tables/{gates,b3_borrowing_boot,b3_genus}.csv`.
+  - **WastewaterSCAN (`preregistered B3` — FAIL):** Pooled `All virus` ($n = 159$) shows **no excess borrowing over Bacteria** (`−0.0060`, `plant` CI `[−0.0257, +0.0139]`, `two_way` `[−0.0281, +0.0156]`; `Phage −0.0020`, `Other virus −0.0125`, `Human-virus panel −0.0080`). Descriptively (**not a preregistered test**), human viruses still achieve positive absolute borrowing in WWSCAN (mean $b = 0.122$, led by `Rotavirus 0.209`, `Sapovirus 0.152`, `Betacoronavirus 0.150`), comparable to Bacteria (`0.108` overall, `0.130` in tier 4). Because **Twist viral hybrid-capture enrichment** places probe-enriched viruses and unenriched off-target bacteria on unequal baselines, and cohort, cadence, sequencing depth, and database shift (`1.10×`) all differ simultaneously between TX and WWSCAN, TX viral excess over Bacteria is reported strictly as a **single-source, externally unreplicated finding**. Source: `experiments/wwscan_val_v1/tables/{gates,b3_borrowing_boot,b3_genus}.csv`.
 
 ---
 
