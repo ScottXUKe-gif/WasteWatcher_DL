@@ -14,7 +14,7 @@ reports/
 .hf_cache/
 experiments/*/slurm-*.out
 data/external/ena_survey/*.tsv
-experiments/**/predictions/*.npz
+experiments/**/predictions/
 experiments/**/slurm-*.out
 # vendored microbe-quant (ADR-013): its own env and outputs stay local
 .venv-mq/

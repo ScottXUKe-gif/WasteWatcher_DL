@@ -1,0 +1,64 @@
+file,column,pln_rows,cls,n,max_abs,max_rel,nan_mismatch,passes
+NH paired_vs_v1,MSE_reduction_pct,False,1,182,8.526512829121202e-14,1.3820674197437044e-13,0,1.0
+NH paired_vs_v1,MSE_reduction_pct,True,2,13,9.379164112033322e-13,2.0010731247448645e-13,0,
+NH paired_vs_v1,MSE_date_wins,False,1,182,0.0,0.0,0,1.0
+NH paired_vs_v1,MSE_date_wins,True,2,13,0.0,0.0,0,
+NH paired_vs_v1,MSE_diff_ci_low,False,3,182,2.4424906541753444e-15,1.9258931219203082e-12,0,1.0
+NH paired_vs_v1,MSE_diff_ci_low,True,2,13,7.199969787041738e-15,3.5170327696226333e-12,0,
+NH paired_vs_v1,MSE_diff_ci_high,False,3,182,5.551115123125783e-15,6.422685145001725e-14,0,1.0
+NH paired_vs_v1,MSE_diff_ci_high,True,2,13,8.298917109073045e-15,4.2335755685322826e-13,0,
+NH paired_vs_v1,MAE_reduction_pct,False,1,182,1.3855583347321954e-13,3.4299411856326806e-13,0,1.0
+NH paired_vs_v1,MAE_reduction_pct,True,2,13,9.556799795973347e-13,2.0762555729594212e-13,0,
+NH paired_vs_v1,MAE_date_wins,False,1,182,0.0,0.0,0,1.0
+NH paired_vs_v1,MAE_date_wins,True,2,13,0.0,0.0,0,
+NH paired_vs_v1,MAE_diff_ci_low,False,3,182,2.6922908347160046e-15,7.981344611872049e-13,0,1.0
+NH paired_vs_v1,MAE_diff_ci_low,True,2,13,6.100155103272442e-15,2.3116635822695103e-12,0,
+NH paired_vs_v1,MAE_diff_ci_high,False,3,182,2.609024107869118e-15,6.732468577524137e-13,0,1.0
+NH paired_vs_v1,MAE_diff_ci_high,True,2,13,9.499345754448996e-15,1.789327589835659e-13,0,
+NH paired_vs_v1,n_units,False,1,182,0.0,0.0,0,1.0
+NH paired_vs_v1,n_units,True,2,13,0.0,0.0,0,
+NH scores,MSE,False,1,195,3.9968028886505635e-15,1.941042660357687e-15,0,1.0
+NH scores,MSE,True,2,13,7.993605777301127e-15,1.017337598072498e-14,0,
+NH scores,MAE,False,1,195,2.886579864025407e-15,2.49600853956342e-15,0,1.0
+NH scores,MAE,True,2,13,6.8833827526759706e-15,1.0503163113205154e-14,0,
+NH scores,mean_date_RMSE,False,1,195,1.5543122344752192e-15,1.1672406516071198e-15,0,1.0
+NH scores,mean_date_RMSE,True,2,13,3.9968028886505635e-15,5.0127492907690615e-15,0,
+NH scores,worst_date_RMSE,False,1,195,2.6645352591003757e-15,1.3744079593934355e-15,0,1.0
+NH scores,worst_date_RMSE,True,2,13,1.9984014443252818e-15,1.243564978501303e-15,0,
+NH scores,n_units,False,1,195,0.0,0.0,0,1.0
+NH scores,n_units,True,2,13,0.0,0.0,0,
+NH unit_tiers,tier,False,1,14229,0.0,,0,1.0
+TX v1_vs_comparators,reduction,False,1,42,4.0245584642661925e-16,3.826158992262764e-14,0,1.0
+TX v1_vs_comparators,reduction,True,2,3,1.4998852854164468e-15,1.262251022428583e-12,0,
+TX v1_vs_comparators,ci_low,False,3,42,4.0245584642661925e-16,9.602092181447497e-14,0,1.0
+TX v1_vs_comparators,ci_low,True,2,3,1.5994150448506161e-15,7.138203453086467e-14,0,
+TX v1_vs_comparators,ci_high,False,3,42,2.983724378680108e-16,1.312763926423015e-14,0,1.0
+TX v1_vs_comparators,ci_high,True,2,3,1.3010426069826053e-15,4.482161159381939e-13,0,
+TX v1_vs_comparators,p_one_sided,False,3,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,p_one_sided,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,clusters_won,False,1,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,clusters_won,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,clusters,False,1,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,clusters,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,mae_reduction,False,1,42,4.998172015158175e-16,6.959594706335062e-13,0,1.0
+TX v1_vs_comparators,mae_reduction,True,2,3,1.2004286453759505e-15,2.2159424043837464e-13,0,
+TX v1_vs_comparators,primary,False,1,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,primary,True,2,3,0.0,0.0,0,
+TX v1_vs_comparators,p_holm,False,3,42,0.0,0.0,0,1.0
+TX v1_vs_comparators,p_holm,True,2,3,0.0,0.0,0,
+TX per_series_errors,mse,False,1,420,3.1086244689504383e-15,1.7059299485203968e-15,0,1.0
+TX per_series_errors,mse,True,2,28,5.329070518200751e-15,2.8388802453354162e-15,0,
+TX per_series_errors,mae,False,1,420,8.881784197001252e-16,8.44756539939768e-16,0,1.0
+TX per_series_errors,mae,True,2,28,1.6653345369377348e-15,2.162794756167005e-15,0,
+TX tier_reduction,Projected Taxon AR,False,1,6,2.983724378680108e-16,5.2680632754269134e-15,0,1.0
+TX tier_reduction,Nested history mean,False,1,6,3.0010716134398763e-16,4.1102131117046484e-14,0,1.0
+TX tier_reduction,SES,False,1,6,1.9992688060632702e-16,7.607935762559044e-14,0,1.0
+TX tier_reduction,Two-way blend,False,1,6,3.0010716134398763e-16,4.9319478577533965e-14,0,1.0
+TX tier_reduction,PLN local level,False,2,6,1.1999949645069563e-15,5.438910456549461e-13,0,
+TX series,plant,False,1,28,0.0,,0,1.0
+TX series,campaign,False,1,28,0.0,,0,1.0
+TX series,city,False,1,28,0.0,,0,1.0
+TX series,dates,False,1,28,0.0,0.0,0,1.0
+TX series,targets,False,1,28,0.0,0.0,0,1.0
+TX series,reference_units,False,1,28,0.0,0.0,0,1.0
+TX series,pseudocount,False,1,28,0.0,0.0,0,1.0

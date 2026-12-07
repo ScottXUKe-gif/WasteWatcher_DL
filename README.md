@@ -6,10 +6,10 @@ past, the same week at other plants, and calibrated uncertainty under reduced sa
 The repository holds the code, preregistrations, results and notebooks of paper 1. Draft outline, with the source
 of every number: `docs/paper1/outline.md`.
 
-| Module | Question | Code | Data |
+| Scope | Question | Code | Data |
 |---|---|---|---|
-| **A** — single-site forecasting | Does a plant's own past predict next week beyond smoothing? | `third_party/microbe_quant/`, the microbe-quant core vendored read-only at `23bdd4b` (ADR-013) | New Haven (development), 28 Texas plant series (external) |
-| **B** — cross-site reconstruction | Do other plants' same-week samples reconstruct an unsampled plant-week? With what calibrated uncertainty? | `src/wwdl/` | Texas plant panels, 2022-23 (10 plants) and 2024 (21 plants) |
+| **Single-site forecasting** | Does a plant's own past predict next week beyond smoothing? | `src/wwdl/single_site/` (ADR-015; native `LocalLevelPLN`, 4-way shrinkage ensemble, classical comparators) | New Haven (development), 28 Texas plant series (external) |
+| **Multi-site reconstruction & QC** | Do other plants' same-week samples reconstruct an unsampled plant-week, with calibrated uncertainty and sample QC? | `src/wwdl/` | Texas plant panels, 2022-23 (10 plants) and 2024 (21 plants) |
 
 ## Rules and decisions
 
@@ -33,8 +33,9 @@ and are gitignored.
 |---|---|---|---|
 | `baseline_v1` | 001 | New Haven baselines | `01_baseline_v1` |
 | `baseline_v2` | 002 | TX: no pooled, cross-plant or foundation model beats EWMA | `03_baseline_v2` |
-| `mq_reference` | 013 | Module A frozen outputs (New Haven `9748cfa`, TX `23bdd4b`), see `PROVENANCE.md` | — |
-| `mq_repro_v1` | 013 | The vendored core reproduces `mq_reference` (max diff 1.1e-14) | `14_mq_reproduction` |
+| `single_site_v1` | 015 | Native `wwdl.single_site` reproduction of New Haven + TX (max diff 9.6e-13, single env) | — |
+| `mq_reference` | 013 | Archived provenance reference outputs (incl. frozen AutoARIMA / TimesFM 3.0) | — |
+| `mq_repro_v1` | 013 | Legacy vendored provenance check (superseded for execution by `single_site_v1`, ADR-015) | `14_mq_reproduction` |
 | `v1_tx_validation` | 005 | First TX validation run of the frozen v1 (kept as record) | removed; now `14_mq_reproduction` |
 | `impute_v1a` | 006 / 006a | Module B point model: `ridge_combo` vs `local_level`; deep model ≤ 0.15% headroom | `06_impute_v1a` |
 | `headroom_v3` | exploratory, no gate | Residual structure: static, heavy-tailed, low-rank | `07_headroom_probe` |
@@ -67,23 +68,20 @@ data/bin/                 download scripts and data README (data/raw/ is not in 
 envs/mq-requirements.txt  pins for the Module A environment
 ```
 
-## Environments
+## Environment
 
-Two Python environments. Only CSV files cross between them.
-
-| Environment | Python | Used for |
-|---|---|---|
-| `wwdl` (conda, `pip install -e .`) | 3.10 | `src/wwdl`, scripts, notebooks, tests |
-| `.venv-mq` (gitignored) | 3.12.3 | the vendored microbe-quant stages |
+All native single-site (`src/wwdl/single_site/`) and multi-site (`src/wwdl/`) experiments run in one Python 3.10 environment (`wwdl`, `pip install -e .`).
 
 ```bash
-# Module B
 pip install -e . && pytest
-
-# Module A environment (once)
-python3.12 -m venv .venv-mq && .venv-mq/bin/pip install -r envs/mq-requirements.txt
-PYTHONPATH=$PWD/third_party/microbe_quant/src .venv-mq/bin/python -m pytest third_party/microbe_quant/tests
 ```
+
+**Single-site reproduction (`ADR-015`).**
+```bash
+python scripts/run_single_site.py --config experiments/single_site_v1/config.yaml --only all
+python scripts/check_single_site_parity.py --new experiments/single_site_v1/tables --out experiments/single_site_v1/tables
+```
+(Legacy read-only provenance archive in `third_party/microbe_quant/` and `.venv-mq` is retained only for historical SHA-256 audit per ADR-013; AutoARIMA and TimesFM 3.0 are frozen external benchmarks archived in `experiments/mq_reference/tables/new_haven/`.)
 
 ## Reproducing
 

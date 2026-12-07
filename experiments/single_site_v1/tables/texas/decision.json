@@ -1,0 +1,11 @@
+{
+ "validated": true,
+ "required": [
+  "Projected Taxon AR",
+  "Nested history mean",
+  "SES"
+ ],
+ "alpha": 0.05,
+ "series": 28,
+ "targets": 247
+}
