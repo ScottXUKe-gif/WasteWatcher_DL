@@ -144,22 +144,125 @@ wastewater microbiomes and genomic surveillance:
 
 ---
 
-## 3. Main Figures (6) and Main Tables (3)
+## 3. Main Tables (Embedded Full Drafts) & Main Figures (Embedded Previews)
 
-| Fig | Section & Narrative Role | Panels & Core Content | Epistemic Badges & Boundaries |
-|---|---|---|---|
-| **Fig 1** | **Framework & cohorts** | **a** `wwdl` end-to-end schematic & CLI (`wwdl forecast`, `wwdl qc`); **b** 3 cohorts: New Haven (42 samples, 25 targets), TX (`10 × 40` / `21 × 22`), WastewaterSCAN (11 states, 14 sites × 22 half-week slots, 426 runs); **c** calibrate-then-deploy timeline & 4 visibility masks | Cross-cohort differences declared up front; no causal attribution |
-| **Fig 2** | **Why this design** | **a** 3-cohort single-site MSE saturation (NHV dev, TX ext, **WWSCAN B1 ext**); **b** abundance-tier ladder (+ MAE contrast); **c** TX `baseline_v2` AR/Chronos failure; **d** TX cross-site `local_level` → `ridge_combo` (10/10, 21/21) → `gt_impute` (≤ 0.15%) | NHV/TX single-site read exclusively from `mq_reference/tables/` (parity $\le 10^{-12}$ with `wwdl.single_site`); pairs with **Table 1** |
-| **Fig 3** | **External reliability & portability** | **a** Side-by-side residual headroom ladder (**TX 2022–23, TX 2024, WWSCAN B2b/B2c**); **b** WWSCAN **B2a** per-site Task B skill (`+10.55%`, 13/14 sites); **c** 10-run TX pipeline bridge (Aitchison shift ratio `1.10`, union `ρ = 0.511`, recall `78.2%`) | Paired claim: **structure replicates (3/3 B2 gates pass), cross-database numeric values are not directly portable** |
-| **Fig 4** | **Downstream 1: Reduced sampling & `S+D` calibration** | **a** TX `sentinel_v1` skill (6 scenarios) + **preregistered `P-sentinel` vs 50 `P-random` strip** (26/50); **b** representative virus trajectories (`HOU B9`, 4 viruses) with `S+D` bands; **c** `S+D` coverage recovery (`6/6`); **d** per-genus & virus 95% coverage heterogeneity limit | All 4 main panels **preregistered**; unequal budgets (`51.0%` vs `57.8%`, `target_only` `0.875`) in main text; `post-hoc` MDE curves in **Supplement S3** |
-| **Fig 5** | **Downstream 2: Unsupervised sample QC (`wwdl qc`)** | **a** Within-site covariate association forest ($\delta_\parallel^2$, $\delta_\perp^2$): TX + WWSCAN (**`descriptive` B4**); **b** dual-cohort flagged profiles: 3 TX cases + **WWSCAN normal-depth outlier (`CA_Los_Angeles 2026-02-12`)** | WWSCAN B4 badged **`descriptive`**; depth wording strictly "95% CI excludes $|\rho| \ge 0.25$" |
-| **Fig 6** | **Downstream 3: Operational viral fidelity & borrowing boundary** | **a–b (Left)** Strictly unsampled `nowcast_only` viral fidelity (`C50`, 10 human viruses): TX (`post-hoc`) + **WWSCAN preregistered ADR-018** (**headline: primary D1 fail, both models `56.5–58.2%` near 50% chance**; **secondary:** D2 AUROC `0.778 vs 0.745`, 9/10 viruses + replicated raw-threshold recall limit `3.88%`); **c (Right)** TX (`post-hoc` sample bootstraps, Eukaryota dropped) vs **WWSCAN `preregistered B3 FAIL`** side-by-side | Truth explicitly defined as **full-sampling metagenomic panel** (not clinical truth); TX bootstraps badged **`post-hoc`**; WWSCAN positive human-virus borrowing (`0.122`) badged **`descriptive`** |
+### Table 1 — Predictability and structure bounds across cohorts
 
-| Table | Content | Source files |
-|---|---|---|
-| **Table 1** | **Predictability & structure bounds**: 3-cohort single-site ceiling, linear cross-site gain, deep-model bound (`<= 0.15%`), static low-rank $t$ vs conditional factor headroom (TX + WWSCAN), point-weight staleness bound (`<= 1.3%` / `2.1–5.4%`), genus-calibration oracle floor | `mq_reference/tables/`, `wwscan_val_v1/tables/b1_*`, `impute_v1a/real/tables/gates.csv`, `headroom_v3/tables/ladder.csv`, `wwscan_val_v1/tables/gates.csv`, `sentinel_online_v1/real/step0_readout.md`, `sentinel_gcal_v1/toy/tables/diag_oracle_floor.csv` |
-| **Table 2** | **Cross-cohort single-site & structural replication summary**: New Haven (dev), TX (2022–23, 2024), WastewaterSCAN (B1, B2a/b/c, B3, TX bridge) | `mq_reference/tables/` (parity $\le 10^{-12}$ with `wwdl.single_site`, ADR-015), `impute_v1a/real/tables/gates.csv`, `headroom_v3/tables/ladder.csv`, `wwscan_val_v1/tables/gates.csv`, `wwscan_val_v1/tx_bridge/tables/bridge_summary.csv` |
-| **Table 3** | **Operational deployment, calibration & viral fidelity summary**: TX `sentinel_v1` / `sentinel_calib_v1` / `sentinel_power_v1` (`target_only`) + `decision_metrics_v1` (`post-hoc`) + WWSCAN `wwscan_decision_v1` (preregistered ADR-018 D1/D2) | `sentinel_v1/real/tables/gates.csv`, `sentinel_calib_v1/real/tables/gates.csv`, `sentinel_power_v1/tables/target_only_comparison.csv`, `decision_metrics_v1/tables/plant_decision_metrics.csv`, `wwscan_decision_v1/tables/gates.csv` |
+| Information / Modeling Layer | Quantitative Bound or Gain | Scope & Interpretation | Committed Source |
+|---|---:|---|---|
+| **Single-site temporal ceiling (New Haven, dev)** | `v1` vs `SES`: **+4.65%** MSE (`TimesFM 3.0 +6.57%`, `AutoARIMA +17.90%`, `PLN +0.87%`) | Development set (25 targets); `v1` loses to `TimesFM 3.0` on MAE (`−3.3%`) | `experiments/mq_reference/tables/new_haven/paired_vs_v1.csv` |
+| **Single-site temporal ceiling (Texas, ext.)** | `v1` vs `SES`: **+1.0%** `[+0.1, +1.8]` (`+0.03%` in 2022–23); `v1` vs `PLN`: `−0.7% [−1.7, +0.6]` | 28 series, 247 targets; `v1` loses to `SES`/`PLN` on MAE (`−1.0%`/`−1.1%`); `baseline_v2` AR & Chronos-2 ≤ 0 | `experiments/mq_reference/tables/texas/v1_vs_comparators.csv`, `experiments/baseline_v2/tables/decision.csv` |
+| **Single-site temporal ceiling (WWSCAN B1, ext.)** | `v1` vs `SES`: **+0.86%** `[−0.66, +2.33]` (Holm `p = 0.15`); `PLN` vs `SES`: `−1.82% [−5.07, +1.30]` | 14 national sites; single-site forecasting saturates near `SES` across all 3 cohorts | `experiments/wwscan_val_v1/tables/b1_single_site_comparisons.csv` |
+| **Same-week linear cross-site borrowing (`ridge_combo`)** | TX Task B: **+16.8% / +13.6%** (10/10, 21/21 plants); WWSCAN B2a: **+10.55%** `[+7.09, +14.0]` (13/14 sites) | Primary learnable signal; replicates prospectively across 11 U.S. states | `experiments/impute_v1a/real/tables/gates.csv`, `experiments/wwscan_val_v1/tables/gates.csv` |
+| **Deep nonlinear imputation (`gt_impute` over `ridge_combo`)** | **≤ 0.15%** MSE gain | Negligible gain over 7-weight linear borrowing | `experiments/impute_v1a/real/tables/gates.csv` |
+| **Static low-rank Student-$t$ residual covariance (`t_lr`)** | TX Task B: **+0.155 / +0.244** nats/genus (≈ 179 / 361 nats/slot); WWSCAN B2b: **+0.2533** nats/genus (≈ 442 nats/slot) | Nearly all joint multi-taxon structure is static, low-rank, and heavy-tailed | `experiments/headroom_v3/tables/ladder.csv`, `experiments/wwscan_val_v1/tables/b2_headroom_ladder.csv` |
+| **Cross-site conditional nonlinear factors (over `t_lr`)** | TX: **≤ 0.0005** nats/genus (≤ 0.6–0.7 nats/slot); WWSCAN B2c: **+0.000008** nats/genus | Remaining cross-site nonlinear/conditional headroom is effectively zero | `experiments/headroom_v3/tables/ladder.csv`, `experiments/wwscan_val_v1/tables/gates.csv` |
+| **Point-model weight staleness (oracle refit of 7 weights)** | TX 2022–23: **≤ 1.3%**; TX 2024: **2.1–5.4%** CLR MSE (6–8% in second half) | Upper bound on gains from online re-fitting of point weights | `experiments/sentinel_online_v1/real/step0_readout.md` |
+| **Genus-level uncertainty recalibration (oracle $\tau$)** | Toy $\Delta$ ratio **0.53** (EB `Sg+D` missed gate: `0.7019` vs `≤ 0.70`) | Pooled `S+D` fixes global drift; per-genus calibration remains open | `experiments/sentinel_gcal_v1/toy/tables/diag_oracle_floor.csv` |
+
+---
+
+### Table 2 — Cross-cohort single-site, structural replication, and portability summary
+
+| Cohort / Validation Step | Design & Size | Key Metric | Observed Value (95% CI) | Status / Scope | Committed Source |
+|---|---|---|---:|---|---|
+| **New Haven** (dev) | 1 site, 42 samples, 25 targets | `v1` vs `SES` / `TimesFM 3.0` MSE | **+4.65%** / **+6.57%** | Development benchmark (`mq_reference`; ADR-015 parity $\le 10^{-12}$) | `experiments/mq_reference/tables/new_haven/paired_vs_v1.csv` |
+| **Texas** (primary) | 21 plants (10 in 22–23; 21 in 24), 1,154 / 1,478 genera | `ridge_combo` Task B skill; `t_lr` NLL gain; cond. gain | **+16.8% / +13.6%**; **+0.155 / +0.244**; **≤ 0.0005** | Primary multi-site cohort (`10/10`, `21/21` plants) | `experiments/impute_v1a/real/tables/gates.csv`, `experiments/headroom_v3/tables/ladder.csv` |
+| **WWSCAN B1** (ext. single-site) | 14 sites (11 states), 27–33 raw dates/site | `v1` vs `SES` / `Proj. AR` MSE | **+0.86%** `[−0.66, +2.33]` / **+3.86%** `[+2.87, +5.03]` | External single-site saturation (Holm `p = 0.15` vs `SES`) | `experiments/wwscan_val_v1/tables/b1_single_site_comparisons.csv` |
+| **WWSCAN B2a** (ext. borrowing) | 14 sites × 22 half-week slots, 1,745 genera | `ridge_combo` vs `local_level` Task B skill | **+10.55%** `[+7.09, +14.0]` (**13/14 sites**) | **Preregistered PASS** (ADR-017a) | `experiments/wwscan_val_v1/tables/gates.csv` |
+| **WWSCAN B2b** (ext. residual) | 14 sites × 22 slots, 1,745 genera | `t_lr` NLL gain over `indep` | **+0.2533** nats/genus (`≈ 442` nats/slot) | **Preregistered PASS** (ADR-017a) | `experiments/wwscan_val_v1/tables/gates.csv` |
+| **WWSCAN B2c** (ext. headroom) | 14 sites × 22 slots, 1,745 genera | Best conditional factor gain over `t_lr` | **+0.000008** nats/genus | **Preregistered PASS** (ADR-017a) | `experiments/wwscan_val_v1/tables/gates.csv` |
+| **WWSCAN B3** (ext. virus excess) | 159 viral genera vs Bacteria (quintile-matched) | Pooled `All virus` $\Delta$ borrowing (`plant` CI) | **−0.0060** `[−0.0257, +0.0139]` | **Preregistered FAIL** (TX viral excess unreplicated) | `experiments/wwscan_val_v1/tables/gates.csv` |
+| **TX 10-run Bridge** (portability) | 10 TX runs reprocessed via `k2_standard_20240904` | Genus recall / union $\rho$ / shared $\rho$ / Aitchison shift ratio | **78.2%** / **0.511** / **0.822** / **1.10** (`6/10 > 1.0`) | **Did not meet `< 1.0` benchmark** → structural replication only, not numeric portability | `experiments/wwscan_val_v1/tx_bridge/tables/bridge_summary.csv` |
+
+---
+
+### Table 3 — Operational deployment, uncertainty calibration, and viral surveillance fidelity
+
+| Downstream Task | Cohort & Scenario | Metric & View | Observed Value (95% CI) | Status / Key Boundary | Committed Source |
+|---|---|---|---:|---|---|
+| **Reduced-sampling borrowing** | TX `sentinel_v1` (6 scenarios, Task B) | `ridge_combo` skill vs `local_level` | **+6.9% to +9.5%** (4/6 pass); 2024 `C50` `+4.7%` `[−0.9, +9.9]` | Passes 4/6; `P-sentinel / P-random = 0.977` (`26/50`) | `experiments/sentinel_v1/real/tables/gates.csv` |
+| **Cadence vs site dropping** | TX 2024 `C50` vs `P-sentinel` | MSE ratio: `full_window` vs `target_only` | **0.772** `[0.534, 1.345]` vs **0.875** `[0.644, 1.187]` | `post-hoc`: unequal hidden budgets (`51.0%` vs `57.8%`) account for ~half of log gap; inconclusive | `experiments/sentinel_power_v1/tables/target_only_comparison.csv` |
+| **Online calibration (`S+D`)** | TX `sentinel_calib_v1` (6 scenarios) | 95% / 80% pooled coverage (`frozen` → `S+D`) | `0.889–0.925` → **0.926–0.939** / **0.772–0.790** | **Preregistered PASS 6/6**; limit: `42–52%` of genera outside `[0.92, 0.98]` | `experiments/sentinel_calib_v1/real/tables/gates.csv` |
+| **Operational viral fidelity (TX)** | TX `C50` (`nowcast_only`, 10 human viruses) | Trend acc. / exceedance AUROC / raw `+1 SD` recall | **61.7–66.0%** / **0.760–0.836** / **19.1%** (2024) | `post-hoc` exploratory; beats `local_level` in `12/12` cells; raw threshold under-alerts | `experiments/decision_metrics_v1/tables/plant_decision_metrics.csv` |
+| **Operational viral fidelity (WWSCAN D1)** | WWSCAN `C50` (`nowcast_only`, `n = 840`) | Causal 3-slot trend acc. (`ridge_combo` vs `local_level`) | **58.21%** vs `56.55%` (**+1.67 pp** `[−1.90, +5.60]`) | **Preregistered PRIMARY FAIL** (ADR-018); both models near 50% random chance | `experiments/wwscan_decision_v1/tables/gates.csv` |
+| **Operational viral fidelity (WWSCAN D2)** | WWSCAN `C50` (`nowcast_only`, `129` pos / `14` sites) | Exceedance (`z > 1.0`) AUROC / raw `+1 SD` recall | **0.7783** vs `0.7449` (**+0.0334** `[+0.0088, +0.0588]`) / **3.88%** | **Preregistered SECONDARY PASS** (`9/10` viruses improved); shrinkage under-alerting replicates | `experiments/wwscan_decision_v1/tables/gates.csv`, `plant_decision_metrics.csv` |
+
+---
+
+### Embedded Main-Figure Previews (6 Figures — Existing Panels + Notebook Previews)
+
+> *Note for advisor review:* Images below embed the existing committed panels in `docs/paper1/figures/` alongside
+> rendered previews extracted from executed `notebooks/17_wwscan_external_validation.ipynb` and
+> `notebooks/18_wwscan_decision_metrics.ipynb`. After sign-off on this outline, each figure will be assembled into a
+> single unified multi-panel canvas (`fig1..fig6.{png,pdf}`) per [figure_plan.md](figure_plan.md).
+
+#### Fig 1 — The `wwdl` framework, three cohorts, and calibrate-then-deploy design
+*Planned final canvas:* update schematic (`1e`) to unified `wwdl` + CLI and add the WastewaterSCAN 11-state 14-site grid alongside New Haven (`1a`) and TX (`1b`), keeping calibrate-then-deploy (`1c`) and deployment masks (`1d`).
+
+| Framework schematic (to update to `wwdl` + CLI) | Calibrate-then-deploy timeline & visibility masks |
+|---|---|
+| ![Fig 1 schematic preview](figures/fig1e_modules.png) | ![Fig 1c timeline](figures/fig1c_calibrate_deploy.png) |
+| ![Fig 1a New Haven](figures/fig1a_new_haven.png) | ![Fig 1b TX panels](figures/fig1b_tx_panels.png) |
+
+![Fig 1d deployment scenario masks](figures/fig1d_scenario_masks.png)
+
+---
+
+#### Fig 2 — Why `wwdl` is designed this way: three-cohort single-site saturation and cross-site borrowing
+*Planned final canvas (4 panels):* add WastewaterSCAN B1 bars into panel `a` (NHV/TX read exclusively from `mq_reference/tables/`, ADR-015 parity $\le 10^{-12}$), pair with abundance-tier ladder (`b`), TX `baseline_v2` AR/Chronos failure (`c`), and TX per-plant cross-site `local_level → ridge_combo → gt_impute` (`d`).
+
+| Single-site saturation (NHV + TX; + WWSCAN B1 to add) | Abundance-tier ladder |
+|---|---|
+| ![Fig 2a single-site comparators](figures/fig2bc_v1_vs_comparators.png) | ![Fig 2b tier ladder](figures/fig2d_tier_ladder.png) |
+| **TX `baseline_v2` AR & Chronos failure** | **TX cross-site `ridge_combo` & `gt_impute` bound** |
+| ![Fig 2c baseline_v2 negative control](../../experiments/baseline_v2/figures/01_skill_ci_h1.png) | ![Fig 2d per-plant cross-site borrowing](figures/fig3a_per_plant.png) |
+
+---
+
+#### Fig 3 — National structural replication on WastewaterSCAN and cross-database portability limits
+*Planned final canvas (3 panels):* merge TX and WastewaterSCAN residual headroom ladders side-by-side (`a`), pair with WWSCAN B2a per-site skill (`b`) and the 10-run TX pipeline bridge (`c`, median Aitchison shift ratio `1.10`).
+
+| TX residual headroom ladder | WWSCAN preregistered B2a (13/14 sites) & B2b/B2c ladder |
+|---|---|
+| ![Fig 3a TX headroom ladder](figures/fig3b_headroom_ladder.png) | ![Fig 3ab WWSCAN B2 external replication](../../experiments/wwscan_val_v1/figures/b2_external_replication.png) |
+
+![Fig 3c TX 10-run pipeline bridge portability limit](../../experiments/wwscan_val_v1/figures/tx_bridge_summary.png)
+
+---
+
+#### Fig 4 — Downstream 1: Reduced-sampling design and `S+D` online calibration (all 4 panels preregistered)
+*Planned final canvas (4 panels):* TX `sentinel_v1` skill + narrow preregistered `P-sentinel` vs 50 `P-random` strip (`a`), `HOU B9` 4-virus trajectories with `S+D` bands (`b`), `S+D` coverage recovery (`c`), and per-genus/virus coverage limit (`d`). Unequal budgets (`51.0%` vs `57.8%`) are stated in main text; `post-hoc` MDE curves stay in Supplement S3.
+
+| Skill across 6 scenarios | Preregistered `P-sentinel` vs 50 `P-random` draws |
+|---|---|
+| ![Fig 4a skill by scenario](figures/fig4a_skill_by_scenario.png) | ![Fig 4a strip sentinel vs random](figures/fig4b_sentinel_vs_random.png) |
+| **`S+D` online calibration recovery (6/6)** | **Per-genus & virus 95% coverage limit** |
+| ![Fig 4c S+D coverage recovery](figures/fig5a_coverage.png) | ![Fig 4d per-genus coverage limit](figures/fig5c_genus_coverage.png) |
+
+![Fig 4b representative virus trajectories with S+D bands](figures/fig4c_virus_trajectories.png)
+
+---
+
+#### Fig 5 — Downstream 2: Unsupervised sample quality control (`wwdl qc`)
+*Planned final canvas (2 panels):* combined TX + WWSCAN (`descriptive B4`, CI excluding $|\rho| \ge 0.25$) covariate association forest (`a`) and dual-cohort flagged profiles including normal-depth outliers in TX (`BRSV_TX1`) and WWSCAN (`CA_Los_Angeles 2026-02-12`) (`b`).
+
+| TX orthogonal QC covariate forest | TX flagged profiles (normal-depth & dropout) |
+|---|---|
+| ![Fig 5a TX QC associations](figures/fig6a_qc_assoc.png) | ![Fig 5b TX QC cases](figures/fig6b_qc_cases.png) |
+
+![Fig 5ab WWSCAN descriptive B4 QC associations and normal-depth outliers](../../experiments/wwscan_val_v1/figures/b4_qc_descriptive.png)
+
+---
+
+#### Fig 6 — Downstream 3: Operational viral surveillance fidelity and the cross-cohort borrowing boundary
+*Planned final canvas (3 panels):* Left (`a–b`) shows strictly hidden `nowcast_only` viral fidelity (truth = full-sampling metagenomic panel, not clinical truth) with **primary D1 fail (`56.5–58.2%`, near 50% chance)** as headline, **secondary D2 AUROC pass (`+0.033`, 9/10 viruses)** as auxiliary evidence, and replicated raw `+1.0 SD` shrinkage recall limit (`3.88%`). Right (`c`) plots TX (`post-hoc` sample-level bootstraps; Eukaryota dropped) directly next to **WWSCAN `preregistered B3 FAIL`** (`−0.0060`), noting WWSCAN positive human-virus borrowing (`0.122`) strictly as **`descriptive`**.
+
+| Strictly unsampled `nowcast_only` fidelity (TX `post-hoc` + WWSCAN ADR-018) | Replicated raw-threshold recall limit & `network_mean` overlap diagnostic |
+|---|---|
+| ![Fig 6ab ADR-018 nowcast fidelity](../../experiments/wwscan_decision_v1/figures/adr018_nowcast_fidelity.png) | ![Fig 6b recall and overlap](../../experiments/wwscan_decision_v1/figures/adr018_recall_and_overlap.png) |
+| **TX borrowing spectrum (to pair side-by-side with WWSCAN B3 FAIL)** | **TX `post-hoc` sample-level bootstrap forest (ADR-016 C; Eukaryota dropped)** |
+| ![Fig 6c TX borrowing spectrum](figures/fig6c_borrowing_spectrum.png) | ![Fig 6c TX sample bootstrap forest](../../experiments/synchrony_boot_v1/figures/borrowing_boot_forest.png) |
 
 ---
 
