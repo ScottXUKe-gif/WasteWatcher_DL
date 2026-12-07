@@ -12,6 +12,9 @@ dependencies = ["numpy", "pandas", "scipy", "scikit-learn", "anndata", "pyyaml",
 [project.optional-dependencies]
 dev = ["pytest", "jupyter", "papermill"]
 
+[project.scripts]
+wwdl = "wwdl.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

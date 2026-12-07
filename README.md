@@ -72,6 +72,20 @@ data/bin/                 download scripts and data README (data/raw/ is not in 
 envs/mq-requirements.txt  pins for the Module A environment
 ```
 
+## CLI deliverable (`wwdl`)
+
+After `pip install -e .`, two standalone commands expose the core framework on any wastewater count matrix:
+
+```bash
+# 1. Orthogonal Mahalanobis sample QC (flags anomalies missed by sequencing depth alone)
+wwdl qc --counts counts.csv --meta meta.csv --out qc_out/
+#    -> qc_scores.csv, qc_flags.csv, qc_summary.png
+
+# 2. Single-site one-step CLR forecasting (2-parameter LocalLevelPLN, or --model v1 / ses)
+wwdl forecast --counts site_counts.csv --out fc_out/ --model pln
+#    -> next_step_forecast.csv, fit_params.json
+```
+
 ## Environment
 
 All native single-site (`src/wwdl/single_site/`) and multi-site (`src/wwdl/`) experiments run in one Python 3.10 environment (`wwdl`, `pip install -e .`).
