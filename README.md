@@ -43,6 +43,9 @@ and are gitignored.
 | `sentinel_calib_v1` | 008 / 008a | `S+D` online conformal recalibration: in band in 6/6 scenarios | `09_sentinel_calib_v1` |
 | `qc_decomp_v1` | 012 A | Sample QC by exact Mahalanobis decomposition | `13_applications_qc_synchrony` |
 | `synchrony_v1` | 012 C | Abundance-stratified borrowing gain by taxon group | `13_applications_qc_synchrony` |
+| `decision_metrics_v1` | 016 A | Public-health virus trend direction, surge AUROC/F1, and onset lag | — |
+| `sentinel_power_v1` | 016 B | Network design power analysis (`C50` vs `P-sentinel`, ~105–120 plants for 80% power) | — |
+| `synchrony_boot_v1` | 016 C | Plant, week-block, and two-way bootstraps for the borrowing spectrum | — |
 | `sentinel_gcal_v1` | 010 / 010a | Supplement: genus-level recalibration, toy gate failed (0.7019 vs ≤ 0.70) | `11_sentinel_gcal_v1` |
 | `sentinel_online_v1` | 011 | Supplement: oracle refit headroom; stop rule met at step 0 | `12_sentinel_online_v1` |
 | `gt_v1` | 004 | Supplement: graph transformer, toy gate failed | `04a_gt_model_explained` |

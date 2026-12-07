@@ -1,0 +1,11 @@
+# ADR-016 C: plant, week-block, and two-way bootstraps for the borrowing spectrum.
+impute_config: experiments/impute_v1a/config.yaml
+predictions: experiments/impute_v1a/real/predictions
+ref_synchrony_genus: experiments/synchrony_v1/tables/genus.csv
+ref_synchrony_stratified: experiments/synchrony_v1/tables/stratified.csv
+task: B
+campaigns: ["2022-23", "2024"]
+virus_genera: [Mastadenovirus, Rotavirus, Enterovirus, Norovirus, Bocaparvovirus, Alphapolyomavirus,
+               Betapolyomavirus, Mamastrovirus, Betacoronavirus, Sapovirus]
+compare: [Phage, Other virus, Human-virus panel, Eukaryota, Archaea]
+bootstrap: {draws: 2000, week_block: 2, seed: 20261207}

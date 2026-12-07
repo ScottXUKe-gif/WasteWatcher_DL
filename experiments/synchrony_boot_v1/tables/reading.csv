@@ -1,0 +1,6 @@
+group,robust_genus,robust_plant,robust_week_block,robust_two_way,robust_all_sample_schemes
+Archaea,False,False,False,False,False
+Eukaryota,True,False,False,False,False
+Human-virus panel,True,False,False,False,False
+Other virus,True,True,True,True,True
+Phage,True,True,True,True,True

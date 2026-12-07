@@ -1,0 +1,13 @@
+# ADR-016 B: statistical power analysis for distinguishing C50 vs P-sentinel.
+sentinel_config: experiments/sentinel_v1/config.yaml
+plant_grid: [10, 21, 40, 60, 80, 100, 120, 160]
+week_grid: [12, 26, 52, 104]
+reps: 400
+boot_draws: 1000
+week_block: 2
+seed: 20261207
+generative:
+  points: [[21, 12], [60, 20], [100, 20]]
+  G: 30
+  cal_end: 10
+  reps: 25

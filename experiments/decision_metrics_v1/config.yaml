@@ -1,0 +1,7 @@
+# ADR-016 A: public-health decision metrics on the 10 human-virus genera under sentinel_v1 scenarios.
+sentinel_config: experiments/sentinel_v1/config.yaml
+campaigns: ["2022-23", "2024"]
+trend_window: 3
+plant_surge_z: 1.0
+network_surge_z: 0.5
+bootstrap: {draws: 2000, seed: 20261207}
