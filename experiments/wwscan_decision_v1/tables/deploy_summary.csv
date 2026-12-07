@@ -1,0 +1,2 @@
+n_sites,n_slots,warm_end,cal_end,n_eval_slots,n_genera,n_viruses,n_hidden_cells,mse_ridge,mse_local,c50_mse_skill
+14,22,5,10,12,1745,10,84,1.1875264078761971,1.2565052112823405,0.05489734764867893

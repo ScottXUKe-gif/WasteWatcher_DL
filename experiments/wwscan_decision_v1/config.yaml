@@ -1,0 +1,17 @@
+# ADR-018: Preregistered operational viral surveillance fidelity on WastewaterSCAN (PRJNA1438722).
+wwscan_config: experiments/wwscan_val_v1/config.yaml
+sentinel_config: experiments/sentinel_v1/config.yaml
+scenario: C50
+task: B
+cal_end: 10
+warm_end: 5
+min_norm_weeks: 3
+trend_window: 3
+plant_surge_z: 1.0
+network_surge_z: 0.5
+bootstrap: {draws: 2000, seed: 20261207}
+gates:
+  d1_min_eval: 100
+  d2_min_pos: 30
+  d2_min_neg: 30
+  d2_min_pos_sites: 5
