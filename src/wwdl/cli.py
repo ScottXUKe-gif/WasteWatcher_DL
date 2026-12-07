@@ -61,16 +61,24 @@ def _cmd_forecast(args: argparse.Namespace) -> None:
 
     days = (dates.values - dates.values[0]).astype("timedelta64[D]").astype(float)
     gaps_wk = np.diff(days) / 7.0
-    next_gap = float(args.horizon_days / 7.0)
 
     if args.model == "pln":
+        horizon_days = 7.0 if args.horizon_days is None else float(args.horizon_days)
+        if horizon_days <= 0:
+            raise ValueError("--horizon-days must be positive")
         model = LocalLevelPLN(eps=eps)
-        pred, fitted = model.forecast(rc, depth, gaps_wk, next_gap)
+        pred, fitted = model.forecast(rc, depth, gaps_wk, horizon_days / 7.0)
+        horizon_meta = {"horizon_days": horizon_days}
     else:
+        if args.horizon_days is not None:
+            raise ValueError(
+                f"--horizon-days is only supported for --model pln; --model {args.model} always forecasts the next observation step."
+            )
         fc = default_config().forecast
         preds = forecast_ensemble(z, days, fc).predictions | forecast_benchmarks(z, days, fc)
         key = "v1 (4-way)" if args.model == "v1" else "SES"
         pred, fitted = preds[key], {"model_key": key}
+        horizon_meta = {"horizon_step": "next_observation"}
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -83,7 +91,7 @@ def _cmd_forecast(args: argparse.Namespace) -> None:
     res.to_csv(out / "next_step_forecast.csv", index=False)
     meta = dict(
         model=args.model, n_dates=int(len(dates)), last_date=str(dates[-1].date()),
-        horizon_days=float(args.horizon_days), n_taxa=int(len(taxa_ref)), pseudocount=float(eps), **fitted,
+        n_taxa=int(len(taxa_ref)), pseudocount=float(eps), **horizon_meta, **fitted,
     )
     (out / "fit_params.json").write_text(json.dumps(meta, indent=2))
     print(f"wwdl forecast ({args.model}) complete: {len(taxa_ref)} taxa -> {out}")
@@ -109,7 +117,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_fc.add_argument("--counts", required=True, help="CSV (rows=ISO dates, cols=taxa raw counts).")
     p_fc.add_argument("--out", required=True, help="Output directory for next_step_forecast.csv and fit_params.json.")
     p_fc.add_argument("--model", choices=("pln", "v1", "ses"), default="pln")
-    p_fc.add_argument("--horizon-days", type=float, default=7.0)
+    p_fc.add_argument("--horizon-days", type=float, default=None,
+                      help="Forecast gap in days (supported for --model pln only; default 7.0).")
     p_fc.add_argument("--calibration-samples", type=int, default=12)
     p_fc.add_argument("--min-prevalence", type=float, default=0.2)
     p_fc.set_defaults(func=_cmd_forecast)

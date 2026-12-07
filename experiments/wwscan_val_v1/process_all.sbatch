@@ -6,7 +6,7 @@
 #SBATCH --mem=110G
 #SBATCH --time=02:00:00
 #SBATCH --array=0-21
-#SBATCH --output=experiments/wwscan_val_v1/logs/proc-%A_%a.out
+#SBATCH --output=experiments/wwscan_val_v1/slurm-proc-%A_%a.out
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=k.xu@yale.edu
 

@@ -54,7 +54,7 @@ def _kreport_totals(path: Path) -> tuple[int, int]:
     return cl, uncl + cl
 
 
-def build_wwscan_cache(root: str | Path) -> tuple[pd.DataFrame, np.ndarray, pd.DataFrame]:
+def build_wwscan_cache(root: str | Path, require_complete: bool = True) -> tuple[pd.DataFrame, np.ndarray, pd.DataFrame]:
     """Assemble completed Bracken genus TSVs into data/processed/wwscan_{samples.csv,genus_counts.npz}."""
     root = Path(root)
     runs = pd.read_csv(root / "data/external/wastewaterscan/run_list.tsv", sep="\t", dtype={"run_accession": str})
@@ -62,11 +62,12 @@ def build_wwscan_cache(root: str | Path) -> tuple[pd.DataFrame, np.ndarray, pd.D
     brk_dir = root / "data/processed/wwscan/bracken"
     krep_dir = root / "data/processed/wwscan/kreport"
 
-    present, per_run, all_tids = [], {}, set()
+    present, missing, per_run, all_tids = [], [], {}, set()
     for r in runs.itertuples():
         bf = brk_dir / f"{r.run_accession}.bracken"
         kf = krep_dir / f"{r.run_accession}.kreport"
-        if not (bf.exists() and bf.stat().st_size > 0 and kf.exists()):
+        if not (bf.exists() and bf.stat().st_size > 0 and kf.exists() and kf.stat().st_size > 0):
+            missing.append(r.run_accession)
             continue
         bdf = pd.read_csv(bf, sep="\t", dtype={"taxonomy_id": str})
         cl, tot = _kreport_totals(kf)
@@ -77,6 +78,8 @@ def build_wwscan_cache(root: str | Path) -> tuple[pd.DataFrame, np.ndarray, pd.D
         counts_map = dict(zip(bdf["taxonomy_id"].astype(str), bdf["new_est_reads"].to_numpy(float)))
         per_run[r.run_accession] = counts_map
         all_tids.update(counts_map.keys())
+    if require_complete and missing:
+        raise FileNotFoundError(f"Missing {len(missing)}/{len(runs)} WastewaterSCAN runs (first 10: {missing[:10]})")
 
     samples = pd.DataFrame(present).sort_values(["state", "plant", "date", "Sample"]).reset_index(drop=True)
     genera = sorted(all_tids, key=lambda x: int(x) if x.isdigit() else 10**12)
@@ -171,6 +174,7 @@ def build_wwscan_panel(
 
 def wwscan_site_series(samples: pd.DataFrame, counts: np.ndarray, genera: np.ndarray, min_dates: int = 18) -> list[PlantSeries]:
     """Build per-site raw-date PlantSeries for single-site rolling-origin forecasting (Benchmark 1)."""
+    samples = samples.reset_index(drop=True)
     out = []
     for plant, g in samples.groupby("plant", sort=True):
         days = pd.DatetimeIndex(sorted(g["date"].unique()))

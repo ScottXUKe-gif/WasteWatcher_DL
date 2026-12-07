@@ -22,10 +22,8 @@ DEFAULT_JOINT = dict(
 )
 
 
-def build_generic_panel(
-    counts_df: pd.DataFrame, meta_df: pd.DataFrame, *, freq: str = "W", min_prevalence: float = 0.5
-):
-    """Aggregate sample x taxon counts onto a (plant, time-slot) CLR panel."""
+def build_generic_panel(counts_df: pd.DataFrame, meta_df: pd.DataFrame, *, freq: str = "W"):
+    """Aggregate sample x taxon raw counts onto a (plant, time-slot) grid without global taxon filtering."""
     meta = meta_df.copy()
     meta["sample"] = meta["sample"].astype(str)
     meta["plant"] = meta["plant"].astype(str)
@@ -35,8 +33,7 @@ def build_generic_panel(
 
     counts = counts_df.copy()
     counts.index = counts.index.astype(str)
-    common = meta["sample"].isin(counts.index)
-    meta = meta.loc[common].reset_index(drop=True)
+    meta = meta.loc[meta["sample"].isin(counts.index)].reset_index(drop=True)
     X = counts.loc[meta["sample"]].to_numpy(dtype=float)
     taxa = counts.columns.to_numpy(dtype=str)
 
@@ -53,19 +50,19 @@ def build_generic_panel(
         raw[p, j] += X[i]
         obs[p, j] = True
         ids.setdefault((p, j), []).append(r.sample)
+    return dict(plants=plants, cities=cities, slots=slots, obs=obs, raw=raw, taxa=taxa, ids=ids)
 
-    prev = (raw > 0)[obs].mean(axis=0)
-    keep = prev >= min_prevalence
-    if int(keep.sum()) < 5:
-        raise ValueError(f"Only {int(keep.sum())} taxa pass min_prevalence={min_prevalence}; lower --min-prevalence.")
+
+def _fold_clr(raw: np.ndarray, obs: np.ndarray, keep: np.ndarray) -> np.ndarray:
+    """Per-sample adaptive CLR restricted to fold-selected taxa (no cross-sample leakage)."""
+    P, W, _ = raw.shape
     sub = raw[:, :, keep]
     clr = np.full(sub.shape, np.nan, float)
     for p in range(P):
         for t in range(W):
             if obs[p, t]:
                 clr[p, t] = clr_transform(sub[p, t : t + 1])[0]
-    return dict(plants=plants, cities=cities, slots=slots, clr=clr, obs=obs, raw=raw,
-                panel_cols=np.flatnonzero(keep), taxa=taxa[keep], ids=ids)
+    return clr
 
 
 def _profile_label(d_par: float, d_perp: float) -> str:
@@ -84,17 +81,29 @@ def run_panel_qc(
     flag_quantile: float = 0.99,
     seed: int = 0,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Run leak-free 5-fold CV ridge_combo + shrunk low-rank t orthogonal Mahalanobis QC."""
-    pn = build_generic_panel(counts_df, meta_df, freq=freq, min_prevalence=min_prevalence)
+    """Run strictly leak-free K-fold CV ridge_combo + shrunk low-rank t orthogonal Mahalanobis QC.
+
+    Taxon prevalence filtering, standardization, ridge weights, and low-rank t covariance are all
+    fitted strictly on each fold's visible (training) cells only.
+    """
+    pn = build_generic_panel(counts_df, meta_df, freq=freq)
     cells = holdout_cells(pn["obs"])
     if len(cells) < folds:
         raise ValueError(f"Too few interior plant-time cells ({len(cells)}) for {folds}-fold CV.")
     fid = assign_folds(cells, folds, seed)
-    cfg = dict(DEFAULT_JOINT, K=min(DEFAULT_JOINT["K"], max(2, len(pn["taxa"]) // 10)))
 
     rows, W0 = [], None
     for k in range(folds):
-        fold = make_fold(pn["clr"], pn["obs"], cells, fid, k)
+        vis_k = pn["obs"].copy()
+        for p, t in cells[fid == k]:
+            vis_k[p, t] = False
+        keep = (pn["raw"] > 0)[vis_k].mean(axis=0) >= min_prevalence
+        if int(keep.sum()) < 5:
+            raise ValueError(f"Fold {k}: only {int(keep.sum())} taxa pass min_prevalence={min_prevalence}.")
+        clr_k = _fold_clr(pn["raw"], pn["obs"], keep)
+        fold = make_fold(clr_k, pn["obs"], cells, fid, k)
+        cfg = dict(DEFAULT_JOINT, K=min(DEFAULT_JOINT["K"], max(2, int(keep.sum()) // 10)))
+
         pseudo = holdout_cells(fold.visible)
         Xtr, _, ytr, _ = _cell_set(fold, pn["cities"], pseudo, "A", loo=True)
         ok = np.isfinite(ytr)
@@ -120,10 +129,10 @@ def run_panel_qc(
             f1 = float(f[ci, 0] * sgn[0]) if f.shape[1] > 0 else 0.0
             raw_c = pn["raw"][p, t]
             tot = float(raw_c.sum())
-            zf = float((raw_c[pn["panel_cols"]] == 0).mean())
+            zf = float((raw_c[keep] == 0).mean())
             rows.append(dict(
                 plant=pn["plants"][p], city=pn["cities"][p], slot=str(pn["slots"][t].date()),
-                samples=";".join(pn["ids"].get((int(p), int(t)), [])), fold=k,
+                samples=";".join(pn["ids"].get((int(p), int(t)), [])), fold=k, n_taxa_fold=int(keep.sum()),
                 q_per_genus=float(q_tot[ci]), flag_threshold=thr, flag=bool(q_tot[ci] > thr),
                 d_par=dp, d_perp=dq, profile=_profile_label(dp, dq),
                 f1=f1, log10_depth=float(np.log10(max(tot, 1.0))), zero_frac=zf,
