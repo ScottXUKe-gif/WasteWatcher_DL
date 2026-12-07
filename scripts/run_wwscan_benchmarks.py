@@ -132,15 +132,18 @@ def _bench2_3_4_multisite(panel, raw, ids, panel_cols, tax, cfg, hcfg, out: Path
     hr["gain_vs_indep"] = float(hr.loc[hr.model == "indep", "nll"].iloc[0]) - hr["nll"]
     hr.to_csv(out / "b2_headroom_ladder.csv", index=False)
 
-    # B3: borrowing spectrum + 4 bootstraps
+    # B3: borrowing spectrum + 4 bootstraps (ADR-017a: single primary All virus test + secondary subgroups)
     all_c, all_r, all_l = np.concatenate(b_cells), np.concatenate(se_ridge), np.concatenate(se_ll)
     t_sub = tax.loc[panel.genera]
     groups = Y.taxon_group(t_sub, cfg["virus_genera"]).to_numpy()
     tiers = np.asarray(pd.qcut(np.nanmean(panel.clr, axis=(0, 1)), 5, labels=False), dtype=int)
-    b3 = bootstrap_borrowing_diffs(all_c, all_r, all_l, tiers, groups, cfg["compare_groups"], block=2, B=cfg["bootstrap_draws"], seed=cfg["seed"] + 2)
+    groups_pooled = np.where(t_sub.domain.astype(str).to_numpy() == "Viruses", "All virus", groups)
+    b3_prim = bootstrap_borrowing_diffs(all_c, all_r, all_l, tiers, groups_pooled, ["All virus"], block=2, B=cfg["bootstrap_draws"], seed=cfg["seed"] + 2)
+    b3_sec = bootstrap_borrowing_diffs(all_c, all_r, all_l, tiers, groups, cfg["compare_groups"], block=2, B=cfg["bootstrap_draws"], seed=cfg["seed"] + 20)
+    b3 = pd.concat([b3_prim.assign(role="primary"), b3_sec.assign(role="secondary")], ignore_index=True)
     b3.to_csv(out / "b3_borrowing_boot.csv", index=False)
     b_obs = 1.0 - all_r.sum(0) / np.maximum(all_l.sum(0), 1e-30)
-    pd.DataFrame(dict(taxon_id=panel.genera, genus=t_sub.genus.astype(str).to_numpy(), group=groups, tier=tiers, b=b_obs)).to_csv(out / "b3_genus.csv", index=False)
+    pd.DataFrame(dict(taxon_id=panel.genera, genus=t_sub.genus.astype(str).to_numpy(), domain=t_sub.domain.astype(str).to_numpy(), group=groups, tier=tiers, b=b_obs)).to_csv(out / "b3_genus.csv", index=False)
 
     # B4: QC associations (plant-cluster bootstrap)
     qdf = pd.DataFrame(qc_rows)
@@ -162,17 +165,15 @@ def _bench2_3_4_multisite(panel, raw, ids, panel_cols, tax, cfg, hcfg, out: Path
     adf = pd.DataFrame(assoc)
     adf.to_csv(out / "b4_qc_assoc.csv", index=False)
 
-    # Preregistered Gates B2, B3, B4
+    # Preregistered Gates B2 and single primary B3 (ADR-017a; B4 is descriptive, not gated)
     t_lr_gain = float(hr.loc[hr.model == "t_lr", "gain_vs_indep"].iloc[0])
     cond_gain = float(hr.loc[hr.model == "t_lr", "nll"].iloc[0] - hr.loc[hr.model.isin(["t_lr_cmean", "t_lr_cscale"]), "nll"].min())
-    b3_pl = b3[(b3.scheme == "plant") & (b3.group.isin(["Phage", "Other virus"]))]
-    rho_depth = float(adf[(adf.covariate == "|log10_depth|") & (adf.score == "d_par")]["rho"].iloc[0])
+    b3_prim_pl = b3[(b3.role == "primary") & (b3.scheme == "plant") & (b3.group == "All virus")].iloc[0]
     gates = pd.DataFrame([
-        dict(gate="B2a_ridge_skill_gt_0.03", value=sk["reduction"], ci_low=sk["ci_low"], passed=bool(sk["reduction"] > 0.03 and sk["ci_low"] > 0 and sk["clusters_won"] >= 11)),
-        dict(gate="B2b_t_lr_gain_gt_0.05", value=t_lr_gain, ci_low=np.nan, passed=bool(t_lr_gain > 0.05)),
-        dict(gate="B2c_cond_gain_lt_0.01", value=cond_gain, ci_low=np.nan, passed=bool(cond_gain < 0.01)),
-        dict(gate="B3_viral_borrowing_plant_ci_gt_0", value=float(b3_pl["diff_vs_bacteria"].max()), ci_low=float(b3_pl["lo"].max()), passed=bool((b3_pl["lo"] > 0).any())),
-        dict(gate="B4_qc_depth_indep_abs_rho_lt_0.25", value=abs(rho_depth), ci_low=np.nan, passed=bool(abs(rho_depth) < 0.25 and int(qdf["flag"].sum()) > 0)),
+        dict(gate="B2a_ridge_skill_gt_0.03", value=sk["reduction"], ci_low=sk["ci_low"], sites_won=sk["clusters_won"], passed=bool(sk["reduction"] > 0.03 and sk["ci_low"] > 0 and sk["clusters_won"] >= 11)),
+        dict(gate="B2b_t_lr_gain_gt_0.05", value=t_lr_gain, ci_low=np.nan, sites_won=np.nan, passed=bool(t_lr_gain > 0.05)),
+        dict(gate="B2c_cond_gain_lt_0.01", value=cond_gain, ci_low=np.nan, sites_won=np.nan, passed=bool(cond_gain < 0.01)),
+        dict(gate="B3_all_virus_plant_ci_gt_0", value=float(b3_prim_pl["diff_vs_bacteria"]), ci_low=float(b3_prim_pl["lo"]), sites_won=np.nan, passed=bool(b3_prim_pl["lo"] > 0)),
     ])
     gates.to_csv(out / "gates.csv", index=False)
     return dict(skill=sk, headroom=hr, b3=b3, assoc=adf, flags=int(qdf["flag"].sum()), gates=gates)
