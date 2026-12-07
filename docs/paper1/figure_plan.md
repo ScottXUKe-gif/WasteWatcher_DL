@@ -42,15 +42,17 @@ No data-driven example selection is needed in Fig 1.
 ## Fig 2 — Why `wwdl` is designed this way: single-site saturation across three cohorts and cross-site borrowing
 
 **Notebook:** `notebooks/paper1/F2_design_rationale.ipynb` → `docs/paper1/figures/fig2.{png,pdf}`
-*(Pairs directly with Table 1 Predictability & Structure Bounds.)*
+*(Pairs directly with Table 1 Predictability & Structure Bounds. Uses a 4-panel layout so the single-site and
+cross-site evidence stays uncluttered.)*
 
 | Panel | Content | Source |
 |---|---|---|
-| **a** | Single-site one-step MSE reduction of `v1 (4-way)` vs comparators (`Last value`, `Projected Taxon AR`, `Nested history mean`, `SES`, `LocalLevelPLN`, plus frozen `AutoARIMA` & `TimesFM 3.0` on New Haven) across **all 3 cohorts side-by-side**: New Haven (`development`), TX (`external`, 28 series), and **WastewaterSCAN B1 (`external`, 14 sites)** | `single_site_v1/tables/` & `mq_reference/tables/{new_haven/paired_vs_v1,texas/v1_vs_comparators}.csv`, `wwscan_val_v1/tables/b1_single_site_comparisons.csv` |
+| **a** | Single-site one-step MSE reduction of `v1 (4-way)` vs comparators (`Last value`, `Projected Taxon AR`, `Nested history mean`, `SES`, `LocalLevelPLN`, plus frozen `AutoARIMA` & `TimesFM 3.0` on New Haven) across **all 3 cohorts side-by-side**: New Haven (`development`), TX (`external`, 28 series), and **WastewaterSCAN B1 (`external`, 14 sites)** | `mq_reference/tables/{new_haven/paired_vs_v1,texas/v1_vs_comparators}.csv` (single unified source for NHV/TX; caption notes parity $\le 10^{-12}$ with `wwdl.single_site`, ADR-015), `wwscan_val_v1/tables/b1_single_site_comparisons.csv` |
 | **b** | Abundance-tier MSE reduction ladder (`PLN` / `v1` vs `SES` and `Projected Taxon AR`) on New Haven, TX, and WastewaterSCAN B1 (plus MAE contrast annotated so the MSE-only scope is visible) | `mq_reference/tables/{new_haven/paired_vs_v1,texas/tier_reduction}.csv`, `wwscan_val_v1/tables/b1_tier_reduction_pln.csv` |
-| **c** | TX multi-site temporal baselines (`baseline_v2`: pooled AR, cross-plant AR, Chronos-Bolt, Chronos-2 vs EWMA — none positive) contrasted with same-week cross-site borrowing (`impute_v1a` Task B per-plant MSE: `local_level` → `ridge_combo` [10/10, 21/21 plants] → `gt_impute` [≤ 0.15% gain]) | `baseline_v2/tables/decision.csv`, `impute_v1a/real/tables/{gates,per_plant_mse}.csv` |
+| **c** | TX multi-site temporal baselines (`baseline_v2`: pooled AR, cross-plant AR, Chronos-Bolt, Chronos-2 vs EWMA — none positive) | `baseline_v2/tables/decision.csv` |
+| **d** | TX same-week cross-site borrowing (`impute_v1a` Task B per-plant MSE: `local_level` → `ridge_combo` [10/10, 21/21 plants] → `gt_impute` [≤ 0.15% gain]) | `impute_v1a/real/tables/{gates,per_plant_mse}.csv` |
 
-*(Representative one-step single-site trajectories from earlier Fig 2a move to Supplement S-A3 so Fig 2 stays focused and readable.)*
+**Unified single-site provenance rule:** New Haven and TX single-site panels read exclusively from `experiments/mq_reference/tables/` (which holds the frozen `AutoARIMA` and `TimesFM 3.0` benchmarks alongside all active comparators), and the caption notes exact equivalence ($\max |\Delta| \le 10^{-12}$) with native `wwdl.single_site` (ADR-015). Representative one-step single-site trajectories from earlier Fig 2a move to Supplement S-A3.
 
 ---
 
@@ -68,18 +70,19 @@ No data-driven example selection is needed in Fig 1.
 
 ---
 
-## Fig 4 — Downstream 1: Reduced-sampling design, `S+D` online calibration, and network-sizing MDE
+## Fig 4 — Downstream 1: Reduced-sampling design and `S+D` online calibration
 
 **Notebook:** `notebooks/paper1/F4_reduced_sampling_and_calib.ipynb` → `docs/paper1/figures/fig4.{png,pdf}`
+*(All 4 main panels are preregistered; `post-hoc` prospective $\text{MDE}_{80}$ curves and `target_only` sensitivity live in Supplement S3, with the unequal sampling-budget disclosure and one-sentence post-hoc network-sizing note in the main text.)*
 
 | Panel | Content | Source |
 |---|---|---|
-| **a** | TX `sentinel_v1` Task B skill vs `local_level` across all 6 scenarios (with 95% CIs) + inset/right block contrasting `C50 / P-sentinel` under `full_window` (`0.772 [0.534, 1.345]`, `51.0%` vs `57.8%` hidden cells) vs `target_only` (`0.875 [0.644, 1.187]`, **`post-hoc`**) | `sentinel_v1/real/tables/gates.csv`, `sentinel_power_v1/tables/target_only_comparison.csv` |
+| **a** | TX `sentinel_v1` Task B skill vs `local_level` across all 6 scenarios (with 95% CIs) paired with a narrow preregistered strip of **`P-sentinel` vs 50 `P-random` draws** (full-window `ridge_combo` MSE, ADR-007 rule 3, 26 of 50; unequal `C50` 51.0% vs `P-sentinel` 57.8% budgets noted in text/caption) | `sentinel_v1/real/tables/{gates,summary,plant_metrics_2024}.csv` |
 | **b** | Representative TX 2024 virus trajectories (`HOU B9`, pre-fixed median-`r` dropped plant; 4 rule-selected viruses: `Betacoronavirus`, `Betapolyomavirus`, `Mamastrovirus`, `Norovirus`) under `C50` and `P-sentinel`, showing observed dots, hidden open circles, `ridge_combo`, `local_level` dashed, and `S+D` 80%/95% bands | `sentinel_v1/real/tables/trajectories_2024.csv`, `sentinel_bands_v1/tables/bands_2024.csv` |
-| **c** | `S+D` online conformal calibration: `80%` and `95%` coverage across 6 scenarios × 4 variants (`frozen`, `S`, `D`, `S+D`, restoring 6/6 scenarios to target bands), paired with per-genus `95%` coverage distribution & campaign-specific panel-virus dots (highlighting the pooled-only limit: `42–52%` of genera outside `[0.92, 0.98]`) | `sentinel_calib_v1/real/tables/{summary,genus_*}.csv` |
-| **d** | **`post-hoc` (ADR-016a Part B):** Prospective $\text{MDE}_{80}$ curves (minimum detectable fractional MSE reduction at 80% power) vs number of plants $P \in [21, 160]$ for `target_only` and `full_window` across `12w / 26w / 52w`, showing that plants—not weeks—govern sensitivity | `sentinel_power_v1/tables/{mde_summary,mde_power_curves}.csv` |
+| **c** | `S+D` online conformal calibration: `80%` and `95%` coverage across 6 scenarios × 4 variants (`frozen`, `S`, `D`, `S+D`, restoring 6/6 scenarios to target bands) | `sentinel_calib_v1/real/tables/summary.csv` |
+| **d** | Pooled-calibration limit: per-genus `95%` coverage histogram (scenarios pooled excluding `P-random`, showing `42–52%` of genera outside `[0.92, 0.98]`) plus campaign-specific panel-virus dots (not pooled across `P-random`) | `sentinel_calib_v1/real/tables/genus_*.csv` |
 
-*(Fixed selection rules for panel b are preserved unchanged from 2026-12-05: viruses ranked #1, #2, #5, #10 by TX excess borrowing; plant = lower-median dropped plant `HOU B9`. `P-sentinel` vs 50 `P-random` draws and the weekly `S+D` recalibration path move to Supplement S3.)*
+*(Fixed selection rules for panel b are preserved unchanged from 2026-12-05: viruses ranked #1, #2, #5, #10 by TX excess borrowing; plant = lower-median dropped plant `HOU B9`. Prospective $\text{MDE}_{80}$ curves [`post-hoc`, ADR-016a Part B] and the weekly `S+D` recalibration path move to Supplement S3.)*
 
 ---
 
@@ -102,13 +105,14 @@ No data-driven example selection is needed in Fig 1.
 
 | Panel | Content | Source |
 |---|---|---|
-| **a (Left 1)** | Strictly unsampled **`nowcast_only`** operational fidelity on the 10 human-virus genera under `C50` (`ridge_combo` vs `local_level`, reference truth = full-sampling metagenomic panel): TX 2022–23 & 2024 (**`post-hoc`**) side-by-side with **WastewaterSCAN (`preregistered ADR-018`)** showing **D1 trend-direction FAIL** (`58.2%` vs `56.5%`, `+1.67 pp [-1.90, +5.60]`) and **D2 exceedance-ranking AUROC PASS** (`0.778` vs `0.745`, `+0.0334 [+0.0088, +0.0588]`, `129/840` events across `14/14` sites) | `decision_metrics_v1/tables/plant_decision_metrics.csv`, `wwscan_decision_v1/tables/{gates,plant_decision_metrics}.csv` |
-| **b (Left 2)** | WastewaterSCAN per-virus `nowcast_only` exceedance AUROC (`9/10` human-virus genera improved by `ridge_combo`) contrasted with raw `+1.0 SD` threshold recall (`3.88%` overall; `0%` on 8/10 viruses), visually demonstrating the replicated shrinkage under-alerting limit (alongside TX 2024 `19.1%` recall annotation) | `wwscan_decision_v1/tables/per_virus_decision_metrics.csv`, `decision_metrics_v1/tables/plant_decision_metrics.csv` |
-| **c (Right)** | **Side-by-side taxonomic borrowing spectrum (TX vs WastewaterSCAN):** abundance-quintile borrowing gain over Bacteria for `Phage`, `Other virus`, `Human-virus panel`, and `Eukaryota` (`plant` / `two_way` 95% CIs), showing TX viral excess (robust to sample bootstraps; Eukaryota non-robust) directly next to **WastewaterSCAN `preregistered B3 FAIL`** (`All virus −0.0060 [−0.0257, +0.0139]`, unreplicated), with an inset/annotation noting positive absolute borrowing of human viruses on WWSCAN (`mean b = 0.122`) explicitly badged as **`descriptive` (not a preregistered test)** | `synchrony_boot_v1/tables/stratified_boot.csv`, `synchrony_v1/tables/{quintile,virus}.csv`, `wwscan_val_v1/tables/{gates,b3_borrowing_boot,b3_genus}.csv` |
+| **a (Left 1)** | Strictly unsampled **`nowcast_only`** operational fidelity on the 10 human-virus genera under `C50` (`ridge_combo` vs `local_level`, reference truth = full-sampling metagenomic panel): TX 2022–23 & 2024 (**`post-hoc`**) side-by-side with **WastewaterSCAN (`preregistered ADR-018`)**. **Headline:** primary trend-direction endpoint **D1 did not replicate** (`58.2%` vs `56.5%`, `+1.67 pp [-1.90, +5.60]`), and **both methods sit near the 50% random baseline** (dashed reference line at `0.50`). **Secondary evidence:** modest exceedance-ranking AUROC gain (**D2**: `0.778` vs `0.745`, `+0.0334 [+0.0088, +0.0588]`, `129/840` events across `14/14` sites) | `decision_metrics_v1/tables/plant_decision_metrics.csv`, `wwscan_decision_v1/tables/{gates,plant_decision_metrics}.csv` |
+| **b (Left 2)** | WastewaterSCAN secondary per-virus `nowcast_only` exceedance AUROC (`9/10` human-virus genera modestly improved by `ridge_combo`) contrasted with raw `+1.0 SD` threshold recall (`3.88%` overall; `0%` on 8/10 viruses), visually demonstrating the replicated shrinkage under-alerting limit (alongside TX 2024 `19.1%` recall annotation) | `wwscan_decision_v1/tables/per_virus_decision_metrics.csv`, `decision_metrics_v1/tables/plant_decision_metrics.csv` |
+| **c (Right)** | **Side-by-side taxonomic borrowing spectrum (TX vs WastewaterSCAN):** abundance-quintile borrowing gain over Bacteria for `Phage`, `Other virus`, `Human-virus panel`, and `Eukaryota` (`plant` / `two_way` 95% CIs), showing TX viral excess (**`post-hoc` sample-level bootstraps, ADR-016 C**; Eukaryota non-robust) directly next to **WastewaterSCAN `preregistered B3 FAIL`** (`All virus −0.0060 [−0.0257, +0.0139]`, unreplicated), with an inset/annotation noting positive absolute borrowing of human viruses on WWSCAN (`mean b = 0.122`) explicitly badged as **`descriptive` (not a preregistered test)** | `synchrony_boot_v1/tables/stratified_boot.csv`, `synchrony_v1/tables/{quintile,virus}.csv`, `wwscan_val_v1/tables/{gates,b3_borrowing_boot,b3_genus}.csv` |
 
 **Mandatory caption disclosures for Fig 6:**
 1. Operational metrics in panels **a–b** evaluate **reduced-sampling metagenomic fidelity** against the full-sampling metagenomic panel (`truth_z`), not clinical cases or ddPCR assays; `network_mean` AUROCs (`0.95–0.99`) reflect ~50% observed-site overlap under `C50` and are placed in Supplement S4 rather than claimed as pure prediction.
-2. In panel **c**, TX viral excess over Bacteria is reported as **single-source and externally unreplicated** (`B3 fail`); the positive absolute borrowing of human viruses on WastewaterSCAN is explicitly labeled **descriptive, not a preregistered test**.
+2. In panel **a**, the headline outcome on WastewaterSCAN is that **primary endpoint D1 failed to replicate and both methods achieve only `56.5–58.2%` trend accuracy (near the 50% random baseline)**; D2 exceedance AUROC (`+0.033`) is explicitly framed as modest secondary evidence.
+3. In panel **c**, TX sample-level bootstraps (ADR-016 C) are labeled **`post-hoc`**; TX viral excess over Bacteria is reported as **single-source and externally unreplicated** (`B3 fail`); and the positive absolute borrowing of human viruses on WastewaterSCAN is explicitly labeled **`descriptive` (not a preregistered test)**.
 
 ---
 
@@ -117,5 +121,5 @@ No data-driven example selection is needed in Fig 1.
 - **Table S1:** Complete preregistered decision ledger (ADR-001 through ADR-018, including all failed and withdrawn gates).
 - **Table S2:** Complete toy-gate verification ledger (`docs/paper1/tables/tableS2_toy_gates.csv`).
 - **S-A1 to S-A4:** New Haven facts, rolling-origin design, `v1` 4-component trajectories (earlier Fig 2a), TX 28-series inventory.
-- **S-B1 to S-B4:** TX count floor (`>= 10`), `ridge_combo` 7 fitted weights, `P-sentinel` vs 50 `P-random` draws + `S+D` weekly recalibration path, factor-1 loadings.
-- **S-C1 to S-C3:** TX 4-scheme sample-level bootstrap forest (`synchrony_boot_v1`), full WWSCAN `network_mean` / `all_eval` operational comparison (showing why `network_mean` AUROC is `0.98–0.99` for both models), and full 10-run TX bridge scatterplots.
+- **S-B1 to S-B4:** TX count floor (`>= 10`), `ridge_combo` 7 fitted weights, `post-hoc` prospective $\text{MDE}_{80}$ curves & `target_only` sensitivity (`sentinel_power_v1`, ADR-016a Part B) + `S+D` weekly recalibration path (`path_2024.csv`), factor-1 loadings.
+- **S-C1 to S-C3:** TX 4-scheme sample-level bootstrap forest (`synchrony_boot_v1`, `post-hoc`), full WWSCAN `network_mean` / `all_eval` operational comparison (showing why `network_mean` AUROC is `0.98–0.99` for both models), and full 10-run TX bridge scatterplots.

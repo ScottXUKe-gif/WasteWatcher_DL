@@ -1,8 +1,10 @@
 # wwscan_decision_v1 — ADR-018 preregistered operational viral surveillance readout
 
 **Preregistration.** ADR-018 (`docs/decisions/018-wwscan-operational-decision-metrics.md`, commit `d703e1b`) was
-committed strictly before writing or running `scripts/run_wwscan_decision.py`. Analysis and inline figures:
-`notebooks/18_wwscan_decision_metrics.ipynb`.
+committed strictly before writing or running `scripts/run_wwscan_decision.py`. *Transparency note:* ADR-018 was
+drafted after WWSCAN B2 and B3 results had been observed (including descriptive absolute human-virus borrowing
+`b = 0.122`), but strictly before any `C50` deployment or operational trend/exceedance metrics were computed on
+WastewaterSCAN. Analysis and inline figures: `notebooks/18_wwscan_decision_metrics.ipynb`.
 
 **Run.** `python scripts/run_wwscan_decision.py experiments/wwscan_decision_v1/config.yaml` on the frozen WastewaterSCAN
 (`PRJNA1438722`) panel (`14 sites × 22 half-week slots`, `warm_end = 5`, `cal_end = 10`, `12` evaluation slots, `1,745`
@@ -23,17 +25,19 @@ zero overlap with physically observed values).
 
 ## Summary of findings
 
-1. **Mixed prospective replication (D1 fail, D2 pass):**
-   - **D1 (primary) fails:** Cross-site borrowing improves `nowcast_only` causal trend-direction accuracy by `+1.67 pp`
-     (`58.2%` vs `56.5%`), which is positive in direction (7/10 viruses improve, 1 ties, 2 decrease), but the
-     site-cluster 95% CI (`[−1.90, +5.60] pp`) crosses zero. Half-weekly noise over a 10.5-week winter slice yields a
-     smaller, non-significant trend-direction lift than the +7–10 pp observed post-hoc on weekly TX panels.
-   - **D2 (secondary) passes with ample event power:** The 12 half-week evaluation slots contain `129` hidden
-     exceedance events (`truth_z > 1.0`) spread across all `14 / 14` sites (well above the pre-specified guard of `>= 30`
-     positive, `>= 30` negative, `>= 5` sites). `ridge_combo` improves `nowcast_only` exceedance-ranking AUROC from
-     `0.7449` to **`0.7783`** (`+0.0334 [+0.0088, +0.0588]`), improving on **9 of 10** human-virus genera (led by
-     `Norovirus 0.805`, `Rotavirus 0.796`, `Sapovirus 0.785`, `Mamastrovirus 0.778`, `Bocaparvovirus 0.774`; only
-     `Mastadenovirus 0.743` vs `0.751` is slightly lower; `tables/per_virus_decision_metrics.csv`).
+1. **Primary endpoint (D1) did not replicate; unsampled trend direction is near chance:**
+   - **D1 (primary gate) fails:** Cross-site borrowing shifts `nowcast_only` causal 3-slot trend-direction accuracy by
+     only `+1.67 pp` (`58.21%` vs `56.55%`, site-cluster 95% CI `[−1.90, +5.60] pp`; 7/10 viruses higher, 1 tied, 2
+     lower). More importantly, **both methods remain close to the 50% random-chance baseline (`56.5–58.2%`)**, meaning
+     that on strictly unsampled half-week slots, short-term trend direction is largely unrecoverable regardless of
+     borrowing.
+   - **D2 (secondary/auxiliary gate) passes with ample event power:** The 12 half-week evaluation slots contain `129`
+     hidden exceedance events (`truth_z > 1.0`) spread across all `14 / 14` sites (well above the pre-specified guard
+     of `>= 30` positive, `>= 30` negative, `>= 5` sites). As secondary evidence, `ridge_combo` modestly improves
+     `nowcast_only` exceedance-ranking AUROC from `0.7449` to **`0.7783`** (`+0.0334 [+0.0088, +0.0588]`), improving on
+     **9 of 10** human-virus genera (led by `Norovirus 0.805`, `Rotavirus 0.796`, `Sapovirus 0.785`, `Mamastrovirus
+     0.778`, `Bocaparvovirus 0.774`; only `Mastadenovirus 0.743` vs `0.751` is slightly lower;
+     `tables/per_virus_decision_metrics.csv`).
 2. **Deployment context (`tables/deploy_summary.csv`):** Overall 1,745-genus `C50` Task B deployment MSE skill of
    `ridge_combo` vs `local_level` is **`+5.49%`** (`mse_ridge = 1.069` vs `mse_local = 1.131` on the 84 hidden cells).
 3. **Shrinkage-induced raw-threshold under-alerting replicates (`tables/plant_decision_metrics.csv`):** Applying the raw
