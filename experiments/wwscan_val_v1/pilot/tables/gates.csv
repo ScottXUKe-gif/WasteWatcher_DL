@@ -1,0 +1,5 @@
+gate,value,threshold,passed
+1_classified_pct_ge_20,49.7158284288989,20.0,True
+2a_median_genera_ge_300,1752.5,300.0,True
+2b_virus_panel_ge_5,10.0,5.0,True
+3_mean_sec_le_180,127.2,180.0,True
