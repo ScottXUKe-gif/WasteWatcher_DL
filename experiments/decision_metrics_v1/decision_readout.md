@@ -1,4 +1,7 @@
-# decision_metrics_v1 — ADR-016 A readout
+# decision_metrics_v1 — ADR-016 A / 016a readout (post-hoc descriptive)
+
+**Status (ADR-016a).** Post-hoc descriptive operational analysis defined after `sentinel_v1` outcomes were observed; not
+a confirmatory preregistered gate.
 
 **Run.** `python scripts/run_decision_metrics.py experiments/decision_metrics_v1/config.yaml` (single `wwdl` env).
 **Consistency.** Across all 6 `(campaign, scenario)` deployment runs, `ridge_combo` matches `experiments/sentinel_v1/real/tables/trajectories_*.csv` to `max |diff| <= 2.55e-13` (`tables/consistency_checks.csv`).

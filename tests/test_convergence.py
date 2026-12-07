@@ -65,14 +65,17 @@ def test_synchrony_boot_recovers_exact_point_estimate_and_wider_sample_ci():
     assert se_plant > se_genus
 
 
-def test_resampling_power_increases_with_plants():
+def test_mde_power_curves_monotonic_in_plants_and_effect():
     rng = np.random.default_rng(2)
     P0, W0 = 20, 12
     dropped = np.arange(P0) >= 8
     mse_c = rng.uniform(0.35, 0.55, size=(P0, W0))
     mse_p = np.zeros((P0, W0))
     mse_p[dropped] = rng.uniform(0.85, 1.35, size=(int(dropped.sum()), W0))
-    grid = SP.resampling_power_grid(mse_c, mse_p, dropped, [15, 100], [12], reps=60, boot_draws=200, seed=5)
-    p_small = float(grid.loc[grid.n_plants == 15, "power_c50"].iloc[0])
-    p_large = float(grid.loc[grid.n_plants == 100, "power_c50"].iloc[0])
-    assert p_large > p_small
+    curves = SP.mde_power_curves(mse_c, mse_p, dropped, [20, 120], [12], [0.65, 0.85], reps=50, boot_draws=200, seed=5)
+    p_small = float(curves[(curves.n_plants == 20) & (curves.true_ratio == 0.65)]["power"].iloc[0])
+    p_large = float(curves[(curves.n_plants == 120) & (curves.true_ratio == 0.65)]["power"].iloc[0])
+    p_weak = float(curves[(curves.n_plants == 120) & (curves.true_ratio == 0.85)]["power"].iloc[0])
+    assert p_large > p_small and p_large >= p_weak
+    mde = SP.summarize_mde(curves, target_power=0.80)
+    assert len(mde) == 2

@@ -1,35 +1,52 @@
-# sentinel_power_v1 — ADR-016 B readout
+# sentinel_power_v1 — ADR-016 B / 016a readout (post-hoc MDE & target-only sensitivity)
 
-**Run.** `python scripts/run_sentinel_power.py experiments/sentinel_power_v1/config.yaml` (single `wwdl` env).
-**Consistency.** Exact `(plant, week)` error extraction reproduces `experiments/sentinel_v1/real/tables/gates.csv` Gate 4 (`C50 / P-sentinel` MSE ratio = `0.77225`) to `4.44e-16` (`tables/tx2024_variance_decomp.csv`).
+**Status (ADR-016a).** Post-hoc sensitivity analysis defined after `sentinel_v1` outcomes were observed; not a
+confirmatory preregistered gate. Earlier observed-power framing (and any `"~105–120 plants"` actionable threshold) is
+withdrawn in favor of prospective Minimum Detectable Effect (MDE) curves across prespecified hypothetical true MSE
+ratios $r_{\text{true}} \in [0.55, 0.90]$, paired with a direct `target_only` hidden-cell contrast.
 
-## 1. Why TX 2024 (`P = 21, W_eval = 12`) was inconclusive (`tables/tx2024_variance_decomp.csv`)
+**Run.** `python scripts/run_sentinel_power.py experiments/sentinel_power_v1/config.yaml`.
+**Consistency.** Exact `(plant, week)` extraction reproduces `experiments/sentinel_v1/real/tables/gates.csv` Gate 4
+(`full_window` `C50 / P-sentinel` MSE ratio = `0.77225`) to `4.44e-16`.
 
-Under `P-sentinel`, 9 kept sentinel plants have exact error `0` while 12 dropped plants carry all reconstruction error (`mean = 0.811` among dropped plants, dropped between-plant variance `0.138`). As a result, **between-plant full-window MSE variance is 11.6× larger under `P-sentinel` (`0.245`) than under `C50` (`0.021`)**. Under plant-cluster inference, that site-level variance floor does not shrink as campaign duration $W_{\text{eval}}$ increases.
+## 1. Direct TX 2024 contrast: `full_window` vs `target_only` (`tables/target_only_comparison.csv`)
 
-## 2. Power across network size $P$ × duration $W_{\text{eval}}$ (`tables/power_grid.csv`, `figures/power_heatmap.png`)
+| Mode | Plants (`C50` / `P-sen`) | `C50` mean MSE | `P-sen` mean MSE | Cell-weighted ratio | Plant-cluster 95% CI | `C50` plant var | `P-sen` plant var |
+|---|---:|---:|---:|---:|---|---:|---:|
+| `full_window` (all eval cells) | 21 / 21 | 0.3556 | 0.4635 | **0.7723** | `[0.534, 1.345]` | 0.0211 | **0.2452** |
+| `target_only` (hidden cells only) | 21 / 12 | 0.7095 | 0.8111 | **0.8752** | `[0.644, 1.187]` | 0.1164 | 0.1383 |
 
-Empirical power $P(\text{95\% CI upper} < 1)$ at TX 2024's observed effect structure (`ratio ≈ 0.77`, 400 replicates × 1,000 plant-cluster bootstrap draws per cell):
+Two structural facts emerge from comparing both definitions:
+1. Under `full_window`, roughly half of the apparent `0.772` ratio comes from the small sampling-budget difference
+   (51.0% vs 57.8% hidden cells: $0.510 / 0.578 \times 0.875 = 0.772$), while the 9 zero-error kept sentinel plants
+   inflate between-plant MSE variance **11.6×** (`0.245` vs `0.021`).
+2. Restricting strictly to hidden target cells (`target_only`, removing kept-plant zero-inflation) brings `C50` and
+   `P-sentinel` between-plant variances close (`0.116` vs `0.138`), yet the TX 2024 ratio (`0.875 [0.644, 1.187]`)
+   remains statistically inconclusive.
 
-| Plants $P$ | 12 weeks | 26 weeks | 52 weeks | 104 weeks |
-|---:|---:|---:|---:|---:|
-| 10 | 0.5% | 0.0% | 0.0% | 0.0% |
-| **21 (TX 2024)** | **0.8%** | **1.0%** | **0.2%** | **0.8%** |
-| 40 | 10.5% | 10.8% | 10.5% | 9.2% |
-| 60 | 23.8% | 25.8% | 23.0% | 21.0% |
-| 80 | 56.5% | 60.5% | 62.0% | 63.8% |
-| 100 | 71.2% | 73.2% | 76.0% | 78.8% |
-| **120** | **88.2%** | **92.5%** | **93.5%** | **93.2%** |
-| 160 | 96.5% | 97.5% | 98.5% | 99.5% |
+## 2. Prospective $\text{MDE}_{80}$ curves (`tables/mde_summary.csv`, `tables/mde_power_curves.csv`)
 
-## 3. End-to-end generative verification (`tables/power_generative_check.csv`)
+Using TX 2024 strictly for nuisance variance components (between-plant heterogeneity and weekly block fluctuations),
+the table reports the largest true MSE ratio $r_{\text{true}} < 1$ (smallest fractional MSE reduction $1 - r_{\text{true}}$)
+detectable with ≥ 80% power under plant-cluster bootstrap (300 Monte Carlo reps × 800 bootstrap draws per cell):
 
-Running full calibrate-then-deploy `ridge_combo` refits on TX-calibrated synthetic panels (`G = 30`, `cal_end = 10`, 25 reps, observed median ratio `0.72`):
-- `P = 21, W_eval = 12`: **0%** power (`0/25`);
-- `P = 60, W_eval = 20` and `P = 100, W_eval = 20`: **100%** power (`25/25`) under lower synthetic plant heterogeneity.
+| Plants $P$ | `full_window` $\text{MDE}_{80}$ (12w / 26w / 52w) | `target_only` $\text{MDE}_{80}$ (12w / 26w / 52w) |
+|---:|---|---|
+| **21 (TX 2024)** | `< 0.55` (> 45% reduction; $r=0.65$ power 12–14%) | **0.675 / 0.677 / 0.675** (32.3–32.5% reduction) |
+| 40 | 0.632 / 0.636 / 0.638 (36–37% reduction) | 0.735 / 0.751 / 0.751 (24.9–26.5% reduction) |
+| 60 | 0.683 / 0.690 / 0.688 (31–32% reduction) | 0.776 / 0.792 / 0.786 (20.8–22.4% reduction) |
+| 80 | 0.736 / 0.745 / 0.749 (25–26% reduction) | 0.799 / 0.810 / 0.812 (18.8–20.1% reduction) |
+| 120 | 0.776 / 0.784 / 0.800 (20–22% reduction) | 0.826 / 0.841 / 0.851 (14.9–17.4% reduction) |
+| 160 | 0.792 / 0.804 / 0.808 (19–21% reduction) | 0.841 / 0.853 / 0.861 (13.9–15.9% reduction) |
 
-## Takeaway for surveillance design
+## Reading
 
-1. **Plants, not weeks, are the binding bottleneck.** Extending a 21-plant network from 12 weeks to 2 full years (104 weeks) leaves power near 1%, because site-level heterogeneity under plant dropping dominates the ratio CI.
-2. **Actionable sample-size threshold.** At TX 2024's empirical effect size (`ratio ≈ 0.77`) and heterogeneity, reaching ≥ 80% statistical power to separate halving cadence from dropping plants by full-window MSE requires **~105–120 plants** (national-scale network), even with a 12–26 week evaluation window.
-3. **Practical implication.** Smaller state-level programs (10–30 plants) should therefore decide between cadence reduction and site dropping using operational criteria—such as preserving local surge onset detection across all sites (`decision_metrics_v1`: 61–82% within ±1 week under `C50` vs 44% under `P-sentinel`)—rather than expecting an empirical MSE ratio test to resolve the choice.
+1. **Plants, not weeks, govern sensitivity under both definitions.** Extending duration 4× from 12 to 52 weeks changes
+   $\text{MDE}_{80}$ by at most 1–2.5 percentage points at any fixed $P$, because between-plant heterogeneity sets the
+   variance floor.
+2. **Scoring definition materially affects sensitivity.** Removing kept-site zero-inflation (`target_only`) improves
+   $\text{MDE}_{80}$ by ~5–13 percentage points across $P = 21\text{–}160$, yet a 21-plant study still has ≥ 80% power
+   only for large true reductions (≥ 32% under `target_only`; > 45% under `full_window`).
+3. **No single sample-size prescription.** Because TX 2024's true effect size is itself uncertain (`[0.53, 1.34]` full
+   window; `[0.64, 1.19]` target only), these curves specify what effect sizes a planned network of size $P$ can
+   resolve rather than prescribing a single plant count.

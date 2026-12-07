@@ -1,2 +1,0 @@
-n_plants,n_dropped,n_eval_weeks,c50_mean,psen_mean,ratio,c50_between_plant_var,c50_within_week_var,psen_between_plant_var,psen_dropped_between_var,psen_dropped_within_var,weighted_gate4_ratio,gate4_ratio_diff
-21,12,12,0.35564503735126113,0.4634701625801109,0.7673526066303952,0.021143343617090485,0.2331365479075279,0.24523814126980464,0.13832640978764107,0.4850741606999496,0.7722517078239891,4.440892098500626e-16

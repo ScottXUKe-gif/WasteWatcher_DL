@@ -1,4 +1,4 @@
-"""ADR-016 B runner: statistical power analysis for distinguishing C50 vs P-sentinel.
+"""ADR-016 B / 016a runner: prospective MDE curves and target-only contrast for C50 vs P-sentinel.
 
 Usage:
     python scripts/run_sentinel_power.py experiments/sentinel_power_v1/config.yaml
@@ -9,9 +9,6 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import yaml
@@ -41,36 +38,11 @@ def _load_tx2024(scfg: dict):
     return panel, icfg["min_train"]["2024"]
 
 
-def _plot_heatmap(grid: pd.DataFrame, out_png: Path) -> None:
-    piv = grid.pivot(index="n_plants", columns="n_eval_weeks", values="power_c50")
-    fig, ax = plt.subplots(figsize=(6.4, 4.6))
-    im = ax.imshow(piv.to_numpy(), origin="lower", aspect="auto", vmin=0.0, vmax=1.0, cmap="YlGnBu")
-    ax.set_xticks(range(len(piv.columns)), [str(w) for w in piv.columns])
-    ax.set_yticks(range(len(piv.index)), [str(p) for p in piv.index])
-    ax.set_xlabel("Evaluation window length (weeks)")
-    ax.set_ylabel("Number of plants in surveillance network (P)")
-    ax.set_title("Power to separate C50 vs P-sentinel (TX 2024 effect size, ratio ≈ 0.77)")
-    for i, p in enumerate(piv.index):
-        for j, w in enumerate(piv.columns):
-            val = piv.iloc[i, j]
-            txt = f"{100 * val:.0f}%"
-            if p == 21 and w == 12:
-                txt += "\n(TX 24)"
-            ax.text(j, i, txt, ha="center", va="center", fontsize=8.5,
-                    color="white" if val >= 0.55 else "black", fontweight="bold" if (p == 21 and w == 12) else "normal")
-    cbar = fig.colorbar(im, ax=ax, label="Power (P[95% CI upper < 1])")
-    cbar.ax.axhline(0.80, color="#d6862a", lw=2.0, ls="--")
-    fig.tight_layout()
-    fig.savefig(out_png, dpi=160)
-    plt.close(fig)
-
-
 def main(cfg_path: str) -> None:
     cfg = yaml.safe_load(Path(cfg_path).read_text())
     scfg = yaml.safe_load((ROOT / cfg["sentinel_config"]).read_text())
     out_dir = Path(cfg_path).parent
     (out_dir / "tables").mkdir(parents=True, exist_ok=True)
-    (out_dir / "figures").mkdir(parents=True, exist_ok=True)
 
     panel, cal_end = _load_tx2024(scfg)
     warm_end = cal_end // 2
@@ -83,40 +55,55 @@ def main(cfg_path: str) -> None:
     mod_p = R.fit(panel.clr, panel.obs, panel.cities, "P-sentinel", "B", warm_end, cal_end, m_psen, scfg["joint"], scfg["seed"], scfg["sd_shrink_n0"])
     out_p = R.deploy(panel.clr, panel.obs, panel.cities, "P-sentinel", "B", cal_end, m_psen, mod_p, scfg["sd_shrink_n0"])
 
-    mse_c, cnt_c = SP.weekly_plant_mse(panel.clr, panel.obs, out_c, cal_end)
-    mse_p, cnt_p = SP.weekly_plant_mse(panel.clr, panel.obs, out_p, cal_end)
+    # Full-window and target-only per-(plant, week) MSE matrices
+    mse_cf, cnt_cf = SP.weekly_plant_mse(panel.clr, panel.obs, out_c, cal_end, target_only=False)
+    mse_pf, cnt_pf = SP.weekly_plant_mse(panel.clr, panel.obs, out_p, cal_end, target_only=False)
+    mse_ct, cnt_ct = SP.weekly_plant_mse(panel.clr, panel.obs, out_c, cal_end, target_only=True)
+    mse_pt, cnt_pt = SP.weekly_plant_mse(panel.clr, panel.obs, out_p, cal_end, target_only=True)
 
-    # Exact consistency check against committed sentinel_v1 Gate 4 ratio (0.772...)
+    # Exact consistency check against committed sentinel_v1 Gate 4 ratio
     gates = pd.read_csv(ROOT / "experiments/sentinel_v1/real/tables/gates.csv")
     ref_ratio = float(gates.loc[gates.gate.str.startswith("4 "), "value"].iloc[0])
-    obs_ratio = float(np.nansum(mse_c * cnt_c) / np.nansum(mse_p * cnt_p))
-    assert abs(obs_ratio - ref_ratio) < 1e-10, f"Gate 4 ratio mismatch: {obs_ratio} vs {ref_ratio}"
+    obs_fw = float(np.nansum(mse_cf * cnt_cf) / np.nansum(mse_pf * cnt_pf))
+    assert abs(obs_fw - ref_ratio) < 1e-10, f"Gate 4 ratio mismatch: {obs_fw} vs {ref_ratio}"
 
-    decomp = SP.decompose_errors(mse_c, mse_p, drop)
-    decomp["weighted_gate4_ratio"] = obs_ratio
-    decomp["gate4_ratio_diff"] = abs(obs_ratio - ref_ratio)
-    pd.DataFrame([decomp]).to_csv(out_dir / "tables/tx2024_variance_decomp.csv", index=False)
-
-    grid = SP.resampling_power_grid(
-        mse_c, mse_p, drop, cfg["plant_grid"], cfg["week_grid"],
-        reps=cfg["reps"], boot_draws=cfg["boot_draws"], week_block=cfg["week_block"], seed=cfg["seed"],
+    # TX 2024 direct comparison: full_window vs target_only (plant-cluster 95% CIs)
+    rng = np.random.default_rng(cfg["seed"])
+    mu_cf, mu_pf = np.nanmean(mse_cf, axis=1), np.nanmean(mse_pf, axis=1)
+    with np.errstate(invalid="ignore"):
+        mu_ct, mu_pt = np.nanmean(mse_ct, axis=1), np.nanmean(mse_pt, axis=1)
+    fw_pt, fw_lo, fw_hi = SP.ratio_bootstrap_ci(mu_cf, mu_pf, 2000, rng, paired=True)
+    to_pt, to_lo, to_hi = SP.ratio_bootstrap_ci(mu_ct[np.isfinite(mu_ct)], mu_pt[np.isfinite(mu_pt)], 2000, rng, paired=False)
+    obs_to_weighted = float(
+        (np.nansum(mse_ct * cnt_ct) / np.nansum(cnt_ct)) / (np.nansum(mse_pt * cnt_pt) / np.nansum(cnt_pt))
     )
-    grid.to_csv(out_dir / "tables/power_grid.csv", index=False)
-    _plot_heatmap(grid, out_dir / "figures/power_heatmap.png")
 
-    gen_pts = [tuple(x) for x in cfg["generative"]["points"]]
-    gen = SP.generative_power_check(
-        gen_pts, G=cfg["generative"]["G"], cal_end=cfg["generative"]["cal_end"],
-        reps=cfg["generative"]["reps"], boot_draws=cfg["boot_draws"], seed=cfg["seed"] + 100,
+    decomp = pd.DataFrame([
+        dict(**SP.decompose_errors(mse_cf, mse_pf, drop, label="full_window"),
+             weighted_ratio=obs_fw, ci_low=fw_lo, ci_high=fw_hi, gate4_diff=abs(obs_fw - ref_ratio)),
+        dict(**SP.decompose_errors(mse_ct, mse_pt, drop, label="target_only"),
+             weighted_ratio=obs_to_weighted, ci_low=to_lo, ci_high=to_hi, gate4_diff=np.nan),
+    ])
+    decomp.to_csv(out_dir / "tables/target_only_comparison.csv", index=False)
+
+    # Prospective MDE power curves across prespecified true ratios for BOTH full_window and target_only
+    fw_curves = SP.mde_power_curves(
+        mse_cf, mse_pf, drop, cfg["plant_grid"], cfg["week_grid"], cfg["ratio_grid"],
+        target_only=False, reps=cfg["reps"], boot_draws=cfg["boot_draws"], week_block=cfg["week_block"], seed=cfg["seed"],
     )
-    gen.to_csv(out_dir / "tables/power_generative_check.csv", index=False)
+    to_curves = SP.mde_power_curves(
+        mse_ct, mse_pt, drop, cfg["plant_grid"], cfg["week_grid"], cfg["ratio_grid"],
+        target_only=True, reps=cfg["reps"], boot_draws=cfg["boot_draws"], week_block=cfg["week_block"], seed=cfg["seed"] + 50,
+    )
+    curves = pd.concat([fw_curves, to_curves], ignore_index=True)
+    curves.to_csv(out_dir / "tables/mde_power_curves.csv", index=False)
+    mde = SP.summarize_mde(curves, target_power=0.80)
+    mde.to_csv(out_dir / "tables/mde_summary.csv", index=False)
 
-    print("=== TX 2024 error variance decomposition ===")
-    print(pd.DataFrame([decomp]).round(4).to_string(index=False))
-    print("\n=== Power grid (P[95% CI upper < 1]) ===")
-    print(grid.pivot(index="n_plants", columns="n_eval_weeks", values="power_c50").round(3))
-    print("\n=== End-to-end generative check ===")
-    print(gen.round(3).to_string(index=False))
+    print("=== TX 2024: full_window vs target_only ===")
+    print(decomp[["mode", "n_plants_c50", "n_plants_psen", "c50_mean", "psen_mean", "weighted_ratio", "ci_low", "ci_high", "c50_between_plant_var", "psen_between_plant_var"]].round(4).to_string(index=False))
+    print("\n=== MDE80 summary (largest true MSE ratio < 1 detectable at 80% power) ===")
+    print(mde.round(3).to_string(index=False))
 
 
 if __name__ == "__main__":
