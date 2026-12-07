@@ -1,0 +1,5 @@
+gate,value,ci_low,sites_won,passed
+B2a_ridge_skill_gt_0.03,0.10547411907345561,0.07089493932273402,13.0,True
+B2b_t_lr_gain_gt_0.05,0.2532630545701038,,,True
+B2c_cond_gain_lt_0.01,7.856976365738788e-06,,,True
+B3_all_virus_plant_ci_gt_0,-0.0060460313807645235,-0.025669823855625634,,False

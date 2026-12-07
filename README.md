@@ -46,7 +46,7 @@ and are gitignored.
 | `decision_metrics_v1` | 016 A | Public-health virus trend direction, surge AUROC/F1, and onset lag | `16_convergence_decision_power_bootstrap` |
 | `sentinel_power_v1` | 016 B | Network design power analysis (`C50` vs `P-sentinel`, ~105–120 plants for 80% power) | `16_convergence_decision_power_bootstrap` |
 | `synchrony_boot_v1` | 016 C | Plant, week-block, and two-way bootstraps for the borrowing spectrum | `16_convergence_decision_power_bootstrap` |
-| `wwscan_val_v1` | 017 | External validation on WastewaterSCAN (`PRJNA1438722`, 14 sites across 11 U.S. states) | pending |
+| `wwscan_val_v1` | 017 / 017a | National 11-state WastewaterSCAN validation (B2 3/3 pass, B4 QC replicates, B3 fails) + TX bridge | `17_wwscan_external_validation` |
 | `sentinel_gcal_v1` | 010 / 010a | Supplement: genus-level recalibration, toy gate failed (0.7019 vs ≤ 0.70) | `11_sentinel_gcal_v1` |
 | `sentinel_online_v1` | 011 | Supplement: oracle refit headroom; stop rule met at step 0 | `12_sentinel_online_v1` |
 | `gt_v1` | 004 | Supplement: graph transformer, toy gate failed | `04a_gt_model_explained` |

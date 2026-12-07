@@ -1,0 +1,15 @@
+series,plant,state,dates,targets,reference_units,pseudocount
+AK_Anchorage wwscan_2026,AK_Anchorage,Alaska,28,11,1836,2.79338546637094e-07
+CA_Los_Angeles wwscan_2026,CA_Los_Angeles,California,30,13,2169,3.775682190258136e-07
+CA_San_Francisco wwscan_2026,CA_San_Francisco,California,33,16,1691,6.721990686987449e-07
+CA_San_Jose wwscan_2026,CA_San_Jose,California,33,16,2104,3.1445637563883474e-07
+FL_Jupiter wwscan_2026,FL_Jupiter,Florida,32,15,2230,2.843203451648978e-07
+GA_Atlanta wwscan_2026,GA_Atlanta,Georgia,33,16,1864,2.619066014868438e-07
+MA_Boston wwscan_2026,MA_Boston,Massachusetts,31,14,2079,5.576324265486568e-07
+ME_Portland wwscan_2026,ME_Portland,Maine,29,12,1780,3.628439125313951e-07
+MI_Traverse_City wwscan_2026,MI_Traverse_City,Michigan,29,12,1913,3.9355875504247163e-07
+MN_Rochester wwscan_2026,MN_Rochester,Minnesota,32,15,2004,4.819380731819257e-07
+NE_Lincoln wwscan_2026,NE_Lincoln,Nebraska,30,13,2188,2.067471336355878e-07
+NV_Las_Vegas wwscan_2026,NV_Las_Vegas,Nevada,31,14,2063,3.509303866410628e-07
+TX_Garland wwscan_2026,TX_Garland,Texas,28,11,1782,7.30536422458777e-07
+TX_Laredo wwscan_2026,TX_Laredo,Texas,27,10,2039,4.1468622578232443e-07
