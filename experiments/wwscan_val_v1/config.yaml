@@ -1,0 +1,12 @@
+# ADR-017: External multi-site validation on WastewaterSCAN (PRJNA1438722).
+headroom_config: experiments/headroom_v3/config.yaml
+min_train: 10
+min_prevalence: 0.5
+folds: 5
+fold_seed: 20261207
+seed: 20261207
+bootstrap_draws: 2000
+b1_primary: [Projected Taxon AR, Nested history mean, SES, Two-way blend, v1 (4-way), PLN local level]
+virus_genera: [Mastadenovirus, Rotavirus, Enterovirus, Norovirus, Bocaparvovirus, Alphapolyomavirus,
+               Betapolyomavirus, Mamastrovirus, Betacoronavirus, Sapovirus]
+compare_groups: [Phage, Other virus, Human-virus panel, Eukaryota, Archaea]

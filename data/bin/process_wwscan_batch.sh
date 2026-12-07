@@ -1,5 +1,6 @@
 #!/bin/bash
-# ADR-017 worker: download paired FASTQs from ENA HTTPS to scratch, run Kraken2 + Bracken (-l G -t 10), delete FASTQs.
+# ADR-017 worker: download paired FASTQs via NCBI SRA-Toolkit (prefetch + fasterq-dump) to scratch,
+# run Kraken2 + Bracken (-l G -t 10), delete scratch files immediately.
 # Usage: bash data/bin/process_wwscan_batch.sh <run_list.tsv> <start_idx_0based> <count> <out_dir> [timing_log]
 set -euo pipefail
 
@@ -18,26 +19,21 @@ TMP="/vast/palmer/scratch/gerstein/kx44/wwscan_tmp/${SLURM_JOB_ID:-local}_${SLUR
 mkdir -p "$OUT/kreport" "$OUT/bracken" "$TMP"
 trap 'rm -rf "$TMP"' EXIT
 
+module load SRA-Toolkit/3.1.1-centos_linux64
 module load Kraken2/2.1.3-gompi-2020b
 
 if [ ! -f "$TIMING" ]; then
     printf "run_accession\tstatus\tdl_sec\tk2_sec\tbracken_sec\ttotal_sec\n" > "$TIMING"
 fi
 
-# Extract slice of (run_accession, fastq_ftp) using Python for safe TSV column lookup
-mapfile -t LINES < <($PY -c "
+mapfile -t RUNS < <($PY -c "
 import pandas as pd, sys
 df = pd.read_csv(sys.argv[1], sep='\t', dtype=str)
-sub = df.iloc[int(sys.argv[2]):int(sys.argv[2])+int(sys.argv[3])]
-for r in sub.itertuples():
-    print(f'{r.run_accession}\t{r.fastq_ftp}')
+for r in df.iloc[int(sys.argv[2]):int(sys.argv[2])+int(sys.argv[3])]['run_accession']:
+    print(r)
 " "$TSV" "$START" "$COUNT")
 
-for LINE in "${LINES[@]}"; do
-    RUN="${LINE%%$'\t'*}"
-    FTPS="${LINE#*$'\t'}"
-    R1_URL="https://${FTPS%%;*}"
-    R2_URL="https://${FTPS#*;}"
+for RUN in "${RUNS[@]}"; do
     KREP="$OUT/kreport/${RUN}.kreport"
     BRK="$OUT/bracken/${RUN}.bracken"
 
@@ -46,20 +42,21 @@ for LINE in "${LINES[@]}"; do
         continue
     fi
 
+    RDIR="$TMP/$RUN"
+    mkdir -p "$RDIR"
     T0=$(date +%s)
-    F1="$TMP/${RUN}_1.fastq.gz"
-    F2="$TMP/${RUN}_2.fastq.gz"
 
-    echo "[dl] $RUN"
-    curl -fsSL --retry 4 --retry-delay 5 "$R1_URL" -o "$F1"
-    curl -fsSL --retry 4 --retry-delay 5 "$R2_URL" -o "$F2"
-    gzip -t "$F1" "$F2"
+    echo "[dl] $RUN (prefetch + fasterq-dump)"
+    prefetch --max-size 20G --output-directory "$RDIR" "$RUN"
+    fasterq-dump --split-files --threads "$THREADS" --temp "$RDIR" --outdir "$RDIR" "$RDIR/$RUN"
+    F1="$RDIR/${RUN}_1.fastq"
+    F2="$RDIR/${RUN}_2.fastq"
+    [ -s "$F1" ] && [ -s "$F2" ]
     T1=$(date +%s)
 
     echo "[kraken2] $RUN"
-    kraken2 --db "$DB" --threads "$THREADS" --paired --gzip-compressed \
-        --report "$KREP" --output /dev/null "$F1" "$F2"
-    rm -f "$F1" "$F2"
+    kraken2 --db "$DB" --threads "$THREADS" --paired --report "$KREP" --output /dev/null "$F1" "$F2"
+    rm -rf "$RDIR"
     T2=$(date +%s)
 
     echo "[bracken] $RUN"
