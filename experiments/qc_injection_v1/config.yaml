@@ -1,0 +1,19 @@
+# ADR-019: semi-synthetic QC detection limits. Do not edit after a run.
+cohorts:
+  tx2024: {freq: W, campaign: "2024", min_weeks: 15}
+  wwscan: {freq: halfwk}
+qc: {min_prevalence: 0.5, folds: 5, flag_quantile: 0.99, fold_seed: 0}
+inject_frac: 0.05
+seeds: 20
+seed_base: 20261209
+strengths:
+  T1: [0.05, 0.10, 0.25, 0.50]
+  T2: [3, 6, 12]
+  T3: [5, 10, 20]
+  T4: [0.20, 0.10, 0.05]
+gates:
+  cells: [[tx2024, T1, 0.10], [wwscan, T1, 0.10], [tx2024, T2, 3]]
+  vs_ridge_diag: {min_mean_delta: 0.05, min_wins: 16}
+  vs_naive: {scores: [depth_only, zero_frac_only, clr_pca_euclid], min_mean_delta: 0.10, min_wins: 16}
+q2: {t1: 0.50, t3: 10, min_wins: 16}
+fpr: 0.05
