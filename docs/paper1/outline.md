@@ -1,7 +1,7 @@
 # Paper 1 — Manuscript Blueprint, Takeaways, and Claim Provenance
 
 > **Target venues:** *Nature Communications* / *Genome Biology* (Method + Predictability Bounds + Community Toolkit).
-> **Review checkpoint (2026-12-07):** Prepared for Mark's review **before** redrawing final composite figures or
+> **Review checkpoint (2026-12-09):** Prepared for Mark's review **before** redrawing final composite figures or
 > rewriting `paper1_manuscript_skeleton.tex`. Every cited number traces to a committed CSV/readout in this repository.
 
 ---
@@ -11,11 +11,11 @@
 - **One-sentence positioning:** Across three wastewater metagenomic cohorts (New Haven, Texas, and an independent
   11-state WastewaterSCAN validation), we show that complex temporal/deep models add negligible accuracy over simple
   baselines, introduce **`wwdl`**—a lightweight, calibrated framework & CLI for same-week cross-site borrowing, online
-  uncertainty calibration (`S+D`), and multivariate sample QC (`wwdl qc`)—and establish exact empirical bounds on what
+  uncertainty calibration (`S+D`), and multivariate sample QC (`wwdl qc`)—and establish empirical bounds on what
   replicates across networks and what does not.
 - **Six main figures in six lines:**
   1. **Fig 1 (Framework & cohorts):** End-to-end `wwdl` workflow + CLI across 3 cohorts (NHV, TX, 11-state WWSCAN) and calibrate-then-deploy masks.
-  2. **Fig 2 (Why this design):** Single-site forecasting yields small or null gains over `SES` across all 3 cohorts (AR/AutoARIMA/TimesFM/Chronos never win); same-week linear borrowing (`ridge_combo`) beats single-site smoothing on every TX plant while deep `gt_impute` adds `≤ 0.15%`. Pairs with **Table 1 (Bounds)**.
+  2. **Fig 2 (Why this design):** Single-site forecasting yields small or null gains over `SES` across all 3 cohorts (AR/AutoARIMA/TimesFM/Chronos do not exceed simple smoothing on MSE; the closest, TimesFM 3.0, is within a few percent and the sign flips on MAE, so the simplest baseline is preferred); same-week linear borrowing (`ridge_combo`) beats single-site smoothing on every TX plant while deep `gt_impute` adds `≤ 0.15%`. Pairs with **Table 1 (Bounds)**.
   3. **Fig 3 (National replication & portability):** Side-by-side TX and WWSCAN residual headroom ladders + WWSCAN B2a (`+10.55%`, 13/14 sites) confirm **3/3 structural gates replicate**, while a 10-run TX database bridge (`1.10×` weekly shift) shows cross-database numeric values are not directly portable.
   4. **Fig 4 (Downstream 1 — Reduced sampling & `S+D` calibration; all preregistered):** TX reduced-sampling skill, `P-sentinel` vs 50 `P-random` (`26/50`), virus trajectories with `S+D` bands, `S+D` coverage recovery (`6/6`), and per-genus coverage limits (`post-hoc` MDE stays in Supplement S3; unequal `C50` 51.0% vs `P-sentinel` 57.8% budgets disclosed in text).
   5. **Fig 5 (Downstream 2 — Unsupervised sample QC, `wwdl qc`):** Exact orthogonal Mahalanobis decomposition ($\delta_\parallel^2 + \delta_\perp^2$) across TX and WWSCAN (`descriptive B4`), flagging candidate genus-specific (correlation-breaking) compositional anomalies and strong cross-site mixing; to be paired with sequencing-depth QC. Semi-synthetic detection limits in Supplement S6 (ADR-019; Q1 0/3).
@@ -31,7 +31,7 @@
 
 ## Working Title & Draft Abstract
 
-**Working title.** *Simple cross-site borrowing captures the learnable signal in wastewater metagenomic surveillance*
+**Working title.** *Linear cross-site borrowing approaches the empirical predictability ceiling in wastewater metagenomic surveillance*
 
 **Draft abstract (~175 words).**
 Wastewater metagenomics promises broad, pathogen-agnostic epidemic surveillance, yet it remains unclear whether deep
@@ -39,8 +39,9 @@ or foundation models extract nonlinear temporal dynamics from sewage time series
 imputation recovers under reduced sampling, and which statistical properties generalize across independent networks.
 Across three cohorts—New Haven (single-site development), Texas (21 wastewater plants across two campaigns), and a
 preregistered national validation across 11 U.S. states (WastewaterSCAN, 14 sites, 426 paired-end metagenomes)—we find
-that complex autoregressive, deep, and foundation models fail to outperform simple exponential smoothing at a single
-site, with gains over `SES` small or statistically indistinguishable from zero on multi-plant panels. In contrast, a
+that autoregressive, deep, and foundation models do not exceed simple exponential smoothing on MSE at a single site;
+the closest differences are a few percent and change sign across error metrics (e.g., MAE), so we prefer the simplest
+baseline, and gains over `SES` are small or statistically indistinguishable from zero on multi-plant panels. In contrast, a
 seven-weight linear model borrowing same-week signal from other sites improves reconstruction on every Texas plant and
 replicates nationally (`+10.55%` MSE skill across 13/14 WastewaterSCAN sites), while static low-rank Student-$t$ sample
 covariance accounts for virtually all remaining joint structure (`+0.155` to `+0.253` nats/genus, with deep and
@@ -65,8 +66,9 @@ Rather than a benchmark catalog, the manuscript is structured around **four stat
    models do not beat `SES` (Fig 2, Table 1).**
    Across New Haven (development; `v1` vs `SES +4.65%`), Texas (`+1.0%` overall, driven by short 2024 series; `+0.03%`
    in 2022–23), and national WastewaterSCAN (`+0.86%`, Holm `p = 0.15`), single-site forecasting yields at most modest
-   MSE improvements over `SES` (and loses on MAE), while AR, AutoARIMA, TimesFM 3.0, and Chronos fail to beat simple
-   smoothers. Possible physical mechanisms (such as short hydraulic residence times and stochastic catchment mixing) are
+   MSE improvements over `SES` (and loses on MAE), while AR, AutoARIMA, TimesFM 3.0, and Chronos do not exceed simple
+   smoothers on MSE (AutoARIMA MSE `17.9%` above `v1`; the closest, TimesFM 3.0, MSE `6.6%` above `v1` but MAE `3.3%`
+   below), so the gaps are metric-dependent and the simplest adequate baseline is preferred. Possible physical mechanisms (such as short hydraulic residence times and stochastic catchment mixing) are
    discussed strictly as untested hypotheses in the Discussion.
 2. **Learnable multi-site metagenomic signal separates into a linear spatial-borrowing layer and a static, heavy-tailed
    low-rank sample covariance layer (Figs 2–3, Table 1).**
@@ -124,8 +126,9 @@ Rather than a benchmark catalog, the manuscript is structured around **four stat
      capture protocol, depth, cadence, and database (no causal cross-cohort attribution).
    - **§2.2 Why `wwdl` is designed this way: single-site ceiling and cross-site borrowing bounds
      (Fig 2, Table 1).** Three-cohort single-site evaluation (New Haven dev `+4.65%`, TX ext `+1.0%` overall / `+0.03%`
-     in 2022–23, WastewaterSCAN B1 ext `+0.86%` Holm `p = 0.15`; AR, AutoARIMA, TimesFM 3.0, Chronos never beat simple
-     smoothers); same-week cross-site `ridge_combo` beats single-site smoothing on `10/10` and `21/21` TX plants while
+     in 2022–23, WastewaterSCAN B1 ext `+0.86%` Holm `p = 0.15`; AR, AutoARIMA, TimesFM 3.0, Chronos do not exceed simple
+     smoothers on MSE; the closest gap, TimesFM 3.0, is a few percent and flips sign on MAE, so the simplest baseline is
+     preferred); same-week cross-site `ridge_combo` beats single-site smoothing on `10/10` and `21/21` TX plants while
      deep `gt_impute` adds `<= 0.15%`. **Table 1 (Bounds)** synthesizes why the lightweight design approaches the
      learnable ceiling.
    - **§2.3 National structural replication and cross-database portability limits (Fig 3, Table 2).** Side-by-side TX and
