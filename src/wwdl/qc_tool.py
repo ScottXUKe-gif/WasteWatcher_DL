@@ -65,6 +65,16 @@ def _fold_clr(raw: np.ndarray, obs: np.ndarray, keep: np.ndarray) -> np.ndarray:
     return clr
 
 
+def _fold_signs(cols: np.ndarray, W: np.ndarray, cols0: np.ndarray, W0: np.ndarray) -> np.ndarray:
+    """Factor signs for this fold, aligned to the reference fold on the genera both folds kept."""
+    _, i, i0 = np.intersect1d(cols, cols0, return_indices=True)
+    k = min(W.shape[1], W0.shape[1])
+    sgn = np.ones(W.shape[1])
+    if len(i) and k:
+        sgn[:k], _ = Q.align_signs(W[i, :k], W0[i0, :k])
+    return sgn
+
+
 def _profile_label(d_par: float, d_perp: float) -> str:
     if d_par >= 2.0 and d_perp >= 2.0:
         return "shared+specific"
@@ -117,8 +127,8 @@ def run_panel_qc(
         W, d, nu = M["W"], M["d"], M["nu"]
         f, par, perp, ep, eq = Q.decompose(r_te, W, d)
         if W.shape[1] > 0:
-            W0 = W if (W0 is None or W0.shape != W.shape) else W0
-            sgn, _ = Q.align_signs(W, W0)
+            W0 = (np.flatnonzero(keep), W) if W0 is None else W0
+            sgn = _fold_signs(np.flatnonzero(keep), W, *W0)
         else:
             sgn = np.zeros(0)
         thr = Q.flag_threshold(r_te.shape[1], nu, flag_quantile)

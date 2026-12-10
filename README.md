@@ -47,6 +47,7 @@ and are gitignored.
 | `sentinel_power_v1` | 016 B / 016a | Post-hoc prospective MDE curves & target-only contrast (`C50` vs `P-sentinel`) | `16_convergence_decision_power_bootstrap` |
 | `synchrony_boot_v1` | 016 C | Plant, week-block, and two-way bootstraps for the borrowing spectrum | `16_convergence_decision_power_bootstrap` |
 | `wwscan_val_v1` | 017 / 017a | National 11-state WastewaterSCAN validation (B2 3/3 pass, B3 fails, B4 descriptive) + TX bridge | `17_wwscan_external_validation` |
+| `wwscan_decision_v1` | 018 | WastewaterSCAN `C50` `nowcast_only` virus decision metrics: primary D1 trend direction fails (both models 56–58%), secondary D2 surge AUROC +0.033 | `18_wwscan_decision_metrics` |
 | `sentinel_gcal_v1` | 010 / 010a | Supplement: genus-level recalibration, toy gate failed (0.7019 vs ≤ 0.70) | `11_sentinel_gcal_v1` |
 | `sentinel_online_v1` | 011 | Supplement: oracle refit headroom; stop rule met at step 0 | `12_sentinel_online_v1` |
 | `gt_v1` | 004 | Supplement: graph transformer, toy gate failed | `04a_gt_model_explained` |

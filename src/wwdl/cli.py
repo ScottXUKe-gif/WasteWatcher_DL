@@ -16,7 +16,6 @@ import pandas as pd
 
 from .qc_tool import plot_qc_summary, run_panel_qc
 from .single_site import (
-    DatasetConfig,
     LocalLevelPLN,
     calibration_pseudocount,
     clr_transform,
@@ -50,6 +49,10 @@ def _cmd_forecast(args: argparse.Namespace) -> None:
     dates = dates[order]
     counts = df.to_numpy(dtype=float)[order]
     taxa = df.columns.to_numpy(dtype=str)
+    zero = counts.sum(axis=1) <= 0
+    if zero.any():
+        bad = ", ".join(str(d.date()) for d in dates[zero])
+        raise ValueError(f"Samples with zero total counts cannot be forecast; drop them first: {bad}")
 
     n_cal = min(args.calibration_samples, len(dates))
     ref = reference_mask(counts.T, n_cal, args.min_prevalence)

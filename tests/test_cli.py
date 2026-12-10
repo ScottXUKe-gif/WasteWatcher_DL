@@ -93,3 +93,22 @@ def test_cli_forecast_pln_v1_ses_and_horizon_validation(tmp_path):
     for bad_model in ("v1", "ses"):
         with pytest.raises(ValueError, match="only supported for --model pln"):
             cli_main(["forecast", "--counts", str(counts_csv), "--out", str(tmp_path / "bad"), "--model", bad_model, "--horizon-days", "28"])
+
+    # A zero-depth sample must be rejected explicitly instead of producing NaN CLR values
+    zc = counts.copy()
+    zc[3] = 0
+    zero_csv = tmp_path / "site_zero.csv"
+    pd.DataFrame(zc, index=[str(d.date()) for d in dates], columns=[f"T{g}" for g in range(G)]).to_csv(zero_csv)
+    with pytest.raises(ValueError, match="zero total counts"):
+        cli_main(["forecast", "--counts", str(zero_csv), "--out", str(tmp_path / "zero"), "--model", "pln"])
+
+
+def test_fold_signs_align_on_shared_genera_when_fold_taxa_differ():
+    from wwdl.qc_tool import _fold_signs
+    rng = np.random.default_rng(3)
+    W0 = rng.normal(size=(30, 3))
+    cols0 = np.arange(30)
+    cols = np.arange(4, 34)  # fold kept a different but overlapping genus set (26 shared)
+    W = np.vstack([W0[4:30], rng.normal(size=(4, 3))]) * np.array([-1.0, 1.0, -1.0])
+    sgn = _fold_signs(cols, W[:, :2], cols0, W0)  # this fold also has a smaller K
+    np.testing.assert_array_equal(sgn, [-1.0, 1.0])
