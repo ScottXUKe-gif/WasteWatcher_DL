@@ -1,0 +1,16 @@
+gate,vs,mean_delta_prauc,wins,n_seeds,passed
+Q1 tx2024 T1 0.1,ridge_diag,-0.0015005522238907255,8.0,20.0,False
+Q1 tx2024 T1 0.1,depth_only,-0.0004377537472819614,11.0,20.0,False
+Q1 tx2024 T1 0.1,zero_frac_only,0.0017883239693986534,13.0,20.0,False
+Q1 tx2024 T1 0.1,clr_pca_euclid,0.011204870618704794,18.0,20.0,False
+Q1 tx2024 T1 0.1,ALL,,,,False
+Q1 wwscan T1 0.1,ridge_diag,0.012545125419494254,16.0,20.0,False
+Q1 wwscan T1 0.1,depth_only,0.023676536963173518,17.0,20.0,False
+Q1 wwscan T1 0.1,zero_frac_only,0.027985717815825685,18.0,20.0,False
+Q1 wwscan T1 0.1,clr_pca_euclid,0.008265772952053071,16.0,20.0,False
+Q1 wwscan T1 0.1,ALL,,,,False
+Q1 tx2024 T2 3,ridge_diag,-0.0038634973186372824,8.0,20.0,False
+Q1 tx2024 T2 3,depth_only,0.023363000774785703,17.0,20.0,False
+Q1 tx2024 T2 3,zero_frac_only,0.018743277581403473,15.0,20.0,False
+Q1 tx2024 T2 3,clr_pca_euclid,-0.005087322836233972,9.0,20.0,False
+Q1 tx2024 T2 3,ALL,,,,False
