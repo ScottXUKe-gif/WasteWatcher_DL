@@ -18,15 +18,14 @@
   2. **Fig 2 (Why this design):** Single-site forecasting yields small or null gains over `SES` across all 3 cohorts (AR/AutoARIMA/TimesFM/Chronos never win); same-week linear borrowing (`ridge_combo`) beats single-site smoothing on every TX plant while deep `gt_impute` adds `≤ 0.15%`. Pairs with **Table 1 (Bounds)**.
   3. **Fig 3 (National replication & portability):** Side-by-side TX and WWSCAN residual headroom ladders + WWSCAN B2a (`+10.55%`, 13/14 sites) confirm **3/3 structural gates replicate**, while a 10-run TX database bridge (`1.10×` weekly shift) shows cross-database numeric values are not directly portable.
   4. **Fig 4 (Downstream 1 — Reduced sampling & `S+D` calibration; all preregistered):** TX reduced-sampling skill, `P-sentinel` vs 50 `P-random` (`26/50`), virus trajectories with `S+D` bands, `S+D` coverage recovery (`6/6`), and per-genus coverage limits (`post-hoc` MDE stays in Supplement S3; unequal `C50` 51.0% vs `P-sentinel` 57.8% budgets disclosed in text).
-  5. **Fig 5 (Downstream 2 — Unsupervised sample QC, `wwdl qc`):** Exact orthogonal Mahalanobis decomposition ($\delta_\parallel^2 + \delta_\perp^2$) across TX and WWSCAN (`descriptive B4`), flagging candidate normal-depth compositional anomalies alongside low-depth dropouts.
+  5. **Fig 5 (Downstream 2 — Unsupervised sample QC, `wwdl qc`):** Exact orthogonal Mahalanobis decomposition ($\delta_\parallel^2 + \delta_\perp^2$) across TX and WWSCAN (`descriptive B4`), flagging candidate genus-specific (correlation-breaking) compositional anomalies and strong cross-site mixing; to be paired with sequencing-depth QC. Semi-synthetic detection limits in Supplement S6 (ADR-019; Q1 0/3).
   6. **Fig 6 (Downstream 3 — Operational viral fidelity & borrowing boundary):** Strictly unsampled `nowcast_only` viral fidelity (truth = full-sampling metagenomic panel, not clinical truth) pairing TX (`post-hoc`) with preregistered WWSCAN ADR-018 (**D1 primary trend FAIL**, both models `56.5–58.2%` near 50% chance; **D2 secondary AUROC PASS** `0.778 vs 0.745`, 9/10 viruses; raw `+1 SD` recall `3.88%`), next to TX (`post-hoc` bootstraps) vs WWSCAN (`B3 FAIL`) borrowing spectrum.
-- **Three decisions requested before drawing final figures:**
-  1. **Approve the 6-figure narrative & target venue framing** (*Nature Communications* / *Genome Biology*).
-  2. **Approve three targeted pre-figure experiments** that strengthen Figs 5–6 without changing any preregistered results:
-     - *(a) QC injection validation (Fig 5):* Inject synthetic compositional perturbations/contaminants into TX & WWSCAN panels to quantify `wwdl qc` precision/recall (upgrading "candidate anomalies" to validated detection).
-     - *(b) D1 noise-ceiling estimate (Fig 6a):* Estimate the irreducible half-weekly trend ceiling from read-resampling/adjacent-slot noise to distinguish "model failure" from "near-ceiling noise floor."
-     - *(c) `S+D` calibrated exceedance-probability alerting (Fig 6b):* Develop calibrated exceedance probabilities on TX, preregister via ADR-019 (with transparency note), and validate on WWSCAN to turn the `3.88%` raw-threshold recall failure into a working `wwdl` feature.
-  3. **Confirm `microbe-quant` attribution** (unified `wwdl` naming in prose; explicit origin credit in Methods & Code Availability; ADR-015 equivalence $\le 10^{-12}$; `third_party/` kept read-only).
+- **Experiment status: all experiments are frozen.** ADR-019 (semi-synthetic QC injection) is complete and goes to
+  Supplement S6 (Q1 0/3; detection limits as in Fig 5 caption). The D1 noise-ceiling estimate and calibrated exceedance
+  alerting are not Paper 1 experiments; both appear only as Discussion sentences.
+- **Two decisions requested before drawing final figures:**
+  1. **Approve the 6-figure blueprint & target venue framing** (*Nature Communications* / *Genome Biology*).
+  2. **Confirm `microbe-quant` attribution** (unified `wwdl` naming in prose; explicit origin credit in Methods & Code Availability; ADR-015 equivalence $\le 10^{-12}$; `third_party/` kept read-only).
 
 ---
 
@@ -48,7 +47,8 @@ covariance accounts for virtually all remaining joint structure (`+0.155` to `+0
 conditional factor models adding `≤ 0.15%` MSE or `≤ 0.0005` nats/genus). Building on these bounds, we deliver **`wwdl`**,
 a lightweight toolkit and CLI providing calibrated cross-site reconstruction, parameter-free online conformal
 recalibration (`S+D`, restoring 80%/95% coverage in 6/6 scenarios), and orthogonal Mahalanobis sample QC (`wwdl qc`)
-that flags candidate compositional anomalies at normal sequencing depth. External testing also defines clear
+that flags candidate genus-specific compositional anomalies and strong cross-site mixing, to be used together with
+sequencing-depth QC. External testing also defines clear
 operational boundaries: cross-site structure replicates nationally even as database reclassification (`1.10×` weekly
 variation) prevents direct cross-pipeline numeric pooling, unsampled viral trend direction remains near chance despite
 modest exceedance-ranking gains (`AUROC 0.778`), and Texas excess viral borrowing over bacteria fails to replicate
@@ -82,9 +82,9 @@ Rather than a benchmark catalog, the manuscript is structured around **four stat
    coherent multi-taxon shifts from genus-specific library sparsity across both Texas and WastewaterSCAN. Sequencing
    depth is not the dominant driver of shared anomalies (TX `ρ = 0.03–0.06`; WWSCAN 95% CI `[−0.006, +0.243]` excludes
    `|ρ| >= 0.25`), whereas within-site host/Eukaryota read shifts track $\delta_\parallel^2$ and zero fraction tracks
-   $\delta_\perp^2$. `wwdl qc` flags **candidate** normal-depth compositional anomalies (`BRSV_TX1` in TX;
-   `CA_Los_Angeles 2026-02-12` in WWSCAN) missed by read-depth thresholds alone (with synthetic perturbation validation
-   proposed prior to final figures to quantify precision and recall).
+   $\delta_\perp^2$. `wwdl qc` flags **candidate** genus-specific (correlation-breaking) compositional anomalies and
+   strong cross-site mixing (`BRSV_TX1` in TX; `CA_Los_Angeles 2026-02-12` in WWSCAN, both at normal depth) and must be
+   paired with sequencing-depth QC. Raw-count injection gives its semi-synthetic detection limits (Supplement S6, ADR-019): the 3 preregistered weak-shift gate cells fail (Q1 0/3; no score detects them); across strengths the low-rank $t$ covariance leads on genus-specific anomalies (PR-AUC `+0.23–0.27` over the diagonal ablation, 20/20 seeds, both cohorts), is down-weighted for host/Eukaryota increases that lie along a background factor (TX, `0/20` seeds at `m = 6, 12`), and misses failed libraries, which depth alone catches (PR-AUC `0.66–1.00`).
 4. **Four empirical operating boundaries govern genomic wastewater surveillance (Figs 3c, 4, 6).**
    - *Operational viral fidelity (strictly unsampled cells):* Spatial borrowing modestly improves relative exceedance
      ranking (`AUROC 0.778 vs 0.745`, 9/10 human viruses; secondary gate D2 pass), **but** short-term trend direction on
@@ -141,8 +141,9 @@ Rather than a benchmark catalog, the manuscript is structured around **four stat
    - **§2.5 Downstream 2 — Unsupervised sample quality control via orthogonal community decomposition (Fig 5).** Exact
      Mahalanobis split ($\delta_\parallel^2 + \delta_\perp^2$); TX and WastewaterSCAN (`descriptive B4`, CI excluding
      `|ρ| >= 0.25`) covariate associations; dual-cohort candidate normal-depth compositional anomalies (`BRSV_TX1` and
-     `CA_Los_Angeles 2026-02-12`) alongside low-depth dropouts; leak-free `wwdl qc` CLI workflow (plus optional
-     pre-figure synthetic perturbation injection benchmark to quantify precision/recall).
+     `CA_Los_Angeles 2026-02-12`) alongside low-depth dropouts; leak-free `wwdl qc` CLI workflow. Scope stated as
+     candidate genus-specific (correlation-breaking) anomalies and strong cross-site mixing, used with depth QC, citing
+     semi-synthetic detection limits (Supplement S6, ADR-019): the 3 preregistered weak-shift gate cells fail (Q1 0/3; no score detects them); across strengths the low-rank $t$ covariance leads on genus-specific anomalies (PR-AUC `+0.23–0.27` over the diagonal ablation, 20/20 seeds, both cohorts), is down-weighted for host/Eukaryota increases that lie along a background factor (TX, `0/20` seeds at `m = 6, 12`), and misses failed libraries, which depth alone catches (PR-AUC `0.66–1.00`).
    - **§2.6 Downstream 3 — Operational viral surveillance fidelity and the cross-cohort borrowing boundary (Fig 6,
      Table 3).** Explicit non-circular ground-truth definition (full-sampling metagenomic panel = operational fidelity,
      not clinical truth; strictly hidden `nowcast_only` primary view). TX exploratory baseline paired with preregistered
@@ -158,9 +159,14 @@ Rather than a benchmark catalog, the manuscript is structured around **four stat
      and stochastic catchment mixing compared with slower-turnover ecological systems) and why viral hybrid-capture
      enrichment places enriched viruses and unenriched background bacteria on unequal baselines.
    - Explicit limitations: non-clinical reference truth (clinical/ddPCR linkage deferred to follow-up/revision), lack of
-     ground-truth lab-failure labels for QC flags unless supplemented by synthetic perturbation validation, 10.5-week
+     ground-truth lab-failure labels for QC flags (semi-synthetic detection limits only, Supplement S6: Q1 0/3; weak
+     whole-sample shifts undetectable; host-DNA increases down-weighted; depth QC still required), 10.5-week
      winter national window with 9 single-site states, pooled-only calibration, 2024 point-weight staleness (`2.1–5.4%`),
      and unharmonized taxonomic databases.
+   - Not tested in Paper 1 (one sentence each): (i) whether the near-chance unsampled trend accuracy (`56.5–58.2%`) sits
+     at a measurement-noise ceiling (e.g., read-resampling reproducibility of half-weekly trends); (ii) calibrated
+     exceedance probabilities from the `S+D` predictive distribution as a remedy for shrinkage under-alerting
+     (`3.88%` raw-threshold recall), which needs a cohort not used to identify the problem.
    - Why a count-layer model is kept outside `ridge_combo` (TX reporting floor `>= 10`, high median panel counts ~170,
      `<= 1%` single-site temporal gain).
 4. **Methods & Code Availability**
@@ -170,7 +176,7 @@ Rather than a benchmark catalog, the manuscript is structured around **four stat
      formulation and frozen external benchmarks (`AutoARIMA`, `TimesFM 3.0`), archived verbatim in
      `experiments/mq_reference/tables/` and vendored read-only in `third_party/microbe_quant/`, and documents exact
      numerical equivalence ($\max |\Delta| \le 10^{-12}$, ADR-015) of native `wwdl.single_site`.
-   - Preregistration discipline (ADRs 001–018, toy checks, no-leakage tests; main text stays de-ADR'd while Supplement
+   - Preregistration discipline (ADRs 001–019, toy checks, no-leakage tests; main text stays de-ADR'd while Supplement
      Table S1 provides the complete pass/fail/withdrawn ledger).
 
 ---
@@ -276,7 +282,7 @@ Rather than a benchmark catalog, the manuscript is structured around **four stat
 ---
 
 #### Fig 5 — Downstream 2: Unsupervised sample quality control (`wwdl qc`)
-*Planned final canvas (2 panels):* combined TX + WWSCAN (`descriptive B4`, CI excluding $|\rho| \ge 0.25$) covariate association forest (`a`) and dual-cohort flagged profiles including normal-depth outliers in TX (`BRSV_TX1`) and WWSCAN (`CA_Los_Angeles 2026-02-12`) (`b`).
+*Planned final canvas (2 panels):* combined TX + WWSCAN (`descriptive B4`, CI excluding $|\rho| \ge 0.25$) covariate association forest (`a`) and dual-cohort flagged profiles including normal-depth outliers in TX (`BRSV_TX1`) and WWSCAN (`CA_Los_Angeles 2026-02-12`) (`b`). Caption scope: candidate genus-specific (correlation-breaking) anomalies and strong cross-site mixing, paired with depth QC; semi-synthetic detection limits in Supplement S6 (ADR-019, Q1 0/3).
 
 | TX orthogonal QC covariate forest | TX flagged profiles (normal-depth & dropout) |
 |---|---|
@@ -337,6 +343,7 @@ Rather than a benchmark catalog, the manuscript is structured around **four stat
 - **TX `qc_decomp_v1`:** $\delta_\parallel^2$ shows near-zero depth correlation (`ρ = 0.03 / 0.06`), tracks within-plant Eukaryota share (`0.22 / 0.28`, as does $\delta_\perp^2$ `0.25 / 0.25`; Factor 1 `|ρ| = 0.49`), while zero fraction tracks $\delta_\perp^2$ (`0.37 / 0.33`). 15 flagged plant-weeks (`8 / 7`), including normal-depth (`BRSV_TX1 2024-07-01`: $\delta_\parallel^2 = 11.1$, $\delta_\perp^2 = 10.3$, depth `+0.16`), low-depth (`EPS J3 2024-03-25`: depth `−0.66`, zero fraction `+0.36`), and high-Eukaryota (`HOU Z9 2022-07-04`: Euk `+0.58`) cases. Source: `experiments/qc_decomp_v1/real/tables/{assoc,flags,cells_*}.csv`.
 - **WastewaterSCAN B4 (`descriptive` only, not gated):** Across 259 scored site-slots, `|log10_depth|` vs $\delta_\parallel^2$ has `ρ = 0.112 [−0.006, +0.243]` (**95% CI excludes `|ρ| >= 0.25`**), `zero_frac` tracks $\delta_\perp^2$ (`+0.462 [+0.309, +0.619]` vs $\delta_\parallel^2$ `+0.058`), and `|euk_share|` (primarily host/human under `k2_standard`) tracks $\delta_\parallel^2$ (`+0.291 [+0.158, +0.410]`) and $\delta_\perp^2$ (`+0.178`). 7/259 cells (`2.7%`) flagged, including normal-depth compositional outliers (`CA_Los_Angeles 2026-02-12`: `q/G = 5.36`, $\delta_\parallel^2 = 5.19$, $\delta_\perp^2 = 5.36$, depth `−0.11`; `TX_Garland 2026-01-26`: `q/G = 2.43`, depth `+0.05`) alongside low-depth dropouts (`TX_Laredo 2026-02-16`: depth `−0.74`). Source: `experiments/wwscan_val_v1/tables/{b4_qc_assoc,b4_qc_cells}.csv`.
 - **Tool deliverable:** Fold-internal leak-free implementation packaged as `wwdl qc` (`src/wwdl/qc_tool.py`, `src/wwdl/cli.py`), paired with `wwdl forecast`.
+- **Semi-synthetic detection limits (ADR-019, Supplement S6):** Raw-count injection into TX 2024 (367 cells) and WWSCAN (261 cells), 20 seeds, every cell redrawn with the 10-read floor. Q1 **fails 0/3** (T1 `α = 0.10` both cohorts, T2 `m = 3` TX): all scores PR-AUC `0.05–0.08` vs base rate `0.05`. T3 (5% of genera zeroed / ×m): `wwdl qc` `0.72–0.76` (TX) / `0.69–0.77` (WWSCAN), `+0.23–0.27` over `ridge_diag`, 20/20 seeds. T1 mixing: WWSCAN `0.17` (α = 0.25) and `0.38` (α = 0.5) vs `ridge_diag` `0.12` / `0.28`; TX `≤ 0.14` at every α. T2 Eukaryota ×m (TX): `wwdl qc` below `ridge_diag` at `m = 6, 12` (0/20 seeds). T4 thinning: `wwdl qc` `0.06–0.29` vs `depth_only` `0.66–1.00`. Source: `experiments/qc_injection_v1/tables/{gates,curves}.csv`.
 
 ### 4.6 Downstream 3 — Operational viral fidelity & borrowing-spectrum boundary (Fig 6)
 - **Non-circular ground-truth scope:** Reference `truth_z` is the **full-sampling metagenomic panel** standardized on each site's calibration window—measuring **reduced-sampling operational fidelity**, not external clinical or ddPCR truth. Because `network_mean` under `C50` averages ~50% physically observed sites, both `ridge_combo` and `local_level` reach `0.95–0.99` AUROC (`0.968–0.969` vs `0.951–0.958` TX `C50`; `0.984` vs `0.990` WWSCAN `C50`); all primary evaluations therefore use strictly hidden **`nowcast_only`** cells (`0%` overlap).
@@ -356,11 +363,12 @@ Rather than a benchmark catalog, the manuscript is structured around **four stat
 ## 5. Supplement Inventory & Post-Sign-Off Execution Plan
 
 ### Supplement inventory
-- **Table S1 & Table S2:** Full preregistered decision ledger (ADRs 001–018, every pass / fail / withdrawn / descriptive rule) and toy-gate verification table.
+- **Table S1 & Table S2:** Full preregistered decision ledger (ADRs 001–019, every pass / fail / withdrawn / descriptive rule) and toy-gate verification table.
 - **S2 — Single-site & data diagnostics:** New Haven facts, rolling-origin design, `v1` 4-component trajectories (earlier Fig 2a), TX 28-series inventory, TX count floor (`>= 10`) & zero cells, `ridge_combo` 7 fitted weights per fold.
 - **S3 — Reduced-sampling sensitivity, MDE & calibration details:** `post-hoc` prospective $\text{MDE}_{80}$ curves & `target_only` sensitivity (`sentinel_power_v1`, ADR-016a Part B), `S+D` weekly recalibration path (`path_2024.csv`), `sentinel_gcal_v1` empirical-Bayes genus calibration near miss (`0.7019` vs `<= 0.70`), and `sentinel_online_v1` point-weight staleness bound.
 - **S4 — WastewaterSCAN & TX-bridge full tables:** Full 10-run bridge scatterplots/metrics, B1 tier ladder, B4 full cell flags, and full ADR-018 `all_eval` / `network_mean` / per-virus tables (explicitly explaining the `network_mean` ~50% observation overlap).
 - **S5 — TX sample-level bootstrap forest & factor-1 loadings:** `synchrony_boot_v1` 4-scheme forest (`post-hoc`) and `factor_loadings_v1` (S-B4).
+- **S6 — Semi-synthetic QC detection limits (`qc_injection_v1`, ADR-019, notebook 19):** Q1 gate cells (0/3 pass), T1–T4 detection-limit curves for `wwdl qc` vs `ridge_diag` and 3 naive scores, Q2 sanity check, default-threshold precision/recall, and consistency with the committed QC pipelines.
 - **Cited by path only (not drawn):** Paper-2 probe archive (ADR-009).
 
 ### Execution plan after advisor sign-off

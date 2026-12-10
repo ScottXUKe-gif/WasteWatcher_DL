@@ -95,6 +95,8 @@ cross-site evidence stays uncluttered.)*
 | **a** | Within-site Spearman association forest for $\delta_\parallel^2$ and $\delta_\perp^2$ against the 4 centred covariates (`|log10_depth|`, `zero_frac`, `virus_share`, `|euk_share|`): TX 2022–23, TX 2024, and **WastewaterSCAN (`descriptive B4`)** with plant-cluster 95% CIs (dashed `±0.25` reference lines showing WWSCAN depth CI `[−0.006, +0.243]` excludes `|ρ| >= 0.25`) | `qc_decomp_v1/real/tables/assoc.csv`, `wwscan_val_v1/tables/b4_qc_assoc.csv` |
 | **b** | Dual-cohort flagged sample profiles ($\delta_\parallel^2$, $\delta_\perp^2$, centred depth / zero fraction / Eukaryota share, and site trajectory of $q/G$): 3 pre-fixed TX cases (`BRSV_TX1 2024-07-01` normal-depth anomaly, `EPS J3 2024-03-25` low-depth dropout, `HOU Z9 2022-07-04` high-Eukaryota) + **WWSCAN normal-depth compositional outlier (`CA_Los_Angeles 2026-02-12`: `q/G = 5.36`, $\delta_\parallel^2 = 5.19$, $\delta_\perp^2 = 5.36$, depth `−0.11 log10`)** | `qc_decomp_v1/real/tables/{flags,cells_*}.csv`, `wwscan_val_v1/tables/b4_qc_cells.csv` |
 
+**Caption scope (fixed by ADR-019):** `wwdl qc` flags candidate genus-specific (correlation-breaking) compositional anomalies and strong cross-site mixing and is used together with depth QC; it is down-weighted for host/Eukaryota increases and blind to failed libraries (Supplement S-D1; Q1 0/3). Real-data flags are "candidate anomalies".
+
 **Selection rule for the added WWSCAN case (fixed here from committed `b4_qc_cells.csv`):** Among flagged WastewaterSCAN cells (`flagged == True`, 7 cells), the flagged cell with the highest `q_per_genus` whose centred `|log10_depth| <= 0.15` (normal depth): **`CA_Los_Angeles 2026-02-12`** (`q/G = 5.36`, `d_par = 5.19`, `d_perp = 5.36`, `log10_depth = −0.11`).
 
 ---
@@ -118,8 +120,9 @@ cross-site evidence stays uncluttered.)*
 
 ## Supplement figures & tables (generated after advisor sign-off)
 
-- **Table S1:** Complete preregistered decision ledger (ADR-001 through ADR-018, including all failed and withdrawn gates).
+- **Table S1:** Complete preregistered decision ledger (ADR-001 through ADR-019, including all failed and withdrawn gates).
 - **Table S2:** Complete toy-gate verification ledger (`docs/paper1/tables/tableS2_toy_gates.csv`).
 - **S-A1 to S-A4:** New Haven facts, rolling-origin design, `v1` 4-component trajectories (earlier Fig 2a), TX 28-series inventory.
 - **S-B1 to S-B4:** TX count floor (`>= 10`), `ridge_combo` 7 fitted weights, `post-hoc` prospective $\text{MDE}_{80}$ curves & `target_only` sensitivity (`sentinel_power_v1`, ADR-016a Part B) + `S+D` weekly recalibration path (`path_2024.csv`), factor-1 loadings.
 - **S-C1 to S-C3:** TX 4-scheme sample-level bootstrap forest (`synchrony_boot_v1`, `post-hoc`), full WWSCAN `network_mean` / `all_eval` operational comparison (showing why `network_mean` AUROC is `0.98–0.99` for both models), and full 10-run TX bridge scatterplots.
+- **S-D1 (Supplement S6):** Semi-synthetic QC detection limits (`qc_injection_v1`, ADR-019, `notebooks/19_qc_injection_detection_limits.ipynb`): T1–T4 detection-limit curves (`wwdl qc` vs `ridge_diag`, CLR PCA, depth, zero fraction; preregistered Q1 strengths marked, 0/3 pass) and Q2 sanity check. Source: `experiments/qc_injection_v1/tables/{gates,curves,q2_sanity}.csv`.
